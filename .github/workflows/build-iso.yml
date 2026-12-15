@@ -1,0 +1,84 @@
+name: Build ISO
+
+on:
+  schedule:
+    - cron: '0 2 * * 0'  # Weekly on Sunday at 2 AM
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Build profile'
+        required: false
+        type: choice
+        options:
+          - minimal
+          - standard
+          - full
+        default: 'standard'
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  PROFILE: ${{ github.event.inputs.profile || 'standard' }}
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build ISO
+        run: |
+          docker run --rm --privileged \
+            -v ${{ github.workspace }}:/src \
+            -w /src \
+            debian:trixie \
+            bash -c "
+              apt-get update && apt-get install -y \
+                live-build debootstrap squashfs-tools xorriso \
+                grub-pc-bin grub-efi-amd64-bin \
+                pbuilder debootstrap debhelper devscripts lintian
+
+              # Build the ISO
+              cd /src
+              ./scripts/build-iso.sh --profile ${{ env.PROFILE }} --output-dir ./out/iso
+            "
+
+      - name: Generate checksums
+        run: |
+          cd ${{ github.workspace }}/out/iso
+          sha256sum *.iso > SHA256SUMS
+          md5sum *.iso > MD5SUMS
+          cat SHA256SUMS
+          cat MD5SUMS
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alppinos-${{ env.PROFILE }}-iso
+          path: out/iso/*.iso
+          retention-days: 30
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            out/iso/*.iso
+            out/iso/SHA256SUMS
+            out/iso/MD5SUMS
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

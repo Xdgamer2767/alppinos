@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <!-- AlppinOS Logo - Minimal mountain peak with Alpine styling -->
+  <defs>
+    <!-- Gradients -->
+    <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#007AFF;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#30D158;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="darkGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1D1D1F;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2C2C2E;stop-opacity:1" />
+    </linearGradient>
+    <radialGradient id="glowGradient" cx="50%" cy="30%" r="70%">
+      <stop offset="0%" style="stop-color:#007AFF;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#007AFF;stop-opacity:0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Background circle (optional, for app icon style) -->
+  <circle cx="256" cy="256" r="240" fill="url(#darkGradient)" stroke="url(#primaryGradient)" stroke-width="4"/>
+
+  <!-- Glow effect -->
+  <ellipse cx="256" cy="180" rx="180" ry="120" fill="url(#glowGradient)"/>
+
+  <!-- Mountain peak - main shape -->
+  <path d="M256 80
+           L420 400
+           L92 400
+           Z"
+        fill="none"
+        stroke="url(#primaryGradient)"
+        stroke-width="8"
+        stroke-linejoin="round"/>
+
+  <!-- Mountain peak - inner highlight -->
+  <path d="M256 100
+           L370 360
+           L142 360
+           Z"
+        fill="url(#primaryGradient)"
+        opacity="0.15"/>
+
+  <!-- Snow cap -->
+  <path d="M256 80
+           L290 130
+           L222 130
+           Z"
+        fill="#FFFFFF"
+        opacity="0.9"/>
+
+  <!-- Alpine tree (small) left -->
+  <g transform="translate(110, 320) scale(0.6)">
+    <path d="M0 -40 L-15 0 L15 0 Z" fill="#30D158" opacity="0.8"/>
+    <path d="M0 -55 L-20 -10 L20 -10 Z" fill="#30D158" opacity="0.6"/>
+    <path d="M0 -70 L-25 -20 L25 -20 Z" fill="#30D158" opacity="0.4"/>
+    <rect x="-4" y="0" width="8" height="20" fill="#8B5A2B" opacity="0.7"/>
+  </g>
+
+  <!-- Alpine tree (small) right -->
+  <g transform="translate(402, 320) scale(0.6)">
+    <path d="M0 -40 L-15 0 L15 0 Z" fill="#30D158" opacity="0.8"/>
+    <path d="M0 -55 L-20 -10 L20 -10 Z" fill="#30D158" opacity="0.6"/>
+    <path d="M0 -70 L-25 -20 L25 -20 Z" fill="#30D158" opacity="0.4"/>
+    <rect x="-4" y="0" width="8" height="20" fill="#8B5A2B" opacity="0.7"/>
+  </g>
+
+  <!-- Text "AlppinOS" -->
+  <text x="256" y="460"
+        font-family="Inter, SF Pro Display, sans-serif"
+        font-size="32"
+        font-weight="500"
+        fill="#FFFFFF"
+        text-anchor="middle"
+        letter-spacing="2">AlppinOS</text>
+</svg>

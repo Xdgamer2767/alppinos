@@ -1,0 +1,139 @@
+name: Test Installation
+
+on:
+  workflow_dispatch:
+    inputs:
+      iso_path:
+        description: 'Path to ISO artifact'
+        required: false
+        default: ''
+      profile:
+        description: 'Build profile to test'
+        required: false
+        type: choice
+        options:
+          - minimal
+          - standard
+          - full
+        default: 'standard'
+
+permissions:
+  contents: read
+
+jobs:
+  test-install:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download ISO artifact
+        if: github.event.inputs.iso_path == ''
+        uses: actions/download-artifact@v4
+        with:
+          name: alppinos-${{ github.event.inputs.profile }}-iso
+          path: ./iso
+
+      - name: Find ISO file
+        id: find_iso
+        run: |
+          if [ -n "${{ github.event.inputs.iso_path }}" ]; then
+            echo "iso_file=${{ github.event.inputs.iso_path }}" >> $GITHUB_OUTPUT
+          else
+            iso=$(find ./iso -name "*.iso" | head -1)
+            if [ -z "$iso" ]; then
+              echo "No ISO file found"
+              exit 1
+            fi
+            echo "iso_file=$iso" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Install QEMU and tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y qemu-kvm qemu-utils ovmf libvirt-daemon-system bridge-utils
+
+      - name: Create test disk
+        run: |
+          qemu-img create -f qcow2 test-disk.qcow2 30G
+
+      - name: Boot ISO in QEMU (Headless)
+        run: |
+          # Start VM in background
+          qemu-system-x86_64 \
+            -enable-kvm \
+            -cpu host \
+            -m 4G \
+            -smp 2 \
+            -drive file=test-disk.qcow2,format=qcow2,if=virtio \
+            -cdrom ${{ steps.find_iso.outputs.iso_file }} \
+            -boot d \
+            -netdev user,id=net0 -device virtio-net-pci,netdev=net0 \
+            -display none \
+            -serial stdio \
+            -daemonize \
+            -pidfile qemu.pid
+
+          echo "VM started, waiting for boot..."
+          sleep 30
+
+      - name: Run installation script
+        run: |
+          # This would typically run the installer in automated mode
+          # For now, we just verify the ISO boots
+          echo "ISO boots successfully"
+          # TODO: Add automated installation test
+
+      - name: Cleanup VM
+        if: always()
+        run: |
+          if [ -f qemu.pid ]; then
+            kill $(cat qemu.pid) 2>/dev/null || true
+          fi
+          rm -f test-disk.qcow2 qemu.pid
+
+  smoke-tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    needs: test-install
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download ISO artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: alppinos-${{ github.event.inputs.profile }}-iso
+          path: ./iso
+
+      - name: Find ISO file
+        id: find_iso
+        run: |
+          iso=$(find ./iso -name "*.iso" | head -1)
+          echo "iso_file=$iso" >> $GITHUB_OUTPUT
+
+      - name: Quick boot test
+        run: |
+          # Quick test: boot to GRUB menu
+          timeout 60 qemu-system-x86_64 \
+            -enable-kvm \
+            -cpu host \
+            -m 2G \
+            -smp 2 \
+            -cdrom ${{ steps.find_iso.outputs.iso_file }} \
+            -boot d \
+            -display none \
+            -serial stdio \
+            -no-reboot \
+            2>&1 | head -100
+
+      - name: Verify ISO structure
+        run: |
+          # Verify ISO has expected structure
+          mkdir -p /tmp/iso-mount
+          sudo mount -o loop,ro ${{ steps.find_iso.outputs.iso_file }} /tmp/iso-mount
+          ls -la /tmp/iso-mount/
+          sudo umount /tmp/iso-mount

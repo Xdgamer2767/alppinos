@@ -1,0 +1,61 @@
+# alppinos-config installation paths
+# Format: source destination
+
+# Hyprland config
+config/hyprland/hyprland.conf usr/share/hyprland/
+config/hyprland/kitty/kitty.conf etc/kitty/
+config/hyprland/thunar/thunarrc etc/xdg/Thunar/
+config/hyprland/thunar/uca.xml etc/xdg/Thunar/
+config/hyprland/scripts/* usr/share/alppinos/scripts/
+
+# AGS config
+config/ags/* usr/share/alppinos/ags/
+
+# GTK settings
+config/gtk-4.0/settings.ini etc/gtk-4.0/
+config/gtk-3.0/settings.ini etc/gtk-3.0/
+
+# Qt6CT settings
+config/qt6ct/qt6ct.conf etc/xdg/qt6ct/
+config/qt6ct/colors/alppinos.conf usr/share/alppinos/qt6ct/colors/
+
+# Environment variables
+config/environment.d/90-alppinos.conf etc/environment.d/
+
+# SDDM theme
+sddm-theme/alppinos/* usr/share/sddm/themes/alppinos/
+
+# gtklock config
+lock-screen/gtklock.toml etc/skel/.config/gtklock/
+lock-screen/gtklock.css etc/skel/.config/gtklock/
+lock-screen/assets/* usr/share/alppinos/lockscreen/
+
+# XDG user dirs
+config/user-dirs.defaults etc/xdg/
+
+# Skel configs
+config/skel/.config/hypr/hyprland.conf etc/skel/.config/hypr/
+config/skel/.config/kitty/kitty.conf etc/skel/.config/kitty/
+config/skel/.config/gtk-4.0/settings.ini etc/skel/.config/gtk-4.0/
+config/skel/.config/gtk-3.0/settings.ini etc/skel/.config/gtk-3.0/
+config/skel/.config/gtklock/gtklock.toml etc/skel/.config/gtklock/
+config/skel/.config/gtklock/gtklock.css etc/skel/.config/gtklock/
+
+# PipeWire config
+config/pipewire/pipewire.conf.d/99-alppinos.conf etc/pipewire/pipewire.conf.d/
+
+# WirePlumber config
+config/wireplumber/wireplumber.conf.d/50-alppinos.lua etc/wireplumber/wireplumber.conf.d/
+
+# NetworkManager config
+config/NetworkManager/conf.d/20-alppinos.conf etc/NetworkManager/conf.d/
+
+# Bluetooth config
+config/bluetooth/main.conf etc/bluetooth/
+
+# SDDM config
+config/sddm.conf.d/alppinos.conf etc/sddm.conf.d/
+
+# GTKLock default config
+config/gtklock/gtklock.toml etc/skel/.config/gtklock/
+config/gtklock/gtklock.css etc/skel/.config/gtklock/

@@ -1,0 +1,161 @@
+# AlppinOS gtklock Configuration - macOS Style
+# Place in ~/.config/gtklock/gtklock.toml or /etc/skel/.config/gtklock/gtklock.toml
+
+[clock]
+enabled = true
+format = "%H:%M"
+date_format = "%A, %d %B %Y"
+timezone = "local"
+font = "Inter 96"
+font_weight = 200
+color = "#FFFFFF"
+date_font = "Inter 18"
+date_font_weight = 400
+date_color = "#EBEBF599"
+
+[date]
+enabled = true
+format = "%A, %d %B %Y"
+font = "Inter 18"
+font_weight = 400
+color = "#EBEBF599"
+
+[battery]
+enabled = true
+format = "{icon} {percent}%"
+charging_icon = "󰂄"
+discharging_icons = ["󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+font = "Inter 14"
+font_weight = 400
+color = "#EBEBF599"
+low_threshold = 20
+critical_threshold = 10
+low_color = "#FF9F0A"
+critical_color = "#FF453A"
+
+[input_indicator]
+enabled = true
+font = "Inter 14"
+font_weight = 400
+color = "#EBEBF57F"
+show_caps_lock = true
+show_num_lock = false
+show_scroll_lock = false
+caps_lock_text = "⇪ Caps Lock"
+num_lock_text = "⇭ Num Lock"
+
+[user_info]
+enabled = true
+show_username = true
+show_realname = true
+show_hostname = false
+username_font = "Inter 20"
+username_font_weight = 500
+username_color = "#FFFFFF"
+realname_font = "Inter 14"
+realname_font_weight = 400
+realname_color = "#EBEBF599"
+avatar_size = 96
+avatar_border_width = 2
+avatar_border_color = "#38383A80"
+avatar_shape = "circle"
+
+[media_controls]
+enabled = true
+player = "auto"
+format = "{title} - {artist}"
+max_length = 50
+font = "Inter 14"
+font_weight = 400
+color = "#EBEBF5B3"
+show_art = false
+art_size = 64
+art_border_radius = 8
+controls_font = "Inter 20"
+controls_color = "#FFFFFF"
+prev_icon = "󰒮"
+play_icon = "󰐊"
+pause_icon = "󰏤"
+next_icon = "󰒭"
+
+[background]
+type = "image"
+path = "/usr/share/alppinos/wallpapers/lockscreen.jpg"
+blur = 30
+opacity = 0.8
+fallback_color = "#1D1D1F"
+slideshow = false
+slideshow_interval = 300
+slideshow_directory = "/usr/share/alppinos/wallpapers/lockscreen/"
+
+[layout]
+# Main container
+main_spacing = 24
+main_padding = [48, 64]
+main_margin = [0, 0, 0, 0]
+main_halign = "center"
+main_valign = "center"
+
+# Clock section
+clock_margin_bottom = 8
+date_margin_bottom = 32
+
+# User info section
+user_info_margin_bottom = 32
+avatar_margin_bottom = 12
+
+# Password entry
+password_entry_margin_bottom = 16
+password_entry_padding = [16, 32]
+password_entry_font = "Inter 28"
+password_entry_letter_spacing = 16
+password_entry_background = "#2C2C2ECC"
+password_entry_border_radius = 16
+password_entry_border_width = 1
+password_entry_border_color = "#38383A80"
+password_entry_focus_border_color = "#007AFF"
+password_entry_focus_shadow = "0 0 0 4px #007AFF4D"
+password_entry_caret_color = "#007AFF"
+
+# Input indicator
+input_indicator_margin_bottom = 24
+
+# Battery
+battery_margin_bottom = 8
+
+# Media controls
+media_controls_margin_top = 16
+media_controls_padding_top = 16
+media_controls_border_top_width = 1
+media_controls_border_top_color = "#38383A4D"
+
+# Hint
+hint_margin_top = 24
+hint_font = "Inter 12"
+hint_font_weight = 400
+hint_color = "#EBEBF566"
+
+[animation]
+fade_in_duration = 300
+fade_out_duration = 200
+slide_distance = 20
+
+[security]
+# Require password after wake from suspend
+require_password_on_wake = true
+# Show failed attempts
+show_failed_attempts = true
+failed_attempts_color = "#FF453A"
+# Lock after failed attempts
+lock_after_attempts = 5
+lock_duration = 30
+
+[integration]
+# systemd/logind integration
+handle_lid_switch = "lock"
+handle_lid_switch_docked = "lock"
+idle_action = "lock"
+idle_timeout = 300
+# DPMS
+dpms_off_on_lock = true
+dpms_off_timeout = 600

@@ -1,0 +1,850 @@
+#!/bin/bash
+# Main custom configuration hook for AlppinOS
+
+set -e
+
+echo "Applying AlppinOS custom configuration..."
+
+# Create alppinos user (for live session)
+if ! id "alppinos" &>/dev/null; then
+    useradd -m -s /bin/bash -G sudo,video,audio,render,network,plugdev,bluetooth,lpadmin,scanner alppinos
+    echo "alppinos:alppinos" | chpasswd
+    echo "alppinos ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/alppinos
+fi
+
+# Root password for live session
+echo "root:alppinos" | chpasswd
+
+# Configure locale
+echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
+echo "es_ES.UTF-8 UTF-8" >> /etc/locale.gen
+locale-gen
+update-locale LANG=en_US.UTF-8
+
+# Configure timezone
+ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+
+# Configure hostname
+echo "alppinos" > /etc/hostname
+cat > /etc/hosts <<EOF
+127.0.0.1   localhost
+127.0.1.1   alppinos
+::1         localhost ip6-localhost ip6-loopback
+ff02::1     ip6-allnodes
+ff02::2     ip6-allrouters
+EOF
+
+# Enable services
+systemctl enable NetworkManager
+systemctl enable bluetooth
+systemctl enable pipewire
+systemctl enable wireplumber
+systemctl enable sddm
+systemctl enable systemd-resolved
+systemctl enable systemd-timesyncd
+systemctl enable fstrim.timer
+systemctl enable fwupd
+
+# Configure PipeWire for user sessions
+mkdir -p /etc/pipewire/pipewire.conf.d
+cat > /etc/pipewire/pipewire.conf.d/99-alppinos.conf <<'PIPEWIRE_EOF'
+context.properties = {
+    default.clock.rate = 48000
+    default.clock.quantum = 1024
+    default.clock.min-quantum = 32
+    default.clock.max-quantum = 8192
+}
+PIPEWIRE_EOF
+
+# Configure WirePlumber
+mkdir -p /etc/wireplumber/wireplumber.conf.d
+cat > /etc/wireplumber/wireplumber.conf.d/50-alppinos.lua <<'WIREPLUMBER_EOF'
+wireplumber.components = {
+    { name = "libwireplumber-module-lua-scripting" },
+    { name = "libwireplumber-module-alsa-sequencer" },
+    { name = "libwireplumber-module-libcamera" },
+    { name = "libwireplumber-module-metadata" },
+    { name = "libwireplumber-module-node-access" },
+    { name = "libwireplumber-module-policy-node" },
+    { name = "libwireplumber-module-portal-permissions" },
+    { name = "libwireplumber-module-profiler" },
+    { name = "libwireplumber-module-reserve-device" },
+    { name = "libwireplumber-module-session-policy" },
+    { name = "libwireplumber-module-standard-event-source" },
+    { name = "libwireplumber-module-switchboard" },
+}
+WIREPLUMBER_EOF
+
+# Configure NetworkManager
+mkdir -p /etc/NetworkManager/conf.d
+cat > /etc/NetworkManager/conf.d/20-alppinos.conf <<'NM_EOF'
+[main]
+dhcp=internal
+dns=systemd-resolved
+rc-manager=systemd-resolved
+
+[device]
+wifi.scan-rand-mac-address=yes
+
+[connection]
+wifi.cloned-mac-address=random
+ethernet.cloned-mac-address=random
+NM_EOF
+
+# Configure Bluetooth
+mkdir -p /etc/bluetooth
+cat > /etc/bluetooth/main.conf <<'BLUEZ_EOF'
+[General]
+Name = AlppinOS
+Class = 0x007c010c
+DiscoverableTimeout = 0
+AlwaysPairable = true
+PairableTimeout = 0
+AutoEnable = true
+Privacy = device
+JustWorksRepairing = always
+
+[Policy]
+AutoEnable = true
+ReconnectAttempts = 7
+ReconnectIntervals = 1, 2, 4, 8, 16, 32, 64
+
+[LE]
+Privacy = device
+BLUEZ_EOF
+
+# Configure SDDM
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/alppinos.conf <<'SDDM_EOF'
+[Autologin]
+User=alppinos
+Session=hyprland
+
+[General]
+InputMethod=qtvirtualkeyboard
+Numlock=on
+
+[Theme]
+Current=alppinos
+SDDM_EOF
+
+# Configure Hyprland environment variables
+mkdir -p /etc/environment.d
+cat > /etc/environment.d/90-alppinos.conf <<'ENV_EOF'
+# Wayland environment
+XDG_CURRENT_DESKTOP=Hyprland
+XDG_SESSION_DESKTOP=Hyprland
+XDG_SESSION_TYPE=wayland
+WAYLAND_DISPLAY=wayland-0
+
+# Qt
+QT_QPA_PLATFORM=wayland
+QT_QPA_PLATFORMTHEME=qt6ct
+QT_WAYLAND_DISABLE_WINDOWDECORATION=1
+QT_AUTO_SCREEN_SCALE_FACTOR=0
+
+# GTK
+GDK_BACKEND=wayland
+GTK_THEME=Adwaita:dark
+GTK_USE_PORTAL=1
+
+# Firefox/Thunderbird
+MOZ_ENABLE_WAYLAND=1
+MOZ_DBUS_REMOTE=1
+
+# Electron
+ELECTRON_OZONE_PLATFORM_HINT=auto
+
+# Java
+_JAVA_AWT_WM_NONREPARENTING=1
+
+# SDL
+SDL_VIDEODRIVER=wayland
+
+# Elementary
+ELM_DISPLAY=wl
+ELM_ACCEL=opengl
+
+# Hyprland
+HYPRLAND_INSTANCE_SIGNATURE=$(uuidgen)
+
+# AGS
+AGS_CONFIG_DIR=/usr/share/alppinos/ags
+ENV_EOF
+
+# Create AGS config directory
+mkdir -p /usr/share/alppinos/ags
+
+# Configure GTK settings for dark mode
+mkdir -p /etc/gtk-4.0
+cat > /etc/gtk-4.0/settings.ini <<'GTK_EOF'
+[Settings]
+gtk-theme-name=Adwaita:dark
+gtk-icon-theme-name=Papirus-Dark
+gtk-font-name=Inter 10
+gtk-cursor-theme-name=Bibata-Modern-Classic
+gtk-cursor-theme-size=24
+gtk-enable-animations=true
+gtk-enable-primary-paste=true
+gtk-application-prefer-dark-theme=true
+gtk-decoration-layout=close,minimize,maximize:
+GTK_EOF
+
+# Configure GTK3 as well
+mkdir -p /etc/gtk-3.0
+cat > /etc/gtk-3.0/settings.ini <<'GTK3_EOF'
+[Settings]
+gtk-theme-name=Adwaita-dark
+gtk-icon-theme-name=Papirus-Dark
+gtk-font-name=Inter 10
+gtk-cursor-theme-name=Bibata-Modern-Classic
+gtk-cursor-theme-size=24
+gtk-enable-animations=true
+gtk-application-prefer-dark-theme=true
+gtk-decoration-layout=close,minimize,maximize:
+GTK3_EOF
+
+# Configure Qt6CT
+mkdir -p /etc/xdg/qt6ct
+cat > /etc/xdg/qt6ct/qt6ct.conf <<'QT6CT_EOF'
+[Appearance]
+standard_dialogs=dark
+style=adwaita-dark
+color_scheme_path=/usr/share/alppinos/qt6ct/colors/alppinos.conf
+icon_theme=Papirus-Dark
+font="Inter,10,-1,5,50,0,0,0,0,0"
+
+[Fonts]
+fixed="JetBrains Mono,10,-1,5,50,0,0,0,0,0"
+general="Inter,10,-1,5,50,0,0,0,0,0"
+
+[Interface]
+activate_item_on_single_click=1
+buttonbox_layout=0
+cursor_flash_time=1000
+dialog_buttons_have_icons=1
+double_click_interval=400
+gui_effects=General,AnimateMenu,AnimateCombo,AnimateTooltip,AnimateToolBox
+menus_have_icons=true
+show_shortcuts_in_context_menus=true
+stylesheets=@Invalid()
+toolbutton_style=ToolButtonTextOnly
+wheel_scroll_lines=3
+
+[QPlatformTheme]
+use_gtk3=true
+QT6CT_EOF
+
+# Create qt6ct color scheme
+mkdir -p /usr/share/alppinos/qt6ct/colors
+cat > /usr/share/alppinos/qt6ct/colors/alppinos.conf <<'QTCOLOR_EOF'
+[ColorScheme]
+background=#1D1D1F
+foreground=#FFFFFF
+button=#2C2C2E
+button_text=#FFFFFF
+base=#1D1D1F
+alternate_base=#2C2C2E
+tooltip_base=#2C2C2E
+tooltip_text=#FFFFFF
+highlight=#007AFF
+highlighted_text=#FFFFFF
+link=#007AFF
+link_visited=#BF5AF2
+window=#1D1D1F
+window_text=#FFFFFF
+light=#38383A
+midlight=#48484A
+mid=#636366
+dark=#8E8E93
+shadow=#000000
+QTCOLOR_EOF
+
+# Configure XDG user dirs
+mkdir -p /etc/xdg/user-dirs.defaults
+cat > /etc/xdg/user-dirs.defaults <<'XDG_EOF'
+DESKTOP=Desktop
+DOWNLOAD=Downloads
+TEMPLATES=Templates
+PUBLICSHARE=Public
+DOCUMENTS=Documents
+MUSIC=Music
+PICTURES=Pictures
+VIDEOS=Videos
+XDG_EOF
+
+# Configure Flatpak
+flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo --system
+flatpak remote-modify --system flathub --enable
+
+# Configure Hyprland default config
+mkdir -p /usr/share/hyprland
+cat > /usr/share/hyprland/hyprland.conf <<'HYPR_EOF'
+# AlppinOS Hyprland Configuration
+# This is the system-wide default, user config in ~/.config/hypr/hyprland.conf
+
+monitor=,preferred,auto,auto
+
+input {
+    kb_layout = us
+    kb_variant =
+    kb_model =
+    kb_options =
+    kb_rules =
+    follow_mouse = 1
+    touchpad {
+        natural_scroll = true
+        tap-to-click = true
+        drag_lock = false
+        disable_while_typing = true
+    }
+    sensitivity = 0
+}
+
+general {
+    gaps_in = 5
+    gaps_out = 10
+    border_size = 2
+    col.active_border = rgba(007AFFff) rgba(30D158ff) 45deg
+    col.inactive_border = rgba(38383Aff)
+    layout = dwindle
+    allow_tearing = false
+    no_focus_fallback = true
+}
+
+decoration {
+    rounding = 12
+    blur {
+        enabled = true
+        size = 8
+        passes = 3
+        new_optimizations = true
+        xray = false
+    }
+    drop_shadow = true
+    shadow_range = 15
+    shadow_render_power = 3
+    col.shadow = rgba(00000099)
+    active_opacity = 1.0
+    inactive_opacity = 0.95
+    fullscreen_opacity = 1.0
+    dim_inactive = false
+    dim_strength = 0.1
+    dim_special = 0.2
+    dim_around = false
+}
+
+animations {
+    enabled = true
+    bezier = myBezier, 0.05, 0.9, 0.1, 1.05
+    animation = windows, 1, 8, myBezier
+    animation = windowsOut, 1, 7, default, popin 80%
+    animation = border, 1, 10, default
+    animation = borderangle, 1, 8, default
+    animation = fade, 1, 7, default
+    animation = workspaces, 1, 6, default
+    animation = specialWorkspace, 1, 5, default
+}
+
+dwindle {
+    pseudotile = true
+    preserve_split = true
+    no_gaps_when_only = false
+    split_width_multiplier = 1.0
+    use_active_for_split = false
+}
+
+master {
+    new_is_master = true
+    new_on_top = true
+}
+
+gestures {
+    workspace_swipe = true
+    workspace_swipe_fingers = 3
+    workspace_swipe_distance = 300
+    workspace_swipe_invert = false
+    workspace_swipe_min_speed_to_force = 30
+    workspace_swipe_cancel_on_mouse_move = true
+    border_swipe = true
+    border_swipe_fingers = 3
+}
+
+misc {
+    disable_hyprland_logo = true
+    vfr = true
+    mouse_move_enables_dpms = true
+    key_release_ignores_modifiers = false
+    focus_on_activate = true
+    focus_on_destroy = true
+    focus_on_close = true
+    vrr = 1
+    enable_swallow = true
+    swallow_regex = ^(foot|kitty|alacritty|wezterm)$
+    check_new_version = true
+    new_version_check_interval = 86400
+}
+
+# Keybindings (SUPER = MOD)
+$mainMod = SUPER
+
+bind = $mainMod, Return, exec, kitty
+bind = $mainMod, Space, exec, ags -l launcher
+bind = $mainMod, Q, killactive,
+bind = $mainMod, F, fullscreen,
+bind = $mainMod, V, togglefloating,
+bind = $mainMod, P, pseudo,
+bind = $mainMod, J, togglesplit,
+bind = $mainMod, S, exec, grim -g "$(slurp)" - | wl-copy
+bind = $mainMod, C, exec, grim -g "$(slurp)" ~/Pictures/Screenshots/$(date +%Y%m%d-%H%M%S).png
+bind = $mainMod, E, exec, thunar
+bind = $mainMod, L, exec, gtklock
+bind = $mainMod, R, reload,
+bind = $mainMod, M, exit,
+bind = $mainMod, W, exec, wofi --show drun
+bind = $mainMod, Print, exec, grim - | wl-copy
+bind = $mainMod SHIFT, Print, exec, grim -g "$(slurp)" - | wl-copy
+bind = $mainMod, period, exec, ags -l quicksettings
+bind = $mainMod, comma, exec, ags -l notifications
+
+# Media keys
+bind = , XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+
+bind = , XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+bind = , XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
+bind = , XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle
+bind = , XF86MonBrightnessUp, exec, brightnessctl set 5%+
+bind = , XF86MonBrightnessDown, exec, brightnessctl set 5%-
+bind = , XF86AudioPlay, exec, playerctl play-pause
+bind = , XF86AudioNext, exec, playerctl next
+bind = , XF86AudioPrev, exec, playerctl previous
+bind = , XF86AudioStop, exec, playerctl stop
+
+# Workspace bindings
+bind = $mainMod, 1, workspace, 1
+bind = $mainMod, 2, workspace, 2
+bind = $mainMod, 3, workspace, 3
+bind = $mainMod, 4, workspace, 4
+bind = $mainMod, 5, workspace, 5
+bind = $mainMod, 6, workspace, 6
+bind = $mainMod, 7, workspace, 7
+bind = $mainMod, 8, workspace, 8
+bind = $mainMod, 9, workspace, 9
+bind = $mainMod, 0, workspace, 10
+
+bind = $mainMod SHIFT, 1, movetoworkspace, 1
+bind = $mainMod SHIFT, 2, movetoworkspace, 2
+bind = $mainMod SHIFT, 3, movetoworkspace, 3
+bind = $mainMod SHIFT, 4, movetoworkspace, 4
+bind = $mainMod SHIFT, 5, movetoworkspace, 5
+bind = $mainMod SHIFT, 6, movetoworkspace, 6
+bind = $mainMod SHIFT, 7, movetoworkspace, 7
+bind = $mainMod SHIFT, 8, movetoworkspace, 8
+bind = $mainMod SHIFT, 9, movetoworkspace, 9
+bind = $mainMod SHIFT, 0, movetoworkspace, 10
+
+# Move focus
+bind = $mainMod, left, movefocus, l
+bind = $mainMod, right, movefocus, r
+bind = $mainMod, up, movefocus, u
+bind = $mainMod, down, movefocus, d
+
+# Move windows
+bind = $mainMod SHIFT, left, movewindow, l
+bind = $mainMod SHIFT, right, movewindow, r
+bind = $mainMod SHIFT, up, movewindow, u
+bind = $mainMod SHIFT, down, movewindow, d
+
+# Resize windows
+bind = $mainMod CTRL, left, resizewindowpixel, 20 0
+bind = $mainMod CTRL, right, resizewindowpixel, -20 0
+bind = $mainMod CTRL, up, resizewindowpixel, 0 20
+bind = $mainMod CTRL, down, resizewindowpixel, 0 -20
+
+# Special workspace (scratchpad)
+bind = $mainMod, grave, togglespecialworkspace, magic
+bind = $mainMod SHIFT, grave, movetoworkspace, special:magic
+
+# Window rules
+windowrulev2 = float, class:^(pavucontrol|blueman-manager|nm-connection-editor|gnome-calculator|gnome-calendar|gnome-clocks)$
+windowrulev2 = float, title:^(Picture-in-Picture)$
+windowrulev2 = opacity 0.95, class:^(foot|kitty)$
+windowrulev2 = animation popin, class:^(wofi|rofi|ags)$
+
+# Startup
+exec-once = ags
+exec-once = nm-applet --indicator
+exec-once = blueman-applet
+exec-once = kanshi
+exec-once = dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+exec-once = systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+HYPR_EOF
+
+# Configure Kitty default config
+mkdir -p /etc/kitty
+cat > /etc/kitty/kitty.conf <<'KITTY_EOF'
+# AlppinOS Kitty Configuration
+
+font_family      Inter
+bold_font        auto
+italic_font      auto
+bold_italic_font auto
+font_size        11.0
+
+# Shell
+shell            /bin/bash
+
+# Window
+window_padding_width 15
+background_opacity 0.95
+background_blur 30
+initial_window_width 1200
+initial_window_height 800
+remember_window_size yes
+window_margin_width 5
+window_margin_height 5
+hide_window_decorations yes
+decorations_interval 0
+
+# Tab bar
+tab_bar_style    fade
+tab_bar_min_tabs 2
+tab_bar_edge     bottom
+tab_bar_margin   5
+tab_powerline_style slanted
+tab_activity_symbol_none
+
+# Colors (macOS-style dark)
+background #1D1D1F
+foreground #FFFFFF
+selection_background #007AFF
+selection_foreground #FFFFFF
+
+# Black
+color0 #1D1D1F
+color8 #48484A
+
+# Red
+color1 #FF453A
+color9 #FF6B5A
+
+# Green
+color2 #30D158
+color10 #4CD964
+
+# Yellow
+color3 #FF9F0A
+color11 #FFB340
+
+# Blue
+color4 #007AFF
+color12 #0A84FF
+
+# Magenta
+color5 #BF5AF2
+color13 #DA70D6
+
+# Cyan
+color6 #5AC8FA
+color14 #64D2FF
+
+# White
+color7 #EBEBF5
+color15 #FFFFFF
+
+# Cursor
+cursor #007AFF
+cursor_text_color #1D1D1F
+
+# URL
+url_color #007AFF
+
+# Scrollback
+scrollback_lines 10000
+scrollback_pager less +G
+
+# Performance
+repaint_delay 5
+input_delay 3
+sync_to_monitor yes
+gpu_preferred yes
+KITTY_EOF
+
+# Configure Thunar
+mkdir -p /etc/xdg/Thunar
+cat > /etc/xdg/Thunar/thunarrc <<'THUNAR_EOF'
+[Configuration]
+DefaultView=ThunarDetailsView
+ShowHidden=false
+ShowThumbnails=always
+ThumbnailSize=128
+LastCompactViewZoomLevel=THUNAR_ZOOM_LEVEL_100PERCENT
+LastDetailsViewZoomLevel=THUNAR_ZOOM_LEVEL_100PERCENT
+LastDetailsViewFixedColumns=false
+LastDetailsViewColumnOrder=THUNAR_COLUMN_NAME,THUNAR_COLUMN_SIZE,THUNAR_COLUMN_TYPE,THUNAR_COLUMN_DATE_MODIFIED
+LastDetailsViewColumnWidths=50,20,20,20
+LastIconViewZoomLevel=THUNAR_ZOOM_LEVEL_100PERCENT
+LastLocationBar=ThunarLocationEntry
+LastSeparatorPosition=170
+LastShowHidden=false
+LastSidePane=ThunarShortcutsPane
+LastSortColumn=THUNAR_COLUMN_NAME
+LastSortOrder=GTK_SORT_ASCENDING
+LastStatusbarVisible=true
+LastView=ThunarDetailsView
+LastWindowHeight=600
+LastWindowMaximized=false
+LastWindowWidth=800
+MiscSingleClick=false
+MiscExecutableTextFiles=ask
+ShortcutsViewBookmarks=TRUE
+ShortcutsViewTreepane=TRUE
+StatusbarVisible=TRUE
+ToolbarStyle=THUNAR_TOOLBAR_STYLE_ICONS
+TreePaneWidth=170
+VolumeManagerAutoMountDrives=TRUE
+VolumeManagerAutoMountMedia=TRUE
+VolumeManagerAutoOpen=FALSE
+VolumeManagerAutoRun=FALSE
+THUNAR_EOF
+
+# Thunar custom actions (uca.xml)
+mkdir -p /etc/xdg/Thunar
+cat > /etc/xdg/Thunar/uca.xml <<'UCA_EOF'
+<?xml encoding="UTF-8" version="1.0"?>
+<actions>
+<action>
+    <icon>terminal</icon>
+    <name>Open Terminal Here</name>
+    <unique-id>1700000001-1</unique-id>
+    <command>kitty --working-directory %f</command>
+    <description>Open a terminal in the current folder</description>
+    <patterns>*</patterns>
+    <directories/>
+</action>
+<action>
+    <icon>text-editor</icon>
+    <name>Edit as Root</name>
+    <unique-id>1700000001-2</unique-id>
+    <command>pkexec gnome-text-editor %f</command>
+    <description>Edit file as administrator</description>
+    <patterns>*</patterns>
+    <text-files/>
+</action>
+<action>
+    <icon>folder-new</icon>
+    <name>Create Folder</name>
+    <unique-id>1700000001-3</unique-id>
+    <command>mkdir -p %n</command>
+    <description>Create a new folder</description>
+    <patterns>*</patterns>
+    <directories/>
+</action>
+<action>
+    <icon>archive-extract</icon>
+    <name>Extract Here</name>
+    <unique-id>1700000001-4</unique-id>
+    <command>cd %d && tar -xf %n</command>
+    <description>Extract archive to current folder</description>
+    <patterns>*.tar;*.tar.gz;*.tgz;*.tar.bz2;*.tbz2;*.tar.xz;*.txz;*.zip;*.rar;*.7z</patterns>
+    <other-files/>
+</action>
+<action>
+    <icon>archive-create</icon>
+    <name>Compress...</name>
+    <unique-id>1700000001-5</unique-id>
+    <command>thunar-archive-plugin-create %F</command>
+    <description>Create compressed archive</description>
+    <patterns>*</patterns>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+    <directories/>
+</action>
+<action>
+    <icon>preferences-system</icon>
+    <name>Properties</name>
+    <unique-id>1700000001-6</unique-id>
+    <command>thunar-properties %F</command>
+    <description>Show file properties</description>
+    <patterns>*</patterns>
+    <audio-files/>
+    <image-files/>
+    <other-files/>
+    <text-files/>
+    <video-files/>
+    <directories/>
+</action>
+</actions>
+UCA_EOF
+
+# Create default user config directories
+mkdir -p /etc/skel/.config/hypr
+mkdir -p /etc/skel/.config/kitty
+mkdir -p /etc/skel/.config/gtk-4.0
+mkdir -p /etc/skel/.config/gtk-3.0
+mkdir -p /etc/skel/.config/ags
+mkdir -p /etc/skel/.config/gtklock
+mkdir -p /etc/skel/.local/share/applications
+mkdir -p /etc/skel/.local/bin
+mkdir -p /etc/skel/Pictures/Screenshots
+mkdir -p /etc/skel/Downloads
+mkdir -p /etc/skel/Documents
+mkdir -p /etc/skel/Music
+mkdir -p /etc/skel/Videos
+
+# Copy default configs to skel
+cp /usr/share/hyprland/hyprland.conf /etc/skel/.config/hypr/hyprland.conf
+cp /etc/kitty/kitty.conf /etc/skel/.config/kitty/kitty.conf
+cp /etc/gtk-4.0/settings.ini /etc/skel/.config/gtk-4.0/settings.ini
+cp /etc/gtk-3.0/settings.ini /etc/skel/.config/gtk-3.0/settings.ini
+
+# AGS default config will be copied from /usr/share/alppinos/ags/
+# Create symlink
+ln -sf /usr/share/alppinos/ags /etc/skel/.config/ags
+
+# gtklock default config
+mkdir -p /etc/skel/.config/gtklock
+cat > /etc/skel/.config/gtklock/gtklock.toml <<'GTKLOCK_EOF'
+[clock]
+format = "%H:%M"
+date_format = "%A, %d %B %Y"
+timezone = "local"
+
+[date]
+enabled = true
+
+[battery]
+enabled = true
+format = "{icon} {percent}%"
+charging_icon = "󰂄"
+discharging_icons = ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"]
+
+[input_indicator]
+enabled = true
+
+[user_info]
+enabled = true
+show_username = true
+show_realname = true
+
+[media_controls]
+enabled = true
+player = "auto"
+format = "{title} - {artist}"
+
+[background]
+type = "image"
+path = "/usr/share/alppinos/wallpapers/lockscreen.jpg"
+blur = 30
+opacity = 0.8
+GTKLOCK_EOF
+
+# gtklock CSS (macOS style)
+cat > /etc/skel/.config/gtklock/gtklock.css <<'GTKLOCK_CSS_EOF'
+/* AlppinOS gtklock - macOS Style */
+
+* {
+    font-family: "Inter", "SF Pro Display", "Noto Sans", sans-serif;
+    color: #FFFFFF;
+}
+
+window {
+    background-color: transparent;
+}
+
+#main-box {
+    background-color: rgba(29, 29, 31, 0.72);
+    backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(56, 56, 58, 0.5);
+    padding: 48px 64px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+#clock {
+    font-size: 96px;
+    font-weight: 200;
+    letter-spacing: -4px;
+    margin-bottom: 8px;
+}
+
+#date {
+    font-size: 18px;
+    font-weight: 400;
+    color: rgba(235, 235, 245, 0.6);
+    margin-bottom: 32px;
+}
+
+#user-info {
+    margin-bottom: 32px;
+}
+
+#avatar {
+    border-radius: 50%;
+    border: 2px solid rgba(56, 56, 58, 0.5);
+    margin-bottom: 12px;
+}
+
+#username {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+#realname {
+    font-size: 14px;
+    color: rgba(235, 235, 245, 0.6);
+}
+
+#password-entry {
+    font-size: 28px;
+    letter-spacing: 16px;
+    padding: 16px 32px;
+    background-color: rgba(44, 44, 46, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(56, 56, 58, 0.5);
+    margin-bottom: 16px;
+    caret-color: #007AFF;
+}
+
+#password-entry:focus {
+    border-color: #007AFF;
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.3);
+}
+
+#input-indicator {
+    font-size: 14px;
+    color: rgba(235, 235, 245, 0.5);
+    margin-bottom: 24px;
+}
+
+#battery {
+    font-size: 14px;
+    color: rgba(235, 235, 245, 0.6);
+    margin-bottom: 8px;
+}
+
+#media-controls {
+    font-size: 14px;
+    color: rgba(235, 235, 245, 0.7);
+    padding-top: 16px;
+    border-top: 1px solid rgba(56, 56, 58, 0.3);
+}
+
+#hint {
+    font-size: 12px;
+    color: rgba(235, 235, 245, 0.4);
+    margin-top: 24px;
+}
+GTKLOCK_CSS_EOF
+
+# Set proper permissions
+chown -R alppinos:alppinos /home/alppinos 2>/dev/null || true
+chmod 700 /home/alppinos/.ssh 2>/dev/null || true
+
+# Clean up apt cache
+apt-get clean
+rm -rf /var/lib/apt/lists/*
+
+echo "AlppinOS custom configuration applied successfully"

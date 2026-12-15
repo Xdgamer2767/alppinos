@@ -1,18 +1,11 @@
 # alppinos-desktop - Desktop environment packages
 hyprland
 hyprland-protocols
-hyprcursor
-hyprgraphics
-hyprland-qtutils
-hyprland-qt-support
 xdg-desktop-portal-hyprland
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 wayland-protocols
 wayland-utils
-wlroots0.18
-libwlroots12
-libwlroots-dev
 ags
 gjs
 libgjs0t
@@ -41,9 +34,9 @@ gir1.2-gtk-4.0
 gir1.2-adw-1
 gir1.2-gdkpixbuf-2.0
 gir1.2-glib-2.0
-gir1.2-gio-2.0
+gir1.2-freedesktop
 gir1.2-pango-1.0
-gir1.2-cairo-1.0
+# gir1.2-cairo (incluido en gir1.2-freedesktop)
 gir1.2-secret-1
 gir1.2-soup-3.0
 gir1.2-networkmanager-1.0
@@ -53,13 +46,7 @@ gir1.2-pulseaudio-1.0
 gtklock
 gtklock-common
 swaylock
-swaylock-effects
 sddm
-sddm-theme-breeze
-qt6-base-dev
-qt6-declarative-dev
-qt6-quickcontrols2-dev
-qt6-svg-dev
 kitty
 kitty-terminfo
 thunar

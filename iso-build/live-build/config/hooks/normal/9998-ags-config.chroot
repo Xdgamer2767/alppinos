@@ -28,9 +28,8 @@ apt-get install -y --no-install-recommends \
     gir1.2-adw-1 \
     gir1.2-gdkpixbuf-2.0 \
     gir1.2-glib-2.0 \
-    gir1.2-gio-2.0 \
+    gir1.2-freedesktop \
     gir1.2-pango-1.0 \
-    gir1.2-cairo-1.0 \
     gir1.2-secret-1 \
     gir1.2-soup-3.0 \
     gir1.2-networkmanager-1.0 \
@@ -38,13 +37,10 @@ apt-get install -y --no-install-recommends \
     gir1.2-bluez-1.0 \
     gir1.2-pulseaudio-1.0 \
     gir1.2-graphene-1.0 \
-    gir1.2-gst-1.0 \
-    gir1.2-gstapp-1.0 \
-    gir1.2-gstaudio-1.0 \
-    gir1.2-gstpbutils-1.0 \
-    gir1.2-gstvideo-1.0 \
-    gir1.2-gdk-4.0 \
-    gir1.2-gsk-4.0 \
+     \
+     \
+     \
+     \
     libglib2.0-dev \
     libcairo2-dev \
     libpango-1.0-dev \

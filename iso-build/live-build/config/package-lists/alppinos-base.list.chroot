@@ -1,9 +1,6 @@
 # alppinos-base - Base system packages
 linux-image-amd64
 linux-headers-amd64
-firmware-linux
-firmware-linux-free
-firmware-linux-nonfree
 systemd
 systemd-sysv
 systemd-resolved

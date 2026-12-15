@@ -101,9 +101,9 @@ if [[ $EUID -ne 0 ]]; then
     exit 1
 fi
 
-# Check dependencies
+# Check dependencies (real commands, not package names)
 log_info "Checking dependencies..."
-for cmd in lb debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin; do
+for cmd in lb debootstrap mksquashfs unsquashfs xorriso grub-pc-install grub-pc-efi-amd64; do
     if ! command -v "$cmd" &>/dev/null; then
         log_error "Missing dependency: $cmd"
         log_info "Install with: apt-get install live-build debootstrap squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin"

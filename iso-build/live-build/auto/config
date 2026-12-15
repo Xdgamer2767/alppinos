@@ -21,7 +21,7 @@ lb config noauto \
     --cache-indices false \
     --cache-packages false \
     --chroot-filesystem squashfs \
-    --compression zstd \
+    --compression xz \
     --debootstrap-options "--variant=minbase --include=systemd,systemd-sysv,dbus,policykit-1,sudo,apt,ca-certificates,gnupg,curl,wget,git,vim,nano,htop,btop,fastfetch,locales,keyboard-configuration,console-setup,tzdata,debconf,debconf-i18n,whiptail,dialog,lsb-release,os-release,initramfs-tools,dracut,grub-pc,grub-efi-amd64,grub-efi-amd64-bin,grub-efi-amd64-signed,shim-signed,efibootmgr,cryptsetup,cryptsetup-initramfs,lvm2,btrfs-progs,dosfstools,e2fsprogs,f2fs-tools,xfsprogs,parted,gdisk,fdisk,util-linux,mount,udev,kmod,module-init-tools,procps,psmisc,iproute2,iputils-ping,net-tools,ethtool,wireless-tools,wpasupplicant,iw,rfkill,bluez,bluez-tools,bluez-obexd,pipewire,pipewire-audio-client-libraries,pipewire-pulse,pipewire-alsa,pipewire-jack,wireplumber,libspa-0.2-bluetooth,libspa-0.2-jack,gstreamer1.0-pipewire,network-manager,network-manager-gnome,modemmanager,ppp,usb-modeswitch,mobile-broadband-provider-info,flatpak,flatpak-xdg-utils,xdg-desktop-portal,xdg-desktop-portal-gtk,xdg-utils,fontconfig,fonts-dejavu-core,fonts-liberation2,fonts-noto-core,fonts-noto-mono,fonts-noto-color-emoji,fonts-jetbrains-mono,fonts-inter,libgl1-mesa-dri,libgl1-mesa-glx,libglx-mesa0,libegl-mesa0,libgbm1,libwayland-client0,libwayland-server0,libwayland-cursor0,libwayland-egl1,mesa-vulkan-drivers,vulkan-tools,intel-media-va-driver,va-driver-all,vdpau-driver-all,libva2,libva-drm2,libva-x11-2,i965-va-driver,mesa-va-drivers,mesa-vdpau-drivers" \
     --firmware-binary true \
     --firmware-chroot true \

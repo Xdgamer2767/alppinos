@@ -8,7 +8,7 @@ systemd
 systemd-sysv
 systemd-resolved
 dbus
-policykit-1
+polkitd
 sudo
 apt
 apt-utils
@@ -41,7 +41,6 @@ debconf-i18n
 whiptail
 dialog
 lsb-release
-os-release
 initramfs-tools
 dracut
 grub-pc
@@ -65,7 +64,6 @@ util-linux
 mount
 udev
 kmod
-module-init-tools
 procps
 psmisc
 iproute2
@@ -108,9 +106,9 @@ fonts-noto-color-emoji
 fonts-jetbrains-mono
 fonts-inter
 libgl1-mesa-dri
-libgl1-mesa-glx
-libglx-mesa0
-libegl-mesa0
+libgl1
+libglx0
+libegl1
 libgbm1
 libwayland-client0
 libwayland-server0

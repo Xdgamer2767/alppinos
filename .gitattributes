@@ -1,0 +1,19 @@
+# Todo el texto en LF: live-build y los scripts .sh lo exigen en Linux/CI.
+# Aunque edites en Windows, Git normaliza el EOL al commitear el repo.
+* text=auto eol=lf
+
+# Binarios (no normalizar)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.svg binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.deb binary
+*.iso binary
+*.gz binary
+*.xz binary
+*.zip binary

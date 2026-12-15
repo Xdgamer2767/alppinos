@@ -1,10 +1,13 @@
 # Build artifacts
-out/
+/out/
 *.iso
+*.iso.sha256
 *.sha256
 *.md5
 
-# live-build cache/chroot
+# live-build: estado generado por `lb config` / `lb build` (no es fuente)
+iso-build/live-build/.build/
+iso-build/live-build/.lock
 iso-build/live-build/cache/
 iso-build/live-build/chroot/
 iso-build/live-build/binary/
@@ -13,8 +16,34 @@ iso-build/live-build/config/binary
 iso-build/live-build/config/bootstrap
 iso-build/live-build/config/chroot
 iso-build/live-build/config/common
-iso-build/live-build/config/hooks/
+iso-build/live-build/config/source
+iso-build/live-build/config/apt/
+iso-build/live-build/config/archives/
+iso-build/live-build/config/bootloaders/
+iso-build/live-build/config/debian-installer/
+iso-build/live-build/config/includes/
+iso-build/live-build/config/includes.binary/
+iso-build/live-build/config/includes.bootstrap/
+iso-build/live-build/config/includes.chroot_after_packages/
+iso-build/live-build/config/includes.chroot_before_packages/
+iso-build/live-build/config/includes.installer/
+iso-build/live-build/config/includes.source/
+iso-build/live-build/config/packages/
+iso-build/live-build/config/packages.binary/
+iso-build/live-build/config/packages.chroot/
+iso-build/live-build/config/preseed/
+iso-build/live-build/config/rootfs/
+iso-build/live-build/config/sed*
 iso-build/live-build/auto/*.log
+# Copias generadas por scripts/build-iso.sh (las fuentes son alppinos-*.list.chroot)
+iso-build/live-build/config/package-lists/base.list.chroot
+iso-build/live-build/config/package-lists/desktop.list.chroot
+iso-build/live-build/config/package-lists/ags.list.chroot
+iso-build/live-build/config/package-lists/apps.list.chroot
+# Hooks symlink generados por `lb config` -> /usr/share/live/build/... (no existen en Windows/CI sin lb config)
+iso-build/live-build/config/hooks/
+!iso-build/live-build/config/hooks/normal/
+!iso-build/live-build/config/hooks/normal/999*.chroot
 
 # Rust
 installer/target/
@@ -22,16 +51,12 @@ settings-app/target/
 oobe/target/
 **/Cargo.lock
 
-# OS
+# OS / editores
 .DS_Store
 Thumbs.db
-
-# Editor
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Temporary
 *.tmp
 *.log

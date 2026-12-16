@@ -102,6 +102,11 @@ if [[ $EUID -ne 0 ]] && [[ ! -f /.dockerenv ]]; then
     exit 1
 fi
 
+# Debug: show environment
+log_info "EUID=$EUID, dockerenv=$(test -f /.dockerenv && echo yes || echo no)"
+log_info "PWD=$(pwd)"
+log_info "ISO_BUILD_DIR=$ISO_BUILD_DIR"
+
 # Check dependencies (real commands, not package names)
 log_info "Checking dependencies..."
 for cmd in lb debootstrap mksquashfs xorriso; do
@@ -179,6 +184,8 @@ esac
 # Run lb config first (required before lb build)
 log_info "Running lb config..."
 cd "$ISO_BUILD_DIR"
+log_info "Contents of config/:"
+ls -la config/
 if ! lb config; then
     log_error "lb config failed"
     exit 1
@@ -187,6 +194,7 @@ fi
 # Build the ISO
 log_info "Building ISO with live-build..."
 cd "$ISO_BUILD_DIR"
+log_info "Running lb build..."
 
 # Time the build
 START_TIME=$(date +%s)

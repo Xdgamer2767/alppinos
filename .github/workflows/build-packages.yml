@@ -46,15 +46,16 @@ jobs:
                 debootstrap debhelper devscripts lintian \
                 gnupg curl
 
-              # Build packages in order (meta-packages only need source builds)
+              # Build packages in order (meta-packages need binary builds for .deb output)
               for pkg in alppinos-base alppinos-ags alppinos-desktop alppinos-config alppinos-branding alppinos-sddm-theme alppinos-lockscreen alppinos-settings alppinos-oobe alppinos-installer; do
                 if [ -d packages/\$pkg ]; then
                   cd packages/\$pkg
-                  debuild -S -sd -uc -us
+                  debuild -b -uc -us
                   cd ../..
                 fi
               done
               mkdir -p out/packages
+              cp packages/*.deb out/packages/ 2>/dev/null || true
               cp packages/*.dsc out/packages/ 2>/dev/null || true
               cp packages/*.tar.* out/packages/ 2>/dev/null || true
               cp packages/*.buildinfo out/packages/ 2>/dev/null || true

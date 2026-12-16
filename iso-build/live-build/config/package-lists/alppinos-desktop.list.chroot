@@ -8,7 +8,7 @@ wayland-protocols
 wayland-utils
 ags
 gjs
-libgjs0t
+libgjs0g
 libgtk-4-1
 libgtk-4-dev
 libadwaita-1-0
@@ -44,7 +44,8 @@ gir1.2-upowerglib-1.0
 gir1.2-bluez-1.0
 gir1.2-pulseaudio-1.0
 gtklock
-gtklock-common
+gtklock-playerctl-module
+gtklock-userinfo-module
 swaylock
 sddm
 kitty
@@ -58,7 +59,6 @@ tumbler-plugins-extra
 ffmpegthumbnailer
 poppler-utils
 polkit-kde-agent-1
-polkit-gnome
 kanshi
 grim
 slurp
@@ -66,10 +66,8 @@ wl-clipboard
 wofi
 rofi-wayland
 bemenu
-bemenu-wayland
 mako
 mako-notifier
-notify-send
 libnotify-bin
 xdg-user-dirs
 xdg-user-dirs-gtk
@@ -90,13 +88,10 @@ gnome-weather
 gnome-system-monitor
 btop
 htop
-neofetch
 fastfetch
 pavucontrol
 pavucontrol-qt
-pavucontrol-pipewire
 blueman
-blueberry
 network-manager-gnome
 nm-connection-editor
 fwupd
@@ -108,4 +103,4 @@ flatpak-builder
 ostree
 libostree-1-1
 appstream
-libappstream4
+libappstream5

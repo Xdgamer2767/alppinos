@@ -7,7 +7,6 @@ foot
 foot-terminfo
 btop
 fastfetch
-neofetch
 grim
 slurp
 wl-clipboard
@@ -15,10 +14,8 @@ wl-clipboard-extra
 wofi
 rofi-wayland
 bemenu
-bemenu-wayland
 mako
 mako-notifier
-notify-send
 libnotify-bin
 xdg-user-dirs
 xdg-user-dirs-gtk
@@ -40,7 +37,6 @@ gnome-system-monitor
 pavucontrol
 pavucontrol-qt
 blueman
-blueberry
 network-manager-gnome
 nm-connection-editor
 fwupd

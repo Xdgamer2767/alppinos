@@ -10,7 +10,7 @@ Package: alppinos-ags
 Architecture: all
 Depends: ${misc:Depends},
  gjs,
- libgjs0t,
+ libgjs0g,
  libgtk-4-1,
  libgtk-4-dev,
  libadwaita-1-0,

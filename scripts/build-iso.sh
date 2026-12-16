@@ -96,7 +96,8 @@ log_info "Profile: $PROFILE"
 log_info "Output directory: $OUTPUT_DIR"
 
 # Check if running as root (required for live-build)
-if [[ $EUID -ne 0 ]]; then
+# In Docker container we run as root, so skip this check if we're in a container
+if [[ $EUID -ne 0 ]] && [[ ! -f /.dockerenv ]]; then
     log_error "This script must be run as root (sudo)"
     exit 1
 fi

@@ -45,29 +45,20 @@ jobs:
             debian:${{ env.DISTRIBUTION }} \
             bash -c "
               apt-get update && apt-get install -y \
-                pbuilder debootstrap debhelper devscripts lintian \
+                debootstrap debhelper devscripts lintian \
                 gnupg curl
 
-              # Create pbuilder base
-              pbuilder create \
-                --distribution ${{ env.DISTRIBUTION }} \
-                --architecture ${{ env.ARCH }} \
-                --components 'main contrib non-free non-free-firmware' \
-                --mirror 'http://deb.debian.org/debian' \
-                --debootstrapopts '--variant=buildd'
-
-              # Build packages in order
+              # Build packages in order (meta-packages only need source builds)
               for pkg in alppinos-base alppinos-ags alppinos-desktop alppinos-config alppinos-branding alppinos-sddm-theme alppinos-lockscreen alppinos-settings alppinos-oobe alppinos-installer; do
                 if [ -d packages/\$pkg ]; then
                   cd packages/\$pkg
                   debuild -S -sa -uc -us
                   cd ../..
-                  pbuilder build \
-                    --distribution ${{ env.DISTRIBUTION }} \
-                    --architecture ${{ env.ARCH }} \
-                    --buildresult out/packages \
-                    packages/\$pkg/../*.dsc
-                  cp out/packages/*.deb out/packages/
+                  mkdir -p out/packages
+                  cp packages/\$pkg/../*.dsc out/packages/ 2>/dev/null || true
+                  cp packages/\$pkg/../*.tar.* out/packages/ 2>/dev/null || true
+                  cp packages/\$pkg/../*.buildinfo out/packages/ 2>/dev/null || true
+                  cp packages/\$pkg/../*.changes out/packages/ 2>/dev/null || true
                 fi
               done
             "

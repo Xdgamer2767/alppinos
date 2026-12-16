@@ -32,14 +32,12 @@ apt-get install -y --no-install-recommends \
     gir1.2-pango-1.0 \
     gir1.2-secret-1 \
     gir1.2-soup-3.0 \
-    gir1.2-networkmanager-1.0 \
+    gir1.2-nm-1.0 \
     gir1.2-upowerglib-1.0 \
-    gir1.2-bluez-1.0 \
-    gir1.2-pulseaudio-1.0 \
     gir1.2-graphene-1.0 \
     libglib2.0-dev \
     libcairo2-dev \
-    libpango-1.0-dev \
+    libpango1.0-dev \
     libgraphene-1.0-dev \
     libgstreamer1.0-dev \
     libgstreamer-plugins-base1.0-dev \

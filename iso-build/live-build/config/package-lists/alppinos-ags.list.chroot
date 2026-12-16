@@ -32,10 +32,8 @@ gir1.2-pango-1.0
 # gir1.2-cairo (incluido en gir1.2-freedesktop)
 gir1.2-secret-1
 gir1.2-soup-3.0
-gir1.2-networkmanager-1.0
+gir1.2-nm-1.0
 gir1.2-upowerglib-1.0
-gir1.2-bluez-1.0
-gir1.2-pulseaudio-1.0
 gir1.2-graphene-1.0
 gir1.2-gstreamer-1.0
 # gir1.2-gdk (incluido en gir1.2-gtk-4.0)
@@ -45,7 +43,7 @@ libglib2.0-0t64
 libcairo2-dev
 libcairo2
 libpango-1.0-0
-libpango-1.0-dev
+libpango1.0-dev
 libpangocairo-1.0-0
 libgraphene-1.0-0
 libgraphene-1.0-dev
@@ -76,7 +74,6 @@ gettext
 sassc
 nodejs
 npm
-typescript
 # AGS specific - will be built from source
 # aylurs-gtk-shell (ags)
 # Install via: git clone https://github.com/Aylur/ags && cd ags && meson setup build && ninja -C build && sudo ninja -C build install

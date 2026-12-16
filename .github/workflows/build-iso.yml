@@ -51,6 +51,10 @@ jobs:
                 grub-pc-bin grub-efi-amd64-bin \
                 pbuilder debootstrap debhelper devscripts lintian
 
+              # Configure backports for hyprland and dependencies
+              mkdir -p iso-build/live-build/config/apt
+              echo 'Package: *\nPin: release a=trixie-backports\nPin-Priority: 990\n\nPackage: hyprland hyprland-protocols xdg-desktop-portal-hyprland libxkbcommon0\nPin: release a=trixie-backports\nPin-Priority: 1001' > iso-build/live-build/config/apt/preferences
+
               # Build the ISO
               cd /src
               ./scripts/build-iso.sh --profile ${{ env.PROFILE }} --output-dir ./out/iso

@@ -39,8 +39,6 @@ whiptail
 dialog
 lsb-release
 initramfs-tools
-dracut
-grub-pc
 grub-efi-amd64
 grub-efi-amd64-bin
 grub-efi-amd64-signed

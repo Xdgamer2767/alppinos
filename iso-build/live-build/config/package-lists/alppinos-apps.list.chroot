@@ -10,11 +10,9 @@ fastfetch
 grim
 slurp
 wl-clipboard
-wl-clipboard-extra
 wofi
-rofi-wayland
+rofi
 bemenu
-mako
 mako-notifier
 libnotify-bin
 xdg-user-dirs

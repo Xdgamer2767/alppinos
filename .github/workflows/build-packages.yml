@@ -41,6 +41,7 @@ jobs:
             -w /src \
             debian:${{ env.DISTRIBUTION }} \
             bash -c "
+              set -x
               apt-get update && apt-get install -y \
                 debootstrap debhelper devscripts lintian \
                 gnupg curl
@@ -51,13 +52,13 @@ jobs:
                   cd packages/\$pkg
                   debuild -S -sd -uc -us
                   cd ../..
-                  mkdir -p out/packages
-                  cp packages/*.dsc out/packages/ 2>/dev/null || true
-                  cp packages/*.tar.* out/packages/ 2>/dev/null || true
-                  cp packages/*.buildinfo out/packages/ 2>/dev/null || true
-                  cp packages/*.changes out/packages/ 2>/dev/null || true
                 fi
               done
+              mkdir -p out/packages
+              cp packages/*.dsc out/packages/ 2>/dev/null || true
+              cp packages/*.tar.* out/packages/ 2>/dev/null || true
+              cp packages/*.buildinfo out/packages/ 2>/dev/null || true
+              cp packages/*.changes out/packages/ 2>/dev/null || true
             "
 
       - name: Generate APT repository

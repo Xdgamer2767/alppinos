@@ -8,7 +8,7 @@ Homepage: https://alppinos.org
 
 Package: alppinos-settings
 Architecture: all
-Depends: ${misc:Depends}, libgtk-4-1, libadwaita-1-0, libglib2.0-0, polkit, dbus, gnome-desktop-common
+Depends: ${misc:Depends}, libgtk-4-1, libadwaita-1-0, libglib2.0-0t64, polkitd, dbus, libgnome-desktop-4-2t64
 Description: AlppinOS Settings application
  This package provides the AlppinOS Settings application - a GTK4/libadwaita
  based control center for system configuration.

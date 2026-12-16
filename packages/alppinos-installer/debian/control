@@ -8,7 +8,7 @@ Homepage: https://alppinos.org
 
 Package: alppinos-installer
 Architecture: all
-Depends: ${misc:Depends}, libgtk-4-1, libadwaita-1-0, libglib2.0-0, parted, cryptsetup, grub-efi-amd64, grub-pc, debootstrap, rsync, dosfstools, e2fsprogs, btrfs-progs
+Depends: ${misc:Depends}, libgtk-4-1, libadwaita-1-0, libglib2.0-0t64, parted, cryptsetup, grub-efi-amd64, grub-pc, debootstrap, rsync, dosfstools, e2fsprogs, btrfs-progs
 Description: AlppinOS graphical installer
  This package provides the AlppinOS graphical installer with GTK4/libadwaita
  interface for guided system installation.

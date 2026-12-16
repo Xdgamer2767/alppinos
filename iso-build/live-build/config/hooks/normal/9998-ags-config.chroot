@@ -37,10 +37,6 @@ apt-get install -y --no-install-recommends \
     gir1.2-bluez-1.0 \
     gir1.2-pulseaudio-1.0 \
     gir1.2-graphene-1.0 \
-     \
-     \
-     \
-     \
     libglib2.0-dev \
     libcairo2-dev \
     libpango-1.0-dev \

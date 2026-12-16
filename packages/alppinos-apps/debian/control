@@ -1,0 +1,61 @@
+Source: alppinos-apps
+Section: metapackages
+Priority: optional
+Maintainer: AlppinOS Team <team@alppinos.org>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://alppinos.org
+
+Package: alppinos-apps
+Architecture: all
+Depends: ${misc:Depends},
+ foot,
+ foot-terminfo,
+ btop,
+ fastfetch,
+ neofetch,
+ grim,
+ slurp,
+ wl-clipboard,
+ wl-clipboard-extra,
+ wofi,
+ rofi-wayland,
+ bemenu,
+ bemenu-wayland,
+ mako,
+ mako-notifier,
+ libnotify-bin,
+ xdg-user-dirs,
+ xdg-user-dirs-gtk,
+ gnome-keyring,
+ libpam-gnome-keyring,
+ seahorse,
+ gnome-disk-utility,
+ baobab,
+ file-roller,
+ evince,
+ eog,
+ loupe,
+ gnome-text-editor,
+ gnome-calculator,
+ gnome-calendar,
+ gnome-clocks,
+ gnome-weather,
+ gnome-system-monitor,
+ pavucontrol,
+ pavucontrol-qt,
+ blueman,
+ blueberry,
+ network-manager-gnome,
+ nm-connection-editor,
+ fwupd,
+ gnome-firmware,
+ gnome-software,
+ gnome-software-plugin-flatpak,
+ flatpak-builder,
+ appstream
+Description: AlppinOS additional applications meta-package
+ This meta-package pulls in additional applications for AlppinOS,
+ including system utilities, Wayland tools, GNOME applications,
+ and Flatpak integration. Most GUI applications are recommended
+ to be installed via Flatpak from Flathub.

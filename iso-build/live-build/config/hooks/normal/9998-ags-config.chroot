@@ -58,10 +58,9 @@ apt-get install -y --no-install-recommends \
 # Clone and build AGS
 cd /tmp
 if [ ! -d "ags" ]; then
-    git clone https://github.com/Aylur/ags.git
+    git clone --depth 1 https://github.com/Aylur/ags.git
 fi
 cd ags
-git pull
 
 # Build
 meson setup build --prefix=/usr --buildtype=release

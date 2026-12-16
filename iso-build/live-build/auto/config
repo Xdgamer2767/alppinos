@@ -30,7 +30,7 @@ lb config noauto \
     --iso-preparer "AlppinOS Team" \
     --iso-publisher "AlppinOS <https://alppinos.org>" \
     --iso-volume "AlppinOS $(date +%Y%m%d)" \
-        --mode debian \
+    --mode debian \
     --parent-archive-areas "main contrib non-free non-free-firmware" \
     --parent-debian-installer live \
     --parent-distribution trixie \

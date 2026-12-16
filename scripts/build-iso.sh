@@ -175,6 +175,14 @@ DEV_EOF
         ;;
 esac
 
+# Run lb config first (required before lb build)
+log_info "Running lb config..."
+cd "$ISO_BUILD_DIR"
+if ! lb config; then
+    log_error "lb config failed"
+    exit 1
+fi
+
 # Build the ISO
 log_info "Building ISO with live-build..."
 cd "$ISO_BUILD_DIR"

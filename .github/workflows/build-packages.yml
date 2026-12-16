@@ -52,10 +52,10 @@ jobs:
                   debuild -S -sd -uc -us
                   cd ../..
                   mkdir -p out/packages
-                  cp packages/\$pkg/../*.dsc out/packages/ 2>/dev/null || true
-                  cp packages/\$pkg/../*.tar.* out/packages/ 2>/dev/null || true
-                  cp packages/\$pkg/../*.buildinfo out/packages/ 2>/dev/null || true
-                  cp packages/\$pkg/../*.changes out/packages/ 2>/dev/null || true
+                  cp packages/*.dsc out/packages/ 2>/dev/null || true
+                  cp packages/*.tar.* out/packages/ 2>/dev/null || true
+                  cp packages/*.buildinfo out/packages/ 2>/dev/null || true
+                  cp packages/*.changes out/packages/ 2>/dev/null || true
                 fi
               done
             "

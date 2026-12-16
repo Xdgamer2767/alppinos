@@ -52,7 +52,7 @@ jobs:
               for pkg in alppinos-base alppinos-ags alppinos-desktop alppinos-config alppinos-branding alppinos-sddm-theme alppinos-lockscreen alppinos-settings alppinos-oobe alppinos-installer; do
                 if [ -d packages/\$pkg ]; then
                   cd packages/\$pkg
-                  debuild -S -sd -uc -us
+                  debuild -S -sa -uc -us
                   cd ../..
                   mkdir -p out/packages
                   cp packages/\$pkg/../*.dsc out/packages/ 2>/dev/null || true

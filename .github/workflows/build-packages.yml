@@ -69,6 +69,7 @@ jobs:
             -w /src \
             debian:${{ env.DISTRIBUTION }} \
             bash -c "
+              apt-get update && apt-get install -y apt-utils
               cd out/packages
               apt-ftparchive packages . > Packages
               gzip -9c Packages > Packages.gz

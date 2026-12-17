@@ -60,3 +60,6 @@ Thumbs.db
 *.swo
 *.tmp
 *.log
+
+# Backup/live-build regenerated hooks
+iso-build/live-build/config/hooks/normal/*.bak

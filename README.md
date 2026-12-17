@@ -1,7 +1,7 @@
 # AlppinOS
 
 <div align="center">
-  <img src="branding/logos/alppinos-logo.svg" alt="AlppinOS Logo" width="200"/>
+  <img src="branding/logos/alppinos-logo.png" alt="AlppinOS Logo" width="200"/>
   <br/>
   <strong>A minimal, customizable Linux distribution with macOS-inspired aesthetics</strong>
   <br/>

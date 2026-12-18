@@ -29,6 +29,11 @@ jobs:
   build-iso:
     runs-on: ubuntu-24.04
     timeout-minutes: 480
+    container:
+      image: debian:trixie
+      options: --privileged -v "${{ github.workspace }}:/src"
+    env:
+      DEBIAN_FRONTEND: noninteractive
 
     steps:
       - name: Checkout repository
@@ -36,25 +41,94 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Install build dependencies
+      - name: Cache live-build packages
+        uses: actions/cache@v4
+        with:
+          path: |
+            /src/iso-build/live-build/cache
+            /var/cache/apt/archives
+          key: ${{ runner.os }}-live-build-${{ hashFiles('iso-build/live-build/auto/config', 'iso-build/live-build/config/package-lists/*.list.chroot') }}
+          restore-keys: |
+            ${{ runner.os }}-live-build-
+
+      - name: Install build dependencies inside container
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends \
+          apt-get update
+          apt-get install -y --no-install-recommends \
             live-build \
             squashfs-tools \
             xorriso \
             debootstrap \
             grub-pc-bin \
-            grub-efi-amd64-bin
+            grub-efi-amd64-bin \
+            ca-certificates
+
+      - name: Configure live-build
+        run: |
+          cd /src/iso-build/live-build
+          lb config
 
       - name: Build ISO
         run: |
-          lb clean || true
-          ./scripts/build-iso.sh --profile ${{ env.PROFILE }} --output-dir ${{ github.workspace }}/out/iso
+          cd /src/iso-build/live-build
+          # Set up package lists for selected profile
+          cp config/package-lists/alppinos-base.list.chroot config/package-lists/base.list.chroot
+          case "${{ env.PROFILE }}" in
+            minimal)
+              rm -f config/package-lists/desktop.list.chroot
+              rm -f config/package-lists/ags.list.chroot
+              rm -f config/package-lists/apps.list.chroot
+              ;;
+            standard)
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              ;;
+            full)
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              cat >> config/package-lists/apps.list.chroot <<'DEV_EOF'
+
+# Development tools
+git
+build-essential
+cmake
+meson
+ninja-build
+pkg-config
+python3
+python3-pip
+python3-venv
+nodejs
+npm
+golang-go
+rustc
+cargo
+code
+vim
+neovim
+DEV_EOF
+              ;;
+          esac
+          lb build
+
+      - name: Copy ISO to output
+        run: |
+          mkdir -p /src/out/iso
+          ISO_FILE=$(find /src/iso-build/live-build -name "*.iso" -type f | head -1)
+          if [ -n "$ISO_FILE" ] && [ -f "$ISO_FILE" ]; then
+            TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+            cp "$ISO_FILE" "/src/out/iso/alppinos-${{ env.PROFILE }}-${TIMESTAMP}.iso"
+            ls -la /src/out/iso/
+          else
+            echo "ERROR: ISO file not found"
+            exit 1
+          fi
 
       - name: Generate checksums
         run: |
-          cd ${{ github.workspace }}/out/iso
+          cd /src/out/iso
           sha256sum *.iso > SHA256SUMS
           md5sum *.iso > MD5SUMS
           cat SHA256SUMS
@@ -64,7 +138,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: alppinos-${{ env.PROFILE }}-iso
-          path: out/iso/*.iso
+          path: /src/out/iso/*.iso
           retention-days: 30
 
       - name: Create Release
@@ -72,9 +146,9 @@ jobs:
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            out/iso/*.iso
-            out/iso/SHA256SUMS
-            out/iso/MD5SUMS
+            /src/out/iso/*.iso
+            /src/out/iso/SHA256SUMS
+            /src/out/iso/MD5SUMS
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

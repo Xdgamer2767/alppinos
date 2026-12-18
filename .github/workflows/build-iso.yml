@@ -39,31 +39,36 @@ jobs:
       - name: Build ISO
         run: |
           docker run --rm --privileged \
-            --memory 4g \
-            --cpus 2 \
+            --memory 6g \
+            --cpus 4 \
             -v ${{ github.workspace }}:/src \
             -w /src \
-            debian:trixie \
+            debian:bookworm-slim \
             bash -c "
               set -ex
+
+              # Update apt and install required packages
               apt-get update
 
-              # Install minimal dependencies first
+              # Install live-build and essential tools
               apt-get install -y --no-install-recommends \
                 live-build \
                 squashfs-tools \
-                xorriso
+                xorriso \
+                debootstrap \
+                ca-certificates \
+                wget \
+                gnupg
 
-              # Install GRUB with all needed components
+              # Install GRUB packages
               apt-get install -y \
                 grub-pc-bin \
-                grub-efi-amd64-bin
-
-              # Install build dependencies
-              apt-get install -y \
-                debootstrap \
+                grub-efi-amd64-bin \
                 grub-pc \
                 grub-efi-amd64
+
+              # Add Trixie backports for Hyprland
+              echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sources.list.d/backports.list
 
               # Build the ISO
               cd /src

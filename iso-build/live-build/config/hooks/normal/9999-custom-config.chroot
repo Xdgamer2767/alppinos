@@ -7,7 +7,8 @@ echo "Applying AlppinOS custom configuration..."
 
 # Create alppinos user (for live session)
 if ! id "alppinos" &>/dev/null; then
-    useradd -m -s /bin/bash -G sudo,video,audio,render,network,plugdev,bluetooth,lpadmin,scanner alppinos
+    # Only use groups that exist in Debian trixie
+    useradd -m -s /bin/bash -G sudo,video,audio,render,plugdev,bluetooth alppinos
     echo "alppinos:alppinos" | chpasswd
     echo "alppinos ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/alppinos
 fi

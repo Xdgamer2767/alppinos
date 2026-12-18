@@ -36,16 +36,6 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Cache live-build packages
-        uses: actions/cache@v4
-        with:
-          path: |
-            iso-build/live-build/cache
-            /var/cache/apt/archives
-          key: ${{ runner.os }}-live-build-${{ hashFiles('iso-build/live-build/auto/config', 'iso-build/live-build/config/package-lists/*.list.chroot') }}
-          restore-keys: |
-            ${{ runner.os }}-live-build-
-
       - name: Install build dependencies
         run: |
           sudo apt-get update

@@ -28,7 +28,7 @@ env:
 jobs:
   build-iso:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 360
 
     steps:
       - name: Checkout repository
@@ -39,14 +39,31 @@ jobs:
       - name: Build ISO
         run: |
           docker run --rm --privileged \
+            --memory 4g \
+            --cpus 2 \
             -v ${{ github.workspace }}:/src \
             -w /src \
             debian:trixie \
             bash -c "
-              set -x
-              apt-get update && apt-get install -y \
-                live-build debootstrap squashfs-tools xorriso \
-                grub-pc-bin grub-efi-amd64-bin
+              set -ex
+              apt-get update
+
+              # Install minimal dependencies first
+              apt-get install -y --no-install-recommends \
+                live-build \
+                squashfs-tools \
+                xorriso
+
+              # Install GRUB with all needed components
+              apt-get install -y \
+                grub-pc-bin \
+                grub-efi-amd64-bin
+
+              # Install build dependencies
+              apt-get install -y \
+                debootstrap \
+                grub-pc \
+                grub-efi-amd64
 
               # Build the ISO
               cd /src

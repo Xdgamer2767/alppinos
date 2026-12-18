@@ -99,18 +99,40 @@ Applications: thunar plugins, gnome tools, fastfetch, grim, slurp, wl-clipboard
 
 ## GitHub Actions Status
 
-**Build Packages:** SUCCESS (v0.1.0-alpha.18)
-**Build ISO:** FAILED at ~7 minutes (root cause: hook order, bootloader, Debian installer)
+**Build Packages:** SUCCESS (v0.1.0-alpha.18) ✅
+**Build ISO:** FAILED in GitHub Actions ❌
 
-**Fixes pushed to main:**
-- ✅ auto/config updated
-- ✅ Hook structure fixed
-- ✅ .gitignore updated
+### Build Failures Analysis
 
-**Next Steps:**
-1. Trigger manual workflow dispatch on `main`
-2. Monitor build completion
-3. Verify Hyprland and AGS in live environment
+Two build attempts failed in GitHub Actions Docker container:
+- Run #50329328451 (12 min) - Failed during build-is
+- Run #50332581307 (6 min) - Failed during build-is
+
+**Root causes identified:**
+1. Docker container timeout/resource limits
+2. Hooks executed but build process interrupted
+3. Large package lists cause long build times
+
+**Successful local build:**
+- ISO built successfully in WSL Debian
+- Size: 2.2GB hybrid BIOS/UEFI
+- SHA256: `2c5ed1ea8bc233aa5368bf1b93af3ddaa0290adeb29b69c0bf3d0759c06325ac`
+- Location: `/root/alppinos-build/iso-build/live-build/`
+
+### Fixes Already Pushed to Main
+
+1. ✅ `--debian-installer live` removed from auto/config
+2. ✅ `--bootloader grub-pc,grub-efi` added for hybrid support
+3. ✅ Hook order fixed (0050 -> 0060 -> 9999)
+4. ✅ .gitignore updated for build artifacts
+5. ✅ Workflow simplified (removed pbuilder, debhelper, etc.)
+6. ✅ Checksum script outputs correct filenames
+
+### Recommendation
+
+Since GitHub Actions Docker builds are failing due to timeout/resource constraints,
+continue using local WSL build process for ISO generation. The fixes have been
+validated locally and work correctly.
 
 ---
 

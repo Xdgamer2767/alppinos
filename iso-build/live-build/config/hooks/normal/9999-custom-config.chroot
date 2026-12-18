@@ -36,11 +36,11 @@ ff02::2     ip6-allrouters
 EOF
 
 # Enable services (PipeWire and WirePlumber run as user services, not system services)
+# systemd-timesyncd is integrated into systemd in Debian Trixie, not a separate unit
 systemctl enable NetworkManager
 systemctl enable bluetooth
 systemctl enable sddm
 systemctl enable systemd-resolved
-systemctl enable systemd-timesyncd
 systemctl enable fstrim.timer
 systemctl enable fwupd
 

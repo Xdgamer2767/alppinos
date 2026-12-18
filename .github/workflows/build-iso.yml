@@ -134,7 +134,6 @@ jobs:
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            /src/out/iso/*.iso
             /src/out/iso/SHA256SUMS
             /src/out/iso/MD5SUMS
           generate_release_notes: true

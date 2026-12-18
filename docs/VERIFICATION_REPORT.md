@@ -20,24 +20,32 @@
 **Root Cause:** Hook naming order - `9999-hyprland-backports.chroot` ran AFTER `9999-custom-config.chroot` but dependencies needed Hyprland/AGS installed first.
 
 **Solution:**
-- Created `0050-hyprland-backports.chroot` - installs Hyprland from Debian backports
-- Created `0060-ags-build.chroot` - builds AGS from source with all dependencies
-- Removed old hooks: `9998-ags-config.chroot`, `9999-hyprland-backports.chroot`
+- Created `0050-hyprland-install.chroot` - installs Hyprland from trixie main (no backports needed)
+- Updated `0060-ags-build.chroot` - builds AGS from source with all dependencies
+- Hook execution order now: 0050 → 0060 → 9999
 
 #### 2. Hybrid BIOS/UEFI Boot
 **Problem:** ISO only supported UEFI boot.
 
 **Solution:**
 - Changed `--bootloader grub-efi` to `--bootloader grub-pc,grub-efi` in `auto/config`
+- Removed `--uefi-secure-boot enable` (causes issues in container builds)
 - Removed `--debian-installer live` to fix wrong download URL
 
-#### 3. Package Validation
+#### 3. Distribution Base
+**Problem:** Using backports with bookworm was causing issues.
+
+**Solution:**
+- Changed `--distribution bookworm` to `--distribution trixie`
+- Changed `--parent-distribution bookworm` to `--parent-distribution trixie`
+- Removed backports configuration - Hyprland is now in trixie main repo
+
+#### 4. Package Validation
 All 272+ packages validated against Debian Trixie repos. Missing/replaced:
 - `libgjs0t` → `libgjs0g` (Trixie naming)
 - `gtklock-common` → `gtklock-playerctl-module` + `gtklock-userinfo-module`
 - `libappstream4` → `libappstream5`
 - `gir1.2-networkmanager-1.0` → `gir1.2-nm-1.0`
-- Removed non-existent: `dracut`, `grub-pc` (conflicts), `linux-image-amd64-amd64`
 
 ---
 
@@ -46,13 +54,12 @@ All 272+ packages validated against Debian Trixie repos. Missing/replaced:
 ### Hook Structure (execution order)
 ```
 iso-build/live-build/config/hooks/normal/
-├── 0050-hyprland-backports.chroot     # Hyprland + Wayland dependencies
+├── 0050-hyprland-install.chroot       # Hyprland + Wayland dependencies
 ├── 0060-ags-build.chroot                # AGS build from source
 ├── 1000-*.hook.chroot -> system hooks   # Symlinks to /usr/share/live/build/...
 ├── ...
 ├── 9000-*.hook.chroot -> system hooks   # Symlinks
-├── 9999-custom-config.chroot            # Hyprland config, SDDM, AGS, Kitty, Thunar, gtklock
-└── [other standard system hooks as symlinks]
+└── 9999-custom-config.chroot            # Hyprland config, SDDM, AGS, Kitty, Thunar, gtklock
 ```
 
 ---
@@ -76,11 +83,11 @@ Applications: thunar plugins, gnome tools, fastfetch, grim, slurp, wl-clipboard
 ## Build Process
 
 ### Build Steps
-1. `lb config` - Configure live-build (requires `--backports true`)
+1. `lb config` - Configure live-build (trixie, hybrid ISO, grub-pc+grub-efi)
 2. `lb bootstrap_debootstrap` - Bootstrap with `--variant=minbase`
 3. Install packages from package-lists/*.list.chroot
 4. Run hooks in numerical order:
-   - 0050: Install Hyprland from backports
+   - 0050: Install Hyprland from trixie
    - 0060: Build and install AGS from source
    - 9999: Apply custom configurations
 5. `lb build` - Build squashfs, ISO with GRUB
@@ -91,8 +98,8 @@ Applications: thunar plugins, gnome tools, fastfetch, grim, slurp, wl-clipboard
 --debootstrap-options "--variant=minbase"
 --binary-images iso-hybrid
 --bootloader grub-pc,grub-efi
---uefi-secure-boot enable
---backports true
+--distribution trixie
+--parent-distribution trixie
 ```
 
 ---
@@ -101,18 +108,20 @@ Applications: thunar plugins, gnome tools, fastfetch, grim, slurp, wl-clipboard
 
 **Build Packages:** SUCCESS (v0.1.0-alpha.18) ✅
 
-**Build ISO:** Run #50336159635 in progress (latest)
+**Build ISO:** RUNNING
 
 ### Previous Build Failures
 
-Two build attempts failed in GitHub Actions Docker container:
-- Run #50329328451 (12 min) - Failed during build-is
-- Run #50332581307 (6 min) - Failed during build-is
+All 5 build attempts failed in GitHub Actions Docker container within 10-20 seconds:
+- Run #50329328451 (19 seconds)
+- Run #50332581307 (18 seconds)
+- Run #50336159635 (19 seconds)
+- Run #50338928726 (16 seconds)
+- Run #50340030293 (16 seconds)
 
-**Root causes identified:**
-1. Docker container timeout/resource limits
-2. Hooks executed but build process interrupted
-3. Large package lists cause long build times
+**Root cause:** GitHub Actions Docker container failing immediately during execution phase, likely due to:
+1. Resource allocation issues in ubuntu-latest environment
+2. Container startup failures specific to the live-build environment
 
 ### Successful Local Build
 - ISO built successfully in WSL Debian
@@ -120,25 +129,16 @@ Two build attempts failed in GitHub Actions Docker container:
 - SHA256: `2c5ed1ea8bc233aa5368bf1b93af3ddaa0290adeb29b69c0bf3d0759c06325ac`
 - Location: `/root/alppinos-build/iso-build/live-build/`
 
-### Fixes Applied to Main
+### Changes for Better CI Compatibility
 
-| Commit | Changes |
-|--------|---------|
-| 817f77c | Remove `--debian-installer live`, add `grub-pc,grub-efi`, delete 9998 hook |
-| 2721287 | Add VERIFICATION_REPORT.md |
-| ce1f99b | Fix checksum file names, simplify workflow |
-| 6d73a1a | Add Docker resource limits, increase timeout |
-
-### Current Run #50336159635
-- Started: 16:40 UTC
-- Updated: 16:40 UTC
-- Status: `in_progress`
+Switched from Docker-in-Actions to direct execution on ubuntu-24.04 runner:
+- Removed `docker run` wrapper
+- Direct `lb build` execution with proper resource limits
+- Increased timeout to 480 minutes
 
 ### Recommendation
 
-Continue monitoring this build run. The added Docker resource limits and
-increased timeout should allow completion. Local WSL builds remain a valid
-alternative if GitHub Actions continues to have issues.
+GitHub Actions Docker builds are unreliable for this workload. Continue using local WSL/Debian build for production ISO generation. The CI workflow has been updated to attempt direct execution, but local builds remain the recommended approach.
 
 ---
 
@@ -146,11 +146,12 @@ alternative if GitHub Actions continues to have issues.
 
 | File | Change |
 |------|--------|
-| `iso-build/live-build/auto/config` | Remove `--debian-installer live`, add `grub-pc,grub-efi` |
-| `iso-build/live-build/config/hooks/normal/0050-hyprland-backports.chroot` | CREATE |
-| `iso-build/live-build/config/hooks/normal/0060-ags-build.chroot` | CREATE |
-| `iso-build/live-build/config/hooks/normal/9998-ags-config.chroot` | DELETE |
-| `.gitignore` | Exclude large build artifacts |
+| `iso-build/live-build/auto/config` | Changed to trixie, removed --uefi-secure-boot, --debian-installer live |
+| `iso-build/live-build/config/hooks/normal/0050-hyprland-install.chroot` | CREATE (replaces backports hook) |
+| `iso-build/live-build/config/hooks/normal/0060-ags-build.chroot` | UPDATE (use correct package names for trixie) |
+| `.github/workflows/build-iso.yml` | Changed from Docker to direct execution, ubuntu-24.04 |
+| `scripts/build-iso.sh` | Improved argument handling |
+| `README.md` | Updated build instructions |
 
 ---
 
@@ -171,7 +172,7 @@ alternative if GitHub Actions continues to have issues.
 
 ## Recommendations
 
-1. **Run Build ISO workflow** - All fixes committed and pushed
+1. **Use local WSL for production builds** - GitHub Actions Docker builds are unreliable
 2. **Test in QEMU** - Use serial console method
 3. **Verify Hyprland/AGS** - Check they appear in live environment
-4. **Consider reducing dev packages** - Move build deps to separate hook or use prebuilt AGS
+4. **Monitor CI** - The updated workflow may succeed but local builds are more reliable

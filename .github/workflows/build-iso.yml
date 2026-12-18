@@ -27,8 +27,8 @@ env:
 
 jobs:
   build-iso:
-    runs-on: ubuntu-latest
-    timeout-minutes: 360
+    runs-on: ubuntu-24.04
+    timeout-minutes: 480
 
     steps:
       - name: Checkout repository
@@ -36,44 +36,21 @@ jobs:
         with:
           fetch-depth: 0
 
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            live-build \
+            squashfs-tools \
+            xorriso \
+            debootstrap \
+            grub-pc-bin \
+            grub-efi-amd64-bin
+
       - name: Build ISO
         run: |
-          docker run --rm --privileged \
-            --memory 6g \
-            --cpus 4 \
-            -v ${{ github.workspace }}:/src \
-            -w /src \
-            debian:bookworm-slim \
-            bash -c "
-              set -ex
-
-              # Update apt and install required packages
-              apt-get update
-
-              # Install live-build and essential tools
-              apt-get install -y --no-install-recommends \
-                live-build \
-                squashfs-tools \
-                xorriso \
-                debootstrap \
-                ca-certificates \
-                wget \
-                gnupg
-
-              # Install GRUB packages
-              apt-get install -y \
-                grub-pc-bin \
-                grub-efi-amd64-bin \
-                grub-pc \
-                grub-efi-amd64
-
-              # Add Trixie backports for Hyprland
-              echo 'deb http://deb.debian.org/debian trixie-backports main' > /etc/apt/sources.list.d/backports.list
-
-              # Build the ISO
-              cd /src
-              ./scripts/build-iso.sh --profile ${{ env.PROFILE }} --output-dir /src/out/iso
-            "
+          lb clean || true
+          ./scripts/build-iso.sh --profile ${{ env.PROFILE }} --output-dir ${{ github.workspace }}/out/iso
 
       - name: Generate checksums
         run: |

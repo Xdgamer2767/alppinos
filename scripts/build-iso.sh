@@ -7,9 +7,9 @@ set -euo pipefail
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(dirname "$SCRIPT_DIR")"
 ISO_BUILD_DIR="$PROJECT_ROOT/iso-build/live-build"
-OUTPUT_DIR="$PROJECT_ROOT/out"
-PROFILE="standard"
-CLEAN=false
+OUTPUT_DIR="${OUTPUT_DIR:-$PROJECT_ROOT/out}"
+PROFILE="${PROFILE:-standard}"
+CLEAN="${CLEAN:-false}"
 
 # Colors for output
 RED='\033[0;31m'
@@ -58,19 +58,19 @@ Examples:
 EOF
 }
 
-# Parse arguments
+# Parse arguments (but allow environment variables to override)
 while [[ $# -gt 0 ]]; do
     case $1 in
         --profile)
-            PROFILE="$2"
+            PROFILE_ARG="$2"
             shift 2
             ;;
         --output-dir)
-            OUTPUT_DIR="$2"
+            OUTPUT_DIR_ARG="$2"
             shift 2
             ;;
         --clean)
-            CLEAN=true
+            CLEAN_ARG=true
             shift
             ;;
         --help)
@@ -85,6 +85,11 @@ while [[ $# -gt 0 ]]; do
     esac
 done
 
+# Use argument values if provided, otherwise use environment/default values
+PROFILE="${PROFILE_ARG:-$PROFILE}"
+OUTPUT_DIR="${OUTPUT_DIR_ARG:-$OUTPUT_DIR}"
+CLEAN="${CLEAN_ARG:-$CLEAN}"
+
 # Validate profile
 if [[ ! "$PROFILE" =~ ^(minimal|standard|full)$ ]]; then
     log_error "Invalid profile: $PROFILE. Must be minimal, standard, or full"
@@ -96,16 +101,10 @@ log_info "Profile: $PROFILE"
 log_info "Output directory: $OUTPUT_DIR"
 
 # Check if running as root (required for live-build)
-# In Docker container we run as root, so skip this check if we're in a container
-if [[ $EUID -ne 0 ]] && [[ ! -f /.dockerenv ]]; then
+if [[ $EUID -ne 0 ]]; then
     log_error "This script must be run as root (sudo)"
     exit 1
 fi
-
-# Debug: show environment
-log_info "EUID=$EUID, dockerenv=$(test -f /.dockerenv && echo yes || echo no)"
-log_info "PWD=$(pwd)"
-log_info "ISO_BUILD_DIR=$ISO_BUILD_DIR"
 
 # Check dependencies (real commands, not package names)
 log_info "Checking dependencies..."
@@ -122,7 +121,7 @@ log_success "All dependencies found"
 if [[ "$CLEAN" == true ]]; then
     log_info "Cleaning build directory..."
     cd "$ISO_BUILD_DIR"
-    lb clean --all
+    lb clean --all || true
     rm -rf cache chroot binary source
     log_success "Clean completed"
 fi
@@ -135,15 +134,18 @@ cd "$ISO_BUILD_DIR"
 
 log_info "Configuring package lists for profile: $PROFILE"
 
+# Clean any previously copied package lists first
+rm -f config/package-lists/base.list.chroot
+rm -f config/package-lists/desktop.list.chroot
+rm -f config/package-lists/ags.list.chroot
+rm -f config/package-lists/apps.list.chroot
+
 # Always include base
 cp config/package-lists/alppinos-base.list.chroot config/package-lists/base.list.chroot
 
 case $PROFILE in
     minimal)
         # Only base packages
-        rm -f config/package-lists/desktop.list.chroot
-        rm -f config/package-lists/ags.list.chroot
-        rm -f config/package-lists/apps.list.chroot
         ;;
     standard)
         # Base + Desktop + AGS

@@ -74,8 +74,6 @@ sudo dd if=alppinos-standard-*.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sudo apt update && sudo apt install -y \
     live-build debootstrap squashfs-tools xorriso \
     grub-pc-bin grub-efi-amd64-bin \
-    pbuilder debootstrap debhelper devscripts lintian \
-    docker.io docker-compose \
     rustc cargo \
     meson ninja-build pkg-config gettext \
     libgtk-4-dev libadwaita-1-dev libsass-dev \
@@ -84,18 +82,34 @@ sudo apt update && sudo apt install -y \
     libgirepository-1.0-dev gir1.2-gtk-4.0 gir1.2-adw-1
 ```
 
-### Build ISO
+### Build ISO Locally (Recommended)
+
+The ISO build requires significant resources and should be done locally:
+
 ```bash
 # Clone repository
 git clone https://github.com/alppinos/AlppinOS.git
 cd AlppinOS
 
-# Verify structure
-./scripts/verify-build.sh
-
 # Build ISO (requires root)
-sudo ./scripts/build-iso.sh --profile standard --output-dir ./out
+sudo ./scripts/build-iso.sh --profile standard
 ```
+
+### Build Profiles
+- `minimal` - Base system only (~1.2 GB)
+- `standard` - Base + Hyprland + AGS + essential apps (default, ~2.5 GB)
+- `full` - Standard + development tools (~4 GB)
+
+### Build Output
+The ISO will be created in `out/` directory with:
+- `alppinos-{profile}-{timestamp}.iso` - The ISO image
+- `SHA256SUMS` - SHA256 checksums
+- `MD5SUMS` - MD5 checksums
+
+### CI Builds
+
+GitHub Actions CI builds are currently unreliable due to Docker container resource constraints.
+For production ISO builds, use the local build method above.
 
 ### Build Packages
 ```bash

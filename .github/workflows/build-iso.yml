@@ -22,19 +22,13 @@ permissions:
   contents: write
   packages: write
 
+env:
+  PROFILE: ${{ github.event.inputs.profile || 'standard' }}
+
 jobs:
   build-iso:
     runs-on: ubuntu-24.04
     timeout-minutes: 480
-    strategy:
-      fail-fast: false
-      matrix:
-        profile: [standard]
-        include:
-          - profile: standard
-            runner: ubuntu-24.04
-    env:
-      PROFILE: ${{ github.event.inputs.profile || matrix.profile || 'standard' }}
 
     steps:
       - name: Checkout repository

@@ -7,10 +7,23 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Build profile'
+        required: false
+        type: choice
+        options:
+          - minimal
+          - standard
+          - full
+        default: 'standard'
 
 permissions:
   contents: write
   packages: write
+
+env:
+  PROFILE: ${{ github.event.inputs.profile || 'standard' }}
 
 jobs:
   build-iso:
@@ -20,6 +33,8 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Install build dependencies
         run: |
@@ -33,13 +48,92 @@ jobs:
             grub-efi-amd64-bin \
             ca-certificates
 
-      - name: Test lb config
+      - name: Configure live-build
         run: |
           cd iso-build/live-build
           lb config
 
-      - name: Test lb build (quick test)
+      - name: Build ISO
         run: |
           cd iso-build/live-build
-          echo "Test: would run lb build here"
-          ls -la
+          # Set up package lists for selected profile
+          cp config/package-lists/alppinos-base.list.chroot config/package-lists/base.list.chroot
+          case "${{ env.PROFILE }}" in
+            minimal)
+              rm -f config/package-lists/desktop.list.chroot
+              rm -f config/package-lists/ags.list.chroot
+              rm -f config/package-lists/apps.list.chroot
+              ;;
+            standard)
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              ;;
+            full)
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              cat >> config/package-lists/apps.list.chroot <<'DEV_EOF'
+
+# Development tools
+git
+build-essential
+cmake
+meson
+ninja-build
+pkg-config
+python3
+python3-pip
+python3-venv
+nodejs
+npm
+golang-go
+rustc
+cargo
+code
+vim
+neovim
+DEV_EOF
+              ;;
+          esac
+          lb build
+
+      - name: Copy ISO to output
+        run: |
+          mkdir -p out/iso
+          ISO_FILE=$(find iso-build/live-build -name "*.iso" -type f | head -1)
+          if [ -n "$ISO_FILE" ] && [ -f "$ISO_FILE" ]; then
+            TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+            cp "$ISO_FILE" "out/iso/alppinos-${{ env.PROFILE }}-${TIMESTAMP}.iso"
+            ls -la out/iso/
+          else
+            echo "ERROR: ISO file not found"
+            exit 1
+          fi
+
+      - name: Generate checksums
+        run: |
+          cd out/iso
+          sha256sum *.iso > SHA256SUMS
+          md5sum *.iso > MD5SUMS
+          cat SHA256SUMS
+          cat MD5SUMS
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alppinos-${{ env.PROFILE }}-iso
+          path: out/iso/*.iso
+          retention-days: 30
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            out/iso/*.iso
+            out/iso/SHA256SUMS
+            out/iso/MD5SUMS
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

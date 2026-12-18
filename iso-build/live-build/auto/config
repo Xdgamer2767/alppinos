@@ -6,7 +6,6 @@ set -e
 lb config noauto \
     --architectures amd64 \
     --distribution trixie \
-    --debian-installer live \
     --archive-areas "main contrib non-free non-free-firmware" \
     --apt-indices false \
     --apt-recommends true \
@@ -16,7 +15,7 @@ lb config noauto \
     --binary-filesystem ext4 \
     --binary-images iso-hybrid \
     --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3" \
-    --bootloader grub-efi \
+    --bootloader grub-pc,grub-efi \
     --cache false \
     --cache-indices false \
     --cache-packages false \
@@ -32,7 +31,6 @@ lb config noauto \
     --iso-volume "AlppinOS $(date +%Y%m%d)" \
     --mode debian \
     --parent-archive-areas "main contrib non-free non-free-firmware" \
-    --parent-debian-installer live \
     --parent-distribution trixie \
     --parent-mirror-bootstrap "http://deb.debian.org/debian/" \
     --parent-mirror-binary "http://deb.debian.org/debian/" \

@@ -63,3 +63,5 @@ Thumbs.db
 
 # Backup/live-build regenerated hooks
 iso-build/live-build/config/hooks/normal/*.bak
+alppinos-source.tar.gz
+alppinos-*.iso

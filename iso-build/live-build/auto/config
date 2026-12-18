@@ -3,6 +3,8 @@
 
 set -e
 
+echo "=== Live-build configuration for AlppinOS ==="
+
 lb config noauto \
     --architectures amd64 \
     --distribution trixie \

@@ -100,9 +100,10 @@ Applications: thunar plugins, gnome tools, fastfetch, grim, slurp, wl-clipboard
 ## GitHub Actions Status
 
 **Build Packages:** SUCCESS (v0.1.0-alpha.18) ✅
-**Build ISO:** FAILED in GitHub Actions ❌
 
-### Build Failures Analysis
+**Build ISO:** Run #50336159635 in progress (latest)
+
+### Previous Build Failures
 
 Two build attempts failed in GitHub Actions Docker container:
 - Run #50329328451 (12 min) - Failed during build-is
@@ -113,26 +114,31 @@ Two build attempts failed in GitHub Actions Docker container:
 2. Hooks executed but build process interrupted
 3. Large package lists cause long build times
 
-**Successful local build:**
+### Successful Local Build
 - ISO built successfully in WSL Debian
 - Size: 2.2GB hybrid BIOS/UEFI
 - SHA256: `2c5ed1ea8bc233aa5368bf1b93af3ddaa0290adeb29b69c0bf3d0759c06325ac`
 - Location: `/root/alppinos-build/iso-build/live-build/`
 
-### Fixes Already Pushed to Main
+### Fixes Applied to Main
 
-1. ✅ `--debian-installer live` removed from auto/config
-2. ✅ `--bootloader grub-pc,grub-efi` added for hybrid support
-3. ✅ Hook order fixed (0050 -> 0060 -> 9999)
-4. ✅ .gitignore updated for build artifacts
-5. ✅ Workflow simplified (removed pbuilder, debhelper, etc.)
-6. ✅ Checksum script outputs correct filenames
+| Commit | Changes |
+|--------|---------|
+| 817f77c | Remove `--debian-installer live`, add `grub-pc,grub-efi`, delete 9998 hook |
+| 2721287 | Add VERIFICATION_REPORT.md |
+| ce1f99b | Fix checksum file names, simplify workflow |
+| 6d73a1a | Add Docker resource limits, increase timeout |
+
+### Current Run #50336159635
+- Started: 16:40 UTC
+- Updated: 16:40 UTC
+- Status: `in_progress`
 
 ### Recommendation
 
-Since GitHub Actions Docker builds are failing due to timeout/resource constraints,
-continue using local WSL build process for ISO generation. The fixes have been
-validated locally and work correctly.
+Continue monitoring this build run. The added Docker resource limits and
+increased timeout should allow completion. Local WSL builds remain a valid
+alternative if GitHub Actions continues to have issues.
 
 ---
 

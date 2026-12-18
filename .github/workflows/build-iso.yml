@@ -29,11 +29,6 @@ jobs:
   build-iso:
     runs-on: ubuntu-24.04
     timeout-minutes: 480
-    container:
-      image: debian:trixie
-      options: --privileged -v "${{ github.workspace }}:/src"
-    env:
-      DEBIAN_FRONTEND: noninteractive
 
     steps:
       - name: Checkout repository
@@ -45,16 +40,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: |
-            /src/iso-build/live-build/cache
+            iso-build/live-build/cache
             /var/cache/apt/archives
           key: ${{ runner.os }}-live-build-${{ hashFiles('iso-build/live-build/auto/config', 'iso-build/live-build/config/package-lists/*.list.chroot') }}
           restore-keys: |
             ${{ runner.os }}-live-build-
 
-      - name: Install build dependencies inside container
+      - name: Install build dependencies
         run: |
-          apt-get update
-          apt-get install -y --no-install-recommends \
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
             live-build \
             squashfs-tools \
             xorriso \
@@ -65,12 +60,12 @@ jobs:
 
       - name: Configure live-build
         run: |
-          cd /src/iso-build/live-build
+          cd iso-build/live-build
           lb config
 
       - name: Build ISO
         run: |
-          cd /src/iso-build/live-build
+          cd iso-build/live-build
           # Set up package lists for selected profile
           cp config/package-lists/alppinos-base.list.chroot config/package-lists/base.list.chroot
           case "${{ env.PROFILE }}" in
@@ -115,12 +110,12 @@ DEV_EOF
 
       - name: Copy ISO to output
         run: |
-          mkdir -p /src/out/iso
-          ISO_FILE=$(find /src/iso-build/live-build -name "*.iso" -type f | head -1)
+          mkdir -p out/iso
+          ISO_FILE=$(find iso-build/live-build -name "*.iso" -type f | head -1)
           if [ -n "$ISO_FILE" ] && [ -f "$ISO_FILE" ]; then
             TIMESTAMP=$(date +%Y%m%d-%H%M%S)
-            cp "$ISO_FILE" "/src/out/iso/alppinos-${{ env.PROFILE }}-${TIMESTAMP}.iso"
-            ls -la /src/out/iso/
+            cp "$ISO_FILE" "out/iso/alppinos-${{ env.PROFILE }}-${TIMESTAMP}.iso"
+            ls -la out/iso/
           else
             echo "ERROR: ISO file not found"
             exit 1
@@ -128,7 +123,7 @@ DEV_EOF
 
       - name: Generate checksums
         run: |
-          cd /src/out/iso
+          cd out/iso
           sha256sum *.iso > SHA256SUMS
           md5sum *.iso > MD5SUMS
           cat SHA256SUMS
@@ -138,7 +133,7 @@ DEV_EOF
         uses: actions/upload-artifact@v4
         with:
           name: alppinos-${{ env.PROFILE }}-iso
-          path: /src/out/iso/*.iso
+          path: out/iso/*.iso
           retention-days: 30
 
       - name: Create Release
@@ -146,9 +141,9 @@ DEV_EOF
         uses: softprops/action-gh-release@v1
         with:
           files: |
-            /src/out/iso/*.iso
-            /src/out/iso/SHA256SUMS
-            /src/out/iso/MD5SUMS
+            out/iso/*.iso
+            out/iso/SHA256SUMS
+            out/iso/MD5SUMS
           generate_release_notes: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

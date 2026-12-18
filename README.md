@@ -165,6 +165,7 @@ See [THEMING.md](docs/THEMING.md) for creating custom themes.
 - [Configuration Reference](docs/CONFIGURATION.md)
 - [Development Guide](docs/DEVELOPMENT.md)
 - [Theming Guide](docs/THEMING.md)
+- [Build Local Guide](docs/BUILD_LOCAL.md)
 - [FAQ](docs/FAQ.md)
 - [Changelog](docs/CHANGELOG.md)
 

@@ -35,11 +35,9 @@ ff02::1     ip6-allnodes
 ff02::2     ip6-allrouters
 EOF
 
-# Enable services
+# Enable services (PipeWire and WirePlumber run as user services, not system services)
 systemctl enable NetworkManager
 systemctl enable bluetooth
-systemctl enable pipewire
-systemctl enable wireplumber
 systemctl enable sddm
 systemctl enable systemd-resolved
 systemctl enable systemd-timesyncd

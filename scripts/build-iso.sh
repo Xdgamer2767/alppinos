@@ -217,14 +217,14 @@ if [[ -n "$ISO_FILE" && -f "$ISO_FILE" ]]; then
     OUTPUT_ISO="$OUTPUT_DIR/alppinos-${PROFILE}-${TIMESTAMP}.iso"
     cp "$ISO_FILE" "$OUTPUT_ISO"
 
-    # Generate checksums
+    # Generate checksums with standard names
     cd "$OUTPUT_DIR"
-    sha256sum "$(basename "$OUTPUT_ISO")" > "$(basename "$OUTPUT_ISO").sha256"
-    md5sum "$(basename "$OUTPUT_ISO")" > "$(basename "$OUTPUT_ISO").md5"
+    sha256sum "$(basename "$OUTPUT_ISO")" > SHA256SUMS
+    md5sum "$(basename "$OUTPUT_ISO")" > MD5SUMS
 
     ISO_SIZE=$(du -h "$OUTPUT_ISO" | cut -f1)
     log_success "ISO created: $OUTPUT_ISO ($ISO_SIZE)"
-    log_info "SHA256: $(cat "$(basename "$OUTPUT_ISO").sha256")"
+    log_info "SHA256: $(cat SHA256SUMS)"
 else
     log_error "ISO file not found after build"
     exit 1

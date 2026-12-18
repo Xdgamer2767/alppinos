@@ -46,12 +46,11 @@ jobs:
               set -x
               apt-get update && apt-get install -y \
                 live-build debootstrap squashfs-tools xorriso \
-                grub-pc-bin grub-efi-amd64-bin \
-                pbuilder debootstrap debhelper devscripts lintian
+                grub-pc-bin grub-efi-amd64-bin
 
               # Build the ISO
               cd /src
-              ./scripts/build-iso.sh --profile ${{ env.PROFILE }} --output-dir ./out/iso
+              ./scripts/build-iso.sh --profile ${{ env.PROFILE }} --output-dir /src/out/iso
             "
 
       - name: Generate checksums

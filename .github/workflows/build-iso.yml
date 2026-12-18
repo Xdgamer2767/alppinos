@@ -4,6 +4,8 @@ on:
   schedule:
     - cron: '0 2 * * 0'  # Weekly on Sunday at 2 AM
   push:
+    branches:
+      - main
     tags:
       - 'v*'
   workflow_dispatch:

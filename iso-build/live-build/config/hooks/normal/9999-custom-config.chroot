@@ -37,12 +37,13 @@ EOF
 
 # Enable services (PipeWire and WirePlumber run as user services, not system services)
 # systemd-timesyncd is integrated into systemd in Debian Trixie, not a separate unit
+# fwupd is static (no [Install] section), enabled via dbus activation
 systemctl enable NetworkManager
 systemctl enable bluetooth
 systemctl enable sddm
 systemctl enable systemd-resolved
 systemctl enable fstrim.timer
-systemctl enable fwupd
+# systemctl enable fwupd  # static unit, not enabled via systemctl
 
 # Configure PipeWire for user sessions
 mkdir -p /etc/pipewire/pipewire.conf.d
@@ -259,8 +260,8 @@ dark=#8E8E93
 shadow=#000000
 QTCOLOR_EOF
 
-# Configure XDG user dirs
-mkdir -p /etc/xdg/user-dirs.defaults
+# Configure XDG user dirs (file, not directory)
+mkdir -p /etc/xdg
 cat > /etc/xdg/user-dirs.defaults <<'XDG_EOF'
 DESKTOP=Desktop
 DOWNLOAD=Downloads

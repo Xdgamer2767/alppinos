@@ -72,27 +72,24 @@ jobs:
               cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
               cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
               cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
-              cat >> config/package-lists/apps.list.chroot <<'DEV_EOF'
-
-# Development tools
-git
-build-essential
-cmake
-meson
-ninja-build
-pkg-config
-python3
-python3-pip
-python3-venv
-nodejs
-npm
-golang-go
-rustc
-cargo
-code
-vim
-neovim
-DEV_EOF
+              echo "# Development tools" >> config/package-lists/apps.list.chroot
+              echo "git" >> config/package-lists/apps.list.chroot
+              echo "build-essential" >> config/package-lists/apps.list.chroot
+              echo "cmake" >> config/package-lists/apps.list.chroot
+              echo "meson" >> config/package-lists/apps.list.chroot
+              echo "ninja-build" >> config/package-lists/apps.list.chroot
+              echo "pkg-config" >> config/package-lists/apps.list.chroot
+              echo "python3" >> config/package-lists/apps.list.chroot
+              echo "python3-pip" >> config/package-lists/apps.list.chroot
+              echo "python3-venv" >> config/package-lists/apps.list.chroot
+              echo "nodejs" >> config/package-lists/apps.list.chroot
+              echo "npm" >> config/package-lists/apps.list.chroot
+              echo "golang-go" >> config/package-lists/apps.list.chroot
+              echo "rustc" >> config/package-lists/apps.list.chroot
+              echo "cargo" >> config/package-lists/apps.list.chroot
+              echo "code" >> config/package-lists/apps.list.chroot
+              echo "vim" >> config/package-lists/apps.list.chroot
+              echo "neovim" >> config/package-lists/apps.list.chroot
               ;;
           esac
 

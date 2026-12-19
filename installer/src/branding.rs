@@ -1,22 +1,22 @@
 pub const ACCENT: &str = "#007AFF";
-pub const SURFACE: &str = "#1D1D1F";
-pub const SURFACE_ELEVATED: &str = "#2C2C2E";
+pub const SURFACE: &str = "#1A1A2E";
+pub const SURFACE_ELEVATED: &str = "#16213E";
 pub const TEXT: &str = "#FFFFFF";
-pub const TEXT_SECONDARY: &str = "#EBEBF599";
-pub const SEPARATOR: &str = "#38383A";
+pub const TEXT_SECONDARY: &str = "#DCDCE699";
+pub const SEPARATOR: &str = "#3A3A4A";
 
 pub const CSS: &str = r#"
 :root {
     --accent: #007AFF;
-    --surface: #1D1D1F;
-    --surface-elevated: #2C2C2E;
+    --surface: #1A1A2E;
+    --surface-elevated: #16213E;
     --text: #FFFFFF;
-    --text-secondary: #EBEBF599;
-    --separator: #38383A;
+    --text-secondary: #DCDCE699;
+    --separator: #3A3A4A;
 }
 
 window {
-    background-color: #1D1D1F;
+    background-color: #1A1A2E;
     color: #FFFFFF;
 }
 
@@ -30,7 +30,7 @@ window {
 .welcome-subtitle {
     font-size: 16px;
     font-weight: 400;
-    color: #EBEBF599;
+    color: #DCDCE699;
     margin-top: 8px;
 }
 
@@ -42,20 +42,20 @@ window {
 
 .page-subtitle {
     font-size: 14px;
-    color: #EBEBF599;
+    color: #DCDCE699;
     margin-top: 4px;
 }
 
 .install-card {
-    background-color: rgba(44, 44, 46, 0.8);
-    border-radius: 12px;
-    border: 1px solid rgba(56, 56, 58, 0.5);
+    background-color: rgba(22, 33, 62, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
     padding: 20px;
 }
 
 .disk-row {
-    background-color: rgba(44, 44, 46, 0.6);
-    border-radius: 10px;
+    background-color: rgba(22, 33, 62, 0.6);
+    border-radius: 16px;
     border: 2px solid transparent;
     padding: 16px;
     margin: 4px 0;
@@ -74,13 +74,13 @@ window {
 
 .disk-details {
     font-size: 13px;
-    color: #EBEBF599;
+    color: #DCDCE699;
 }
 
 .entry-macos {
-    background-color: rgba(44, 44, 46, 0.8);
-    border-radius: 10px;
-    border: 1px solid rgba(56, 56, 58, 0.5);
+    background-color: rgba(22, 33, 62, 0.8);
+    border-radius: 16px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
     padding: 12px 16px;
     color: #FFFFFF;
     caret-color: #007AFF;
@@ -94,7 +94,7 @@ window {
 .btn-primary {
     background-color: #007AFF;
     color: #FFFFFF;
-    border-radius: 10px;
+    border-radius: 16px;
     padding: 10px 28px;
     font-weight: 600;
     font-size: 14px;
@@ -107,13 +107,13 @@ window {
 
 .btn-primary:disabled {
     background-color: #2C2C2E;
-    color: #EBEBF599;
+    color: #DCDCE699;
 }
 
 .btn-secondary {
     background-color: transparent;
     color: #007AFF;
-    border-radius: 10px;
+    border-radius: 16px;
     padding: 10px 20px;
     font-weight: 500;
     border: none;
@@ -124,16 +124,16 @@ window {
 }
 
 .progress-bar {
-    background-color: rgba(44, 44, 46, 0.9);
+    background-color: rgba(22, 33, 62, 0.9);
     border-radius: 6px;
 }
 
 .log-view {
     font-family: "JetBrains Mono", monospace;
     font-size: 12px;
-    background-color: rgba(29, 29, 31, 0.9);
-    color: #EBEBF5;
-    border-radius: 8px;
+    background-color: rgba(26, 26, 46, 0.9);
+    color: #FFFFFF;
+    border-radius: 12px;
     padding: 12px;
 }
 

@@ -39,7 +39,7 @@ gir1.2-gstreamer-1.0
 # gir1.2-gdk (incluido en gir1.2-gtk-4.0)
 # gir1.2-gsk (incluido en gir1.2-gtk-4.0)
 libglib2.0-dev
-libglib2.0-0t64
+libglib2.0-0
 libcairo2-dev
 libcairo2
 libpango-1.0-0
@@ -57,7 +57,7 @@ gstreamer1.0-plugins-bad
 gstreamer1.0-plugins-ugly
 gstreamer1.0-libav
 gstreamer1.0-pipewire
-libpipewire-0.3-0t64
+libpipewire-0.3-0
 libpipewire-0.3-dev
 libwireplumber-0.5-0
 libwireplumber-0.5-dev

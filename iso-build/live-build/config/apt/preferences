@@ -1,0 +1,11 @@
+Package: *
+Pin: release a=trixie-backports
+Pin-Priority: 990
+
+Package: hyprland hyprland-protocols xdg-desktop-portal-hyprland libxkbcommon0
+Pin: release a=trixie-backports
+Pin-Priority: 1001
+
+Package: *
+Pin: release a=trixie
+Pin-Priority: 500

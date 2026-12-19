@@ -103,4 +103,3 @@ if command -v grub-mkconfig &> /dev/null; then
 fi
 
 echo "GRUB theme installed"
-GRUB_THEME_EOF

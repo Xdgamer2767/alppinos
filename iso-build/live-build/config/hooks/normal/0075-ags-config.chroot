@@ -222,4 +222,3 @@ mkdir -p /etc/skel/.config
 ln -sf /usr/share/alppinos/ags /etc/skel/.config/ags
 
 echo "AlppinOS AGS configuration installed"
-EOF

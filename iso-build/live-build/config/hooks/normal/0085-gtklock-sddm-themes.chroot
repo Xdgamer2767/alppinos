@@ -172,4 +172,3 @@ Item {
 SDDM_QML_EOF
 
 echo "gtklock and SDDM themes installed"
-EOF

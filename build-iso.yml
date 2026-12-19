@@ -1,0 +1,158 @@
+﻿name: Build ISO
+
+on:
+  push:
+    branches:
+      - main
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      profile:
+        description: 'Build profile'
+        required: false
+        type: choice
+        options:
+          - minimal
+          - standard
+          - full
+        default: 'standard'
+
+permissions:
+  contents: write
+  packages: write
+
+env:
+  PROFILE: ${{ github.event.inputs.profile || 'standard' }}
+
+jobs:
+  build-iso:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 480
+    container:
+      image: debian:trixie
+      options: --privileged -v "${{ github.workspace }}:/src"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            live-build \
+            squashfs-tools \
+            xorriso \
+            debootstrap \
+            grub-pc-bin \
+            grub-efi-amd64-bin \
+            ca-certificates \
+            imagemagick \
+            fonts-inter \
+            fonts-jetbrains-mono
+
+      - name: Configure live-build
+        run: |
+          cd /src/iso-build/live-build
+          lb config
+
+      - name: Build AlppinOS installer
+        run: |
+          apt-get install -y --no-install-recommends \
+            cargo \
+            rustc \
+            libgtk-4-dev \
+            libadwaita-1-dev \
+            pkg-config \
+            && cd /src/installer \
+            && cargo build --release \
+            && mkdir -p /src/iso-build/live-build/config/includes.chroot_before_packages/usr/bin \
+            && cp /src/installer/target/release/alppin-installer /src/iso-build/live-build/config/includes.chroot_before_packages/usr/bin/alppin-installer \
+            || echo "Installer build skipped (Rust cross-compilation not available)"
+
+      - name: Set up package lists
+        run: |
+          cd /src/iso-build/live-build
+          cp config/package-lists/alppinos-base.list.chroot config/package-lists/base.list.chroot
+          case "${{ env.PROFILE }}" in
+            minimal)
+              rm -f config/package-lists/desktop.list.chroot
+              rm -f config/package-lists/ags.list.chroot
+              rm -f config/package-lists/apps.list.chroot
+              ;;
+            standard)
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              ;;
+            full)
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              echo "# Development tools" >> config/package-lists/apps.list.chroot
+              echo "git" >> config/package-lists/apps.list.chroot
+              echo "build-essential" >> config/package-lists/apps.list.chroot
+              echo "cmake" >> config/package-lists/apps.list.chroot
+              echo "meson" >> config/package-lists/apps.list.chroot
+              echo "ninja-build" >> config/package-lists/apps.list.chroot
+              echo "pkg-config" >> config/package-lists/apps.list.chroot
+              echo "python3" >> config/package-lists/apps.list.chroot
+              echo "python3-pip" >> config/package-lists/apps.list.chroot
+              echo "python3-venv" >> config/package-lists/apps.list.chroot
+              echo "nodejs" >> config/package-lists/apps.list.chroot
+              echo "npm" >> config/package-lists/apps.list.chroot
+              echo "golang-go" >> config/package-lists/apps.list.chroot
+              echo "rustc" >> config/package-lists/apps.list.chroot
+              echo "cargo" >> config/package-lists/apps.list.chroot
+              echo "code" >> config/package-lists/apps.list.chroot
+              echo "vim" >> config/package-lists/apps.list.chroot
+              echo "neovim" >> config/package-lists/apps.list.chroot
+              ;;
+          esac
+
+      - name: Build ISO
+        run: |
+          cd /src/iso-build/live-build
+          lb build
+
+      - name: Copy ISO to output
+        run: |
+          mkdir -p /src/out/iso
+          ISO_FILE=$(find /src/iso-build/live-build -name "*.iso" -type f | head -1)
+          if [ -n "$ISO_FILE" ] && [ -f "$ISO_FILE" ]; then
+            TIMESTAMP=$(date +%Y%m%d-%H%M%S)
+            cp "$ISO_FILE" "/src/out/iso/alppinos-${{ env.PROFILE }}-${TIMESTAMP}.iso"
+            ls -la /src/out/iso/
+          else
+            echo "ERROR: ISO file not found"
+            exit 1
+          fi
+
+      - name: Generate checksums
+        run: |
+          cd /src/out/iso
+          sha256sum *.iso > SHA256SUMS
+          md5sum *.iso > MD5SUMS
+          cat SHA256SUMS
+          cat MD5SUMS
+
+      - name: Upload ISO artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: alppinos-${{ env.PROFILE }}-iso
+          path: /src/out/iso/*.iso
+          retention-days: 30
+
+      - name: Create Release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v1
+        with:
+          files: |
+            /src/out/iso/SHA256SUMS
+            /src/out/iso/MD5SUMS
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

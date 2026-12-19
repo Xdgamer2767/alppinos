@@ -46,7 +46,7 @@ appstream
 
 # Icon themes
 papirus-icon-theme
-papirus-icon-theme-dark
+# papirus-icon-theme-dark removed (package does not exist in Debian Trixie)
 adwaita-icon-theme-full
 
 # Development tools (optional)

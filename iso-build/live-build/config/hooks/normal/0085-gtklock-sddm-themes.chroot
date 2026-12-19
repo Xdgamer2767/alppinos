@@ -5,21 +5,13 @@ set -e
 
 echo "Installing gtklock and SDDM themes..."
 
-# Install gtklock plugins
+# Install gtklock plugins (only available packages in Debian Trixie)
 if command -v apt-get &> /dev/null; then
     apt-get update
     apt-get install -y --no-install-recommends \
         gtklock-playerctl-module \
         gtklock-userinfo-module \
-        gtklock-screensaver-extension \
-        gtklock-networkmanager-plugin \
-        gtklock-bluetooth-plugin \
-        gtklock-battery-plugin \
-        gtklock-clock-plugin \
-        gtklock-date-plugin \
-        gtklock-input-indicator-plugin \
-        gtklock-media-controls-plugin \
-        gtklock-settings-plugin || true
+        || true
 fi
 
 # Create SDDM theme directory

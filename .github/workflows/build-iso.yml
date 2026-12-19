@@ -64,7 +64,7 @@ jobs:
             --debian-installer false \
             --bootappend-live "quiet" \
             --win32-boot-loader false \
-    2>/dev/null || true
+          2>/dev/null || true
 
       - name: Build AlppinOS installer
         run: |

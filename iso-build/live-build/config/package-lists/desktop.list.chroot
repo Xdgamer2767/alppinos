@@ -1,7 +1,7 @@
 # alppinos-desktop - Desktop environment packages
-hyprland
-hyprland-protocols
-xdg-desktop-portal-hyprland
+# NOTE: hyprland/xdg-desktop-portal-hyprland are installed by hook
+# 0060-hyprland-install.chroot from trixie-backports (hooks run after
+# package installation, so backports must be added there)
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 wayland-protocols

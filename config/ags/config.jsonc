@@ -216,7 +216,7 @@
         "margin": [0, 0, 120, 0],
         "border_radius": 100,
         "padding": [16, 32],
-        "background": "rgba(26, 26, 46, 0.9)",
+        "background": "rgba(0, 0, 0, 0.8)",
         "blur": true,
 
         "volume": {

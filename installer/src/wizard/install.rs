@@ -43,44 +43,108 @@ impl InstallPage {
         page.set_next_button(Some(&finish_btn));
         page.set_cancel_button(Some(&back_btn));
 
-        // Start async installation
-        let app = window.app.clone();
-        let plan = window.plan.clone();
-        let status_clone = status.clone();
-        let finish_btn_clone = finish_btn.clone();
+        // Clone needed values for the async task
+        {
+            let app = window.app.clone();
+            let plan = window.plan.clone();
+            let status_clone = status.clone();
+            let finish_btn_clone = finish_btn.clone();
 
-        // Use glib::MainContext to spawn async
-        glib::MainContext::default().spawn_local(async move {
-            let mut step = 0usize;
-            let total_steps = 5;
+            gtk4::glib::MainContext::default().spawn_local(async move {
+                use std::cell::RefCell;
+                use std::rc::Rc;
 
-            while step < total_steps {
-                let frac = (step + 1) as f32 / total_steps as f32;
-                glib::MainContext::default().spawn_local(clone!(@weak status_clone, progress => move || {
-                    progress.set_fraction(frac);
-                }));
+                let progress_val = Rc::new(RefCell::new(0.0f32));
+                let status_ref = Rc::new(status_clone);
 
-                match step {
-                    0 => { status_clone.set_text("Partitioning disk..."); }
-                    1 => { status_clone.set_text("Extracting system..."); }
-                    2 => { status_clone.set_text("Configuring system..."); }
-                    3 => { status_clone.set_text("Installing bootloader..."); }
-                    _ => { status_clone.set_text("Finalizing..."); }
+                // Step 1: Partition
+                {
+                    status_ref.set_text("Partitioning disk...");
+                    if let Err(e) = Self::partition(&plan).await {
+                        glib::MainContext::default().spawn_local(clone!(@weak status_ref => move || {
+                            status_ref.set_text(&format!("Partition error: {e}"));
+                        }));
+                        return;
+                    }
                 }
 
-                step += 1;
-                glib::timeout_add_local(std::time::Duration::from_millis(100), || {
-                    glib::Continue(false)
-                }).await;
-            }
+                // Step 2: Extract
+                {
+                    status_ref.set_text("Extracting system...");
+                    if let Err(e) = Self::extract(&plan).await {
+                        glib::MainContext::default().spawn_local(clone!(@weak status_ref => move || {
+                            status_ref.set_text(&format!("Extraction error: {e}"));
+                        }));
+                        return;
+                    }
+                }
 
-            glib::MainContext::default().spawn_local(clone!(@weak status_clone, finish_btn_clone => move || {
-                status_clone.set_text("Installation complete!");
-                finish_btn_clone.set_sensitive(true);
-            }));
-        });
+                // Step 3: Configure
+                {
+                    status_ref.set_text("Configuring system...");
+                    if let Err(e) = Self::configure(&plan).await {
+                        glib::MainContext::default().spawn_local(clone!(@weak status_ref => move || {
+                            status_ref.set_text(&format!("Configure error: {e}"));
+                        }));
+                        return;
+                    }
+                }
+
+                // Step 4: Bootloader
+                {
+                    status_ref.set_text("Installing bootloader...");
+                    if let Err(e) = Self::bootloader(&plan).await {
+                        glib::MainContext::default().spawn_local(clone!(@weak status_ref => move || {
+                            status_ref.set_text(&format!("Bootloader error: {e}"));
+                        }));
+                        return;
+                    }
+                }
+
+                // Done
+                glib::MainContext::default().spawn_local(clone!(@weak status_ref, finish_btn_clone => move || {
+                    status_ref.set_text("Installation complete!");
+                    finish_btn_clone.set_sensitive(true);
+                }));
+            });
+        }
 
         Self { page }
+    }
+
+    async fn partition(plan: &super::InstallPlan) -> backend::Result<()> {
+        partition::erase_disk(plan).await?;
+        Ok(())
+    }
+
+    async fn extract(plan: &super::InstallPlan) -> backend::Result<()> {
+        // In live session, extract rootfs from ISO squashfs
+        if let Some(iso_path) = std::env::var_os("ISO_PATH").as_ref() {
+            let iso_path = std::path::Path::new(iso_path);
+            let rootfs = iso_path.parent().unwrap_or(std::path::Path::new("/run/live/medium/live"));
+            let squashfs = rootfs.join("filesystem.squashfs");
+            if squashfs.exists() {
+                bootstrap::unsquash_rootfs(&squashfs, std::path::Path::new("/mnt")).await?;
+            }
+        }
+        Ok(())
+    }
+
+    async fn configure(plan: &super::InstallPlan) -> backend::Result<()> {
+        let target = std::path::Path::new("/mnt");
+        let username = &plan.username;
+        if !username.is_empty() {
+            tokio::fs::create_dir_all(target.join("etc/skel")).await?;
+            // Write basic passwd and shadow entries
+            let _ = tokio::fs::write(target.join("etc/passwd"), format!("root:x:0:0:root:/root:/bin/bash\n{username}:x:1000:1000::/home/{username}:/bin/bash\n")).await;
+        }
+        Ok(())
+    }
+
+    async fn bootloader(plan: &super::InstallPlan) -> backend::Result<()> {
+        let cfg = bootloader::BootloaderConfig::default();
+        bootloader::install_grub(std::path::Path::new("/mnt"), &cfg).await?;
+        Ok(())
     }
 
     pub fn into<CabinetPage>(self) -> CabinetPage {

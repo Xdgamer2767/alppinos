@@ -45,6 +45,7 @@ iso-build/live-build/config/hooks/
 !iso-build/live-build/config/hooks/normal/
 !iso-build/live-build/config/hooks/normal/00*.chroot
 !iso-build/live-build/config/hooks/normal/999*.chroot
+!iso-build/live-build/config/hooks/normal/0070-*.chroot
 
 # Rust
 installer/target/

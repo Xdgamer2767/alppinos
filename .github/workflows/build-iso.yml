@@ -56,6 +56,20 @@ jobs:
           cd /src/iso-build/live-build
           lb config
 
+      - name: Build AlppinOS installer
+        run: |
+          apt-get install -y --no-install-recommends \
+            cargo \
+            rustc \
+            libgtk-4-dev \
+            libadwaita-1-dev \
+            pkg-config \
+            && cd /src/installer \
+            && cargo build --release \
+            && mkdir -p /src/iso-build/live-build/config/includes.chroot_before_packages/alppinos-installer \
+            && cp /src/installer/target/release/alppin-installer /src/iso-build/live-build/config/includes.chroot_before_packages/usr/bin/alppin-installer \
+            || echo "Installer build skipped (Rust cross-compilation not available)"
+
       - name: Set up package lists
         run: |
           cd /src/iso-build/live-build

@@ -1,0 +1,56 @@
+#!/bin/bash
+# Install AlppinOS graphical installer
+
+set -e
+
+echo "Installing AlppinOS graphical installer..."
+
+# Create installer directory
+mkdir -p /usr/share/alppinos/installer
+mkdir -p /usr/bin
+
+# Copy installer binary (will be built and copied during live-build)
+# The workflow copies the binary to /usr/bin in includes.chroot_before_packages
+# which becomes /usr/bin/alppin-installer in the chroot
+if [ -f /usr/bin/alppin-installer ]; then
+    # Already installed by live-build includes, create symlink for /usr/share/alppinos/installer
+    mkdir -p /usr/share/alppinos/installer
+    ln -sf /usr/bin/alppin-installer /usr/share/alppinos/installer/alppin-installer
+elif [ -f /usr/share/alppinos/installer/alppin-installer ]; then
+    # Binary at expected location, create symlink
+    ln -sf /usr/share/alppinos/installer/alppin-installer /usr/bin/alppin-installer
+else
+    echo "Installer binary will be provided during build"
+fi
+
+# Create desktop entry
+mkdir -p /usr/share/applications
+cat > /usr/share/applications/alppinos-installer.desktop << 'DESKTOP_EOF'
+[Desktop Entry]
+Name=AlppinOS Installer
+Comment=Install AlppinOS to disk
+Exec=/usr/bin/alppin-installer
+Icon=system-install
+Terminal=false
+Type=Application
+Categories=Settings;System;
+Keywords=install;disk;partition;
+DESKTOP_EOF
+
+# Create systemd service for installer (optional - for automatic first boot)
+mkdir -p /etc/systemd/user
+cat > /etc/systemd/user/alppin-installer.service << 'SERVICE_EOF'
+[Unit]
+Description=AlppinOS Installer
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/alppin-installer
+Restart=on-failure
+
+[Install]
+WantedBy=default.target
+SERVICE_EOF
+
+echo "AlppinOS installer installed"

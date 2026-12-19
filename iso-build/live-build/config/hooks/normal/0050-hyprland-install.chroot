@@ -1,0 +1,27 @@
+#!/bin/bash
+# Hook to install hyprland and dependencies from trixie
+# Hyprland is now available in trixie main repository
+
+set -e
+
+echo "Installing hyprland and dependencies from trixie..."
+
+# Update package lists
+apt-get update
+
+# Install hyprland and related packages from trixie main
+apt-get install -y --no-install-recommends \
+    hyprland \
+    hyprland-protocols \
+    xdg-desktop-portal-hyprland \
+    xdg-desktop-portal-gtk \
+    libxkbcommon0 \
+    libxkbcommon-dev \
+    libegl1 \
+    libgbm1 \
+    libgl1 \
+    libglx0 \
+    libegl1-mesa \
+    libglx-mesa0
+
+echo "Hyprland and dependencies installed successfully"

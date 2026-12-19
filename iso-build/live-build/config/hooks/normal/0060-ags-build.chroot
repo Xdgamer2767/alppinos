@@ -1,0 +1,59 @@
+#!/bin/bash
+# Hook to install AGS (Aylur's GTK Shell) from packages or fallback
+# Must run after Hyprland but before custom-config
+
+echo "Setting up AGS..."
+
+# Install AGS dependencies
+apt-get update || true
+apt-get install -y --no-install-recommends \
+    gjs \
+    sassc \
+    libsass1 \
+    libgtk-4-dev \
+    libadwaita-1-dev \
+    libpulse-dev \
+    libnm-dev \
+    libbluetooth-dev \
+    libupower-glib-dev \
+    libsoup-3.0-dev \
+    libjson-glib-dev \
+    libgirepository-1.0-dev \
+    gir1.2-gtk-4.0 \
+    gir1.2-adw-1 \
+    gir1.2-gdkpixbuf-2.0 \
+    gir1.2-glib-2.0 \
+    gir1.2-freedesktop \
+    gir1.2-pango-1.0 \
+    gir1.2-secret-1 \
+    gir1.2-soup-3.0 \
+    gir1.2-nm-1.0 \
+    gir1.2-upowerglib-1.0 \
+    gir1.2-graphene-1.0 \
+    gir1.2-gjs-1.0 \
+    libglib2.0-dev \
+    libcairo2-dev \
+    libpango1.0-dev \
+    libgraphene-1.0-dev \
+    gstreamer1.0-plugins-base \
+    gstreamer1.0-plugins-good \
+    gstreamer1.0-pipewire \
+    libpipewire-0.3-dev \
+    libwireplumber-0.5-dev \
+    wireplumber \
+    pipewire \
+    pipewire-audio-client-libraries \
+    libspa-0.2-bluetooth || true
+
+# Try to install AGS from package manager
+echo "Checking for AGS..."
+if apt-get install -y --no-install-recommends aylurs-gtk-shell 2>/dev/null; then
+    echo "AGS installed from package manager"
+else
+    echo "AGS package not available, will use config files only"
+fi
+
+# Ensure AGS config directory exists
+mkdir -p /usr/share/alppinos/ags/widgets
+
+echo "AGS setup hook completed"

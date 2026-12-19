@@ -1,0 +1,104 @@
+#!/bin/bash
+# Hook to generate macOS-style wallpapers for AlppinOS
+
+set -e
+
+echo "Generating wallpapers..."
+
+# Create wallpapers directory
+mkdir -p /usr/share/alppinos/wallpapers
+mkdir -p /usr/share/alppinos/logo
+mkdir -p /usr/share/fonts
+
+# Generate wallpapers using ImageMagick if available
+if command -v convert &> /dev/null; then
+    # Generate modern macOS-style wallpapers (Ventura/Sonoma aesthetic)
+    # Default wallpaper - subtle mesh gradient
+    convert -size 1920x1080 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        -fill "rgba(26, 26, 46, 0.4)" -draw "rectangle 0,0 1920,1080" \
+        /usr/share/alppinos/wallpapers/default.jpg
+
+    # Login wallpaper - clean dark with subtle texture
+    convert -size 1920x1080 xc:"#1A1A2E" \
+        -fill "rgba(0, 0, 0, 0.1)" -draw "rectangle 0,0 1920,1080" \
+        /usr/share/alppinos/wallpapers/login.jpg
+
+    # GRUB background - matching default
+    convert -size 1920x1080 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        /usr/share/alppinos/wallpapers/grub.jpg
+
+    # Lock screen wallpaper
+    convert -size 1920x1080 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        -fill "rgba(26, 26, 46, 0.5)" -draw "rectangle 0,0 1920,1080" \
+        /usr/share/alppinos/wallpapers/lockscreen.jpg
+
+    # High-res wallpapers
+    convert -size 2560x1440 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        /usr/share/alppinos/wallpapers/2560x1440.jpg
+
+    convert -size 3840x2160 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        /usr/share/alppinos/wallpapers/3840x2160.jpg
+
+    convert -size 1366x768 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        /usr/share/alppinos/wallpapers/1366x768.jpg
+else
+    echo "ImageMagick not available at build time, using CSS fallbacks"
+fi
+
+# Create SVG logo placeholders
+cat > /usr/share/alppinos/logo/alppinos-logo-white.svg << 'SVG_EOF'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <text x="50%" y="50%" font-family="Inter, SF Pro Display, sans-serif"
+        font-size="48" font-weight="600" fill="white"
+        text-anchor="middle" dominant-baseline="middle">
+    ALP
+  </text>
+</svg>
+SVG_EOF
+
+cat > /usr/share/alppinos/logo/alppinos-logo.svg << 'SVG_LOGO_EOF'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 60">
+  <text x="0" y="45" font-family="Inter, SF Pro Display, sans-serif"
+        font-size="36" font-weight="600" fill="#007AFF">ALP</text>
+  <text x="110" y="45" font-family="Inter, SF Pro Display, sans-serif"
+        font-size="24" font-weight="400" fill="#FFFFFF">pinOS</text>
+</svg>
+SVG_LOGO_EOF
+
+# Create PNG logo if ImageMagick available
+if command -v convert &> /dev/null; then
+    convert -size 96x96 xc:"#007AFF" \
+        -fill "white" -gravity center -pointsize 36 -weight 600 \
+        -annotate +0+0 "ALP" \
+        /usr/share/alppinos/logo/alppinos-logo-white.png 2>/dev/null || true
+fi
+
+# Ensure lock screen wallpaper exists
+if [ ! -f /usr/share/alppinos/wallpapers/lockscreen.jpg ] && [ -f /usr/share/alppinos/wallpapers/default.jpg ]; then
+    cp /usr/share/alppinos/wallpapers/default.jpg /usr/share/alppinos/wallpapers/lockscreen.jpg
+fi
+
+# Copy wallpapers to AGS config directory
+if [ -d /usr/share/alppinos/ags/widgets ]; then
+    cp /usr/share/alppinos/wallpapers/*.jpg /usr/share/alppinos/ags/widgets/ 2>/dev/null || true
+fi
+
+echo "Wallpapers generated"

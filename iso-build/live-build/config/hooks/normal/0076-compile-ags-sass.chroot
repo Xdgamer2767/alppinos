@@ -1,0 +1,227 @@
+#!/bin/bash
+# Hook to compile AGS SCSS to CSS
+# Must run after AGS build (0060) and AGS config install (0075)
+
+set -e
+
+echo "Compiling AGS SCSS styles..."
+
+# Check if sassc is available
+if command -v sassc &> /dev/null; then
+    # Compile main style.scss to style.css
+    if [ -f /usr/share/alppinos/ags/style.scss ]; then
+        sassc /usr/share/alppinos/ags/style.scss /usr/share/alppinos/ags/style.css
+        echo "Compiled style.scss to style.css"
+    fi
+
+    # Compile individual component SCSS files
+    for scss_file in /usr/share/alppinos/ags/components/*.scss; do
+        if [ -f "$scss_file" ]; then
+            css_file="${scss_file%.scss}.css"
+            sassc "$scss_file" "$css_file"
+        fi
+    done
+else
+    echo "sassc not found, using fallback CSS"
+fi
+
+# Create a simple compiled CSS if it doesn't exist
+if [ ! -f /usr/share/alppinos/ags/style.css ]; then
+    cat > /usr/share/alppinos/ags/style.css << 'CSS_EOF'
+/* AlppinOS AGS - Compiled macOS Style (Ventura/Sonoma/Sequoia) */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --alppinos-surface: #1A1A2E;
+    --alppinos-surface-elevated: #16213E;
+    --alppinos-surface-hover: #1F2A4A;
+    --alppinos-primary: #007AFF;
+    --alppinos-success: #30D158;
+    --alppinos-warning: #FF9F0A;
+    --alppinos-error: #FF453A;
+    --alppinos-text-primary: #FFFFFF;
+    --alppinos-text-secondary: rgba(220, 220, 230, 0.6);
+    --alppinos-text-tertiary: rgba(220, 220, 230, 0.3);
+    --alppinos-border: #3A3A4A;
+    --alppinos-shadow: rgba(0, 0, 0, 0.5);
+}
+
+* {
+    font-family: "Inter", "SF Pro Display", "Noto Sans", sans-serif;
+    color: var(--alppinos-text-primary);
+    transition: all 150ms ease-out;
+}
+
+.window {
+    background-color: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+.glass {
+    background-color: rgba(26, 26, 46, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+}
+
+.glass-strong {
+    background-color: rgba(26, 26, 46, 0.85);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 16px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+}
+
+#bar {
+    background-color: rgba(26, 26, 46, 0.72);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-radius: 16px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+    padding: 0 16px;
+    min-height: 40px;
+    margin: 8px;
+}
+
+.workspace-button {
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 20px;
+    padding: 0 8px;
+    margin: 0 4px;
+    background-color: transparent;
+    color: rgba(220, 220, 230, 0.6);
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.workspace-button.active {
+    background-color: #007AFF;
+    color: #FFFFFF;
+    box-shadow: 0 2px 8px rgba(0, 122, 255, 0.4);
+}
+
+#window-title {
+    max-width: 400px;
+    padding: 0 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(220, 220, 230, 0.6);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#dock {
+    background-color: rgba(26, 26, 46, 0.9);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 36px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+    padding: 8px 20px;
+    margin: 8px 48px 16px 48px;
+    min-height: 72px;
+}
+
+.dock-item {
+    min-width: 56px;
+    min-height: 56px;
+    border-radius: 24px;
+    background-color: transparent;
+    transition: transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    padding: 0;
+    margin: 0;
+}
+
+.dock-item:hover {
+    background-color: rgba(58, 58, 74, 0.3);
+}
+
+.dock-item.magnified {
+    transform: scale(1.8);
+    z-index: 100;
+}
+
+.dock-item.running::after {
+    content: '';
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #007AFF;
+}
+
+#notifications {
+    background-color: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+    padding: 16px;
+    width: 380px;
+    max-height: 800px;
+    margin: 56px 16px 16px 16px;
+}
+
+#quicksettings {
+    background-color: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 20px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+    padding: 16px;
+    width: 320px;
+    margin: 56px 16px 0 16px;
+}
+
+#launcher {
+    background-color: rgba(26, 26, 46, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 24px;
+    border: 1px solid rgba(58, 58, 74, 0.5);
+    padding: 32px;
+    width: 640px;
+    height: 480px;
+    margin: 120px 0 0 0;
+}
+
+.button {
+    background-color: rgba(44, 44, 56, 0.8);
+    border: 1px solid rgba(58, 58, 74, 0.5);
+    border-radius: 18px;
+    padding: 16px 30px;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 150ms ease-out;
+}
+
+.button:hover {
+    background-color: rgba(58, 58, 74, 0.8);
+    border-color: #007AFF;
+    box-shadow: 0 0 0 4px rgba(0, 122, 255, 0.3);
+}
+
+.button.primary {
+    background-color: #007AFF;
+    border-color: #007AFF;
+}
+
+.button.primary:hover {
+    background-color: #0056CC;
+    border-color: #0056CC;
+}
+CSS_EOF
+fi
+
+echo "AGS SCSS compilation completed"

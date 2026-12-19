@@ -1,0 +1,72 @@
+#!/bin/bash
+# Hook to create AGS autostart
+# Must run after AGS configuration is installed
+
+set -e
+
+echo "Creating AGS autostart..."
+
+# Create systemd user service directory
+mkdir -p /etc/systemd/user
+
+# Create AGS daemon service
+cat > /etc/systemd/user/ags.service << 'SYSTEMD_EOF'
+[Unit]
+Description=AlppinOS GTK Shell (AGS)
+After=graphical-session-pre.target
+Wants=graphical-session-pre.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ags
+Restart=on-failure
+RestartSec=3
+Environment=DISPLAY=:0
+Environment=XDG_CURRENT_DESKTOP=Hyprland
+Environment=XDG_SESSION_DESKTOP=Hyprland
+Environment=XDG_SESSION_TYPE=wayland
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=AG_KEYBINDINGS=1
+Environment=AGS_CONFIG_DIR=/usr/share/alppinos/ags
+
+[Install]
+WantedBy=graphical-session.target
+SYSTEMD_EOF
+
+# Create autostart desktop entry
+mkdir -p /etc/xdg/autostart
+
+cat > /etc/xdg/autostart/ags.desktop << 'DESKTOP_EOF'
+[Desktop Entry]
+Type=Application
+Name=AGS - Aylur's GTK Shell
+Comment=macOS-style GTK Shell for AlppinOS
+Exec=ags
+Terminal=false
+Categories=
+NoDisplay=true
+X-GNOME-Autostart-enabled=true
+DESKTOP_EOF
+
+# Also copy to skel for new users
+mkdir -p /etc/skel/.config/autostart
+cp /etc/xdg/autostart/ags.desktop /etc/skel/.config/autostart/
+
+# Create wayland session
+mkdir -p /usr/share/wayland-sessions
+
+cat > /usr/share/wayland-sessions/alppinos.desktop << 'WAYLAND_EOF'
+[Desktop Entry]
+Name=AlppinOS
+Comment=AlppinOS Wayland Session
+TryExec=hyprland
+Exec=Hyprland
+Type=Application
+DesktopNames=AlppinOS
+WaylandEnable=true
+X-Dropdown-Enable=true
+WaylandDecoration=server
+WAYLAND_EOF
+
+echo "AGS autostart created"

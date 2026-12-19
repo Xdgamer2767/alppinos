@@ -1,0 +1,22 @@
+#!/bin/bash
+# Remove firmware installer packages that require network access during install
+# These fail in chroot because they need to download firmware
+
+set -e
+
+echo "Removing firmware installer packages that require network access..."
+
+# Remove firmware installer packages that download firmware during installation
+# Use --no-download to prevent apt from trying to download them
+apt-get remove --purge -y \
+    firmware-b43-installer \
+    firmware-b43legacy-installer \
+    2>/dev/null || true
+
+# Install pre-built firmware packages instead (no download needed)
+apt-get install -y --no-install-recommends \
+    firmware-linux-free \
+    firmware-linux-nonfree \
+    2>/dev/null || true
+
+echo "Firmware installer packages handled"

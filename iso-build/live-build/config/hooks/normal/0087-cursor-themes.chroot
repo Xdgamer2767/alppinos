@@ -1,0 +1,44 @@
+#!/bin/bash
+# Hook to install cursor themes for AlppinOS
+
+set -e
+
+echo "Installing cursor themes..."
+
+# Create cursor theme directory
+mkdir -p /usr/share/icons/Bibata-Modern-Classic/cursors
+mkdir -p /usr/share/icons/AlppinOS/cursors
+
+# Install Bibata-Modern-Classic if not available
+if ! dpkg -l | grep -q bibata-cursor-theme; then
+    apt-get update
+    apt-get install -y --no-install-recommends bibata-cursor-theme || true
+fi
+
+# Create AlppinOS cursor theme (macOS-style)
+# We use a custom cursor theme based on macOS design
+mkdir -p /usr/share/icons/AlppinOS
+
+# Create index.theme for AlppinOS theme
+cat > /usr/share/icons/AlppinOS/index.theme << 'CURSOR_THEME_EOF'
+[Icon Theme]
+Name=AlppinOS
+Comment=macOS-style cursor theme for AlppinOS
+Inherits=Bibata-Modern-Classic
+Directories=cursors
+
+[Cursors]
+Size=24
+Context=0
+CURSOR_THEME_EOF
+
+# Copy cursors from Bibata-Modern-Classic as base
+if [ -d /usr/share/icons/Bibata-Modern-Classic/cursors ]; then
+    cp -r /usr/share/icons/Bibata-Modern-Classic/cursors/* /usr/share/icons/AlppinOS/cursors/ 2>/dev/null || true
+fi
+
+# Update alternatives for cursor theme
+update-alternatives --install /usr/share/icons/common/cursor.theme common.cursor 20 "${THEME_DIR:-/usr/share/icons}/AlppinOS" 100 || true
+
+echo "Cursor themes installed"
+EOF

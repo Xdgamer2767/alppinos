@@ -1,6 +1,7 @@
 pub mod backend;
 pub mod branding;
 pub mod installer;
+pub mod settings;
 pub mod wizard;
 
 use libadwaita::Application;
@@ -14,7 +15,12 @@ fn main() -> glib::ExitCode {
 
     app.connect_activate(|app| {
         branding::load_css();
-        wizard::MainWindow::new(app).present();
+        // Check if opening settings (from command line or default installer)
+        if std::env::args().any(|arg| arg == "--settings") {
+            settings::MainWindow::new(app).present();
+        } else {
+            wizard::MainWindow::new(app).present();
+        }
     });
 
     app.run()

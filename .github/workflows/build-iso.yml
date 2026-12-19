@@ -62,8 +62,7 @@ jobs:
             --architecture amd64 \
             --distribution trixie \
             --debian-installer false \
-            --bootappend-live "quiet" \
-            --win32-boot-loader false
+            --bootappend-live "quiet"
 
       - name: Build AlppinOS installer
         run: |

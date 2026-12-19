@@ -49,7 +49,10 @@ jobs:
             debootstrap \
             grub-pc-bin \
             grub-efi-amd64-bin \
-            ca-certificates
+            ca-certificates \
+            imagemagick \
+            fonts-inter \
+            fonts-jetbrains-mono
 
       - name: Configure live-build
         run: |
@@ -66,7 +69,7 @@ jobs:
             pkg-config \
             && cd /src/installer \
             && cargo build --release \
-            && mkdir -p /src/iso-build/live-build/config/includes.chroot_before_packages/alppinos-installer \
+            && mkdir -p /src/iso-build/live-build/config/includes.chroot_before_packages/usr/bin \
             && cp /src/installer/target/release/alppin-installer /src/iso-build/live-build/config/includes.chroot_before_packages/usr/bin/alppin-installer \
             || echo "Installer build skipped (Rust cross-compilation not available)"
 

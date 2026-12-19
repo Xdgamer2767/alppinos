@@ -1,0 +1,21 @@
+[Unit]
+Description=AlppinOS GTK Shell (AGS)
+After=graphical-session-pre.target
+Wants=graphical-session-pre.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/ags
+Restart=on-failure
+RestartSec=3
+Environment=DISPLAY=:0
+Environment=XDG_CURRENT_DESKTOP=Hyprland
+Environment=XDG_SESSION_DESKTOP=Hyprland
+Environment=XDG_SESSION_TYPE=wayland
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=AG_KEYBINDINGS=1
+Environment=AGS_CONFIG_DIR=/usr/share/alppinos/ags
+
+[Install]
+WantedBy=graphical-session.target

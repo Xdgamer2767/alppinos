@@ -44,6 +44,11 @@ gnome-software-plugin-flatpak
 flatpak-builder
 appstream
 
+# Icon themes
+papirus-icon-theme
+papirus-icon-theme-dark
+adwaita-icon-theme-full
+
 # Development tools (optional)
 # code
 # git

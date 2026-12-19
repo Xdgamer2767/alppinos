@@ -1,0 +1,109 @@
+// AlppinOS AGS Main - macOS Style GTK Shell
+// Entry point for Aylur's GTK Shell
+
+const { Gtk } = imports.gi;
+const App = Ags.Application;
+
+// Load widget components
+const bar = require('widgets/bar.js');
+const dock = require('widgets/dock.js');
+const notifications = require('widgets/notifications.js');
+const osd = require('widgets/osd.js');
+const quicksettings = require('widgets/quicksettings.js');
+const launcher = require('widgets/launcher.js');
+
+// Theme colors (macOS style)
+const COLORS = {
+    surface: '#1D1D1F',
+    surface_elevated: '#2C2C2E',
+    surface_hover: '#38383A',
+    primary: '#007AFF',
+    success: '#30D158',
+    warning: '#FF9F0A',
+    error: '#FF453A',
+    text_primary: '#FFFFFF',
+    text_secondary: 'rgba(235, 235, 245, 0.6)',
+    text_tertiary: 'rgba(235, 235, 245, 0.3)',
+    border: '#38383A',
+    shadow: 'rgba(0, 0, 0, 0.4)',
+};
+
+// Main application
+function AlppinOS() {
+    return Gtk.Box {
+        orientation: Gtk.Orientation.VERTICAL,
+        spacing: 0,
+        children: [
+            // Top Bar
+            Gtk.Box {
+                name: 'top-bar',
+                css_class: 'glass',
+                children: [bar.AlppinBar()],
+            },
+
+            // Main workspace area
+            Gtk.Box {
+                name: 'workspace',
+                hexpand: true,
+                vexpand: true,
+            },
+
+            // Bottom Dock
+            Gtk.Box {
+                name: 'dock',
+                css_class: 'glass-strong',
+                children: [dock.AlppinDock()],
+            },
+        ]
+    };
+}
+
+// Register widgets
+App.register('AlppinBar', bar.AlppinBar);
+App.register('AlppinDock', dock.AlppinDock);
+App.register('AlppinNotifications', notifications.AlppinNotifications);
+App.register('AlppinOSD', osd.AlppinOSD);
+App.register('AlppinQuickSettings', quicksettings.AlppinQuickSettings);
+App.register('AlppinLauncher', launcher.AlppinLauncher);
+
+// Hyprland integration
+function initHyprland() {
+    try {
+        Hyprland.connect('workspace-changed', () => {});
+        Hyprland.connect('client-added', () => {});
+    } catch (e) {
+        log('Hyprland socket not available, running in fallback mode');
+    }
+}
+
+// Keybindings
+App.add_startup((app) => {
+    initHyprland();
+
+    app.set_keybind('Super+Space', () => {
+        Util.spawn(['ags', '-l', 'launcher']);
+    });
+
+    app.set_keybind('Super+Y', () => {
+        Util.spawn(['ags', '-l', 'quicksettings']);
+    });
+
+    app.set_keybind('Super+N', () => {
+        Util.spawn(['ags', '-l', 'notifications']);
+    });
+
+    app.set_keybind('Super+Page_Down', () => {
+        Util.spawn(['hyprctl', 'dispatch', 'workspace', 'prev']);
+    });
+
+    app.set_keybind('Super+Page_Up', () => {
+        Util.spawn(['hyprctl', 'dispatch', 'workspace', 'next']);
+    });
+
+    app.set_keybind('Super+L', () => {
+        Util.spawn(['gtklock']);
+    });
+});
+
+// Start application
+App.init();

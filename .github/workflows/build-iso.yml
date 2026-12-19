@@ -57,14 +57,13 @@ jobs:
       - name: Configure live-build
         run: |
           cd /src/iso-build/live-build
-          # Configure without regenerating config that would overwrite our manual changes
+          # Configure live-build (some options may be overwritten by lb config, but hooks preserve our settings)
           lb config \
             --architecture amd64 \
             --distribution trixie \
             --debian-installer false \
             --bootappend-live "quiet" \
-            --win32-boot-loader false \
-          2>/dev/null || true
+            --win32-boot-loader false
 
       - name: Build AlppinOS installer
         run: |

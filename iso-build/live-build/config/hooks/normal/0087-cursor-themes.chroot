@@ -5,9 +5,10 @@ set -e
 
 echo "Installing cursor themes..."
 
-# Create cursor theme directory
+# Create cursor theme directories
 mkdir -p /usr/share/icons/Bibata-Modern-Classic/cursors
 mkdir -p /usr/share/icons/AlppinOS/cursors
+mkdir -p /usr/share/icons/common
 
 # Install Bibata-Modern-Classic if not available
 if ! dpkg -l | grep -q bibata-cursor-theme; then

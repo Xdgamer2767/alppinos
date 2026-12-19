@@ -9,6 +9,7 @@ echo "Installing AlppinOS branding..."
 mkdir -p /usr/share/alppinos/wallpapers
 mkdir -p /usr/share/alppinos/logo
 mkdir -p /usr/share/alppinos/themes
+mkdir -p /usr/share/alppinos/branding
 
 # Generate wallpapers using ImageMagick if available
 if command -v convert &> /dev/null; then

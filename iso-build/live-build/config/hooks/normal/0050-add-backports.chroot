@@ -8,7 +8,7 @@ echo "Adding trixie-backports repository..."
 echo "deb http://deb.debian.org/debian/ trixie-backports main contrib non-free non-free-firmware" >> \
     /etc/apt/sources.list.d/backports.list
 
-# Update apt preferences for backports
+# Update apt preferences for backports (priority 1001 for Hyprland packages)
 cat > /etc/apt/preferences.d/backports << 'EOF'
 Package: *
 Pin: release a=trixie-backports
@@ -18,8 +18,5 @@ Package: hyprland hyprland-protocols xdg-desktop-portal-hyprland libxkbcommon0
 Pin: release a=trixie-backports
 Pin-Priority: 1001
 EOF
-
-# Update package lists
-apt-get update
 
 echo "Backports repository configured"

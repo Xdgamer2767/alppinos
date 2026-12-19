@@ -1,0 +1,175 @@
+#!/bin/bash
+# Hook to install gtklock and SDDM themes (macOS style)
+
+set -e
+
+echo "Installing gtklock and SDDM themes..."
+
+# Install gtklock plugins
+if command -v apt-get &> /dev/null; then
+    apt-get update
+    apt-get install -y --no-install-recommends \
+        gtklock-playerctl-module \
+        gtklock-userinfo-module \
+        gtklock-screensaver-extension \
+        gtklock-networkmanager-plugin \
+        gtklock-bluetooth-plugin \
+        gtklock-battery-plugin \
+        gtklock-clock-plugin \
+        gtklock-date-plugin \
+        gtklock-input-indicator-plugin \
+        gtklock-media-controls-plugin \
+        gtklock-settings-plugin || true
+fi
+
+# Create SDDM theme directory
+mkdir -p /usr/share/sddm/themes/alppinos
+
+# Create SDDM theme.conf
+cat > /usr/share/sddm/themes/alppinos/theme.conf << 'SDDM_THEME_EOF'
+[Theme]
+Current=alppinos
+
+[QTheme]
+# Background
+background=/usr/share/alppinos/wallpapers/login.jpg
+
+# Cursor
+cursor-theme=Bibata-Modern-Classic
+cursor-size=24
+
+# Font
+font=Inter,10,-1,5,50,0,0,0
+
+# Panel
+panel-color=#1A1A2E
+panel-opacity=0.9
+panel-border-color=#3A3A4A
+
+# Clock
+clock-color=#FFFFFF
+clock-size=48
+
+# User
+user-color=#FFFFFF
+domain-color=rgba(220, 220, 230, 0.6)
+
+# Virtual Console
+console-color=#FFFFFF
+SDDM_THEME_EOF
+
+# Create main.qml for SDDM theme (using basic Qt components)
+cat > /usr/share/sddm/themes/alppinos/main.qml << 'SDDM_QML_EOF'
+import QtQuick 2.12
+import QtQuick.Controls 2.12
+import QtQuick.Layouts 1.12
+
+Item {
+    id: root
+    color: "#1D1D1F"
+
+    // Background
+    Image {
+        id: background
+        source: "/usr/share/alppinos/wallpapers/login.jpg"
+        fillMode: Image.PreserveAspectCrop
+        anchors.fill: parent
+        opacity: 1
+    }
+
+    ColumnLayout {
+        anchors.centerIn: parent
+        horizontal HorizontalAlignment: Center
+        spacing: 28
+
+        // Logo
+        Image {
+            source: "/usr/share/alppinos/logo/alppinos-logo-white.png"
+            width: 104
+            height: 104
+            opacity: 0.95
+        }
+
+        // Clock
+        Text {
+            id: clock
+            text: Qt.locale().toString(new Date(), "HH:mm")
+            font.pixelSize: 72
+            font.family: "Inter, SF Pro Display, Noto Sans, sans-serif"
+            font.weight: 200
+            color: "#FFFFFF"
+        }
+
+        // Date
+        Text {
+            text: Qt.locale().toString(new Date(), "ddd, d MMM yyyy")
+            font.pixelSize: 20
+            font.family: "Inter, SF Pro Display, Noto Sans, sans-serif"
+            font.weight: 400
+            color: "rgba(220, 220, 230, 0.6)"
+        }
+
+        // Form background - modern macOS style with more rounded corners
+        Rectangle {
+            width: 440
+            height: 180
+            radius: 20
+            color: "rgba(26, 26, 46, 0.9)"
+            border.color: "rgba(58, 58, 74, 0.5)"
+            anchors.horizontalCenter: parent.horizontalCenter
+
+            ColumnLayout {
+                anchors.margins: 28
+                spacing: 16
+
+                TextField {
+                    id: userField
+                    placeholderText: "Username"
+                    font.pixelSize: 15
+                    font.family: "Inter, SF Pro Display, Noto Sans, sans-serif"
+                    color: "#FFFFFF"
+                    background: Rectangle {
+                        color: "rgba(44, 44, 56, 0.8)"
+                        border.color: "rgba(58, 58, 74, 0.5)"
+                        radius: 14
+                    }
+                }
+
+                TextField {
+                    id: passField
+                    placeholderText: "Password"
+                    font.pixelSize: 15
+                    font.family: "Inter, SF Pro Display, Noto Sans, sans-serif"
+                    color: "#FFFFFF"
+                    echoMode: TextField.Password
+                    background: Rectangle {
+                        color: "rgba(44, 44, 56, 0.8)"
+                        border.color: "rgba(58, 58, 74, 0.5)"
+                        radius: 14
+                    }
+                }
+
+                Button {
+                    text: "Log in"
+                    font.pixelSize: 15
+                    font.family: "Inter, SF Pro Display, Noto Sans, sans-serif"
+                    font.weight: 500
+                    background: Rectangle {
+                        color: "#007AFF"
+                        border.color: "#007AFF"
+                        radius: 14
+                    }
+                    contentItem: Text {
+                        text: "Log in"
+                        color: "#FFFFFF"
+                        font.pixelSize: 15
+                    }
+                }
+            }
+        }
+    }
+}
+SDDM_QML_EOF
+
+echo "gtklock and SDDM themes installed"
+EOF

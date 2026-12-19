@@ -1,0 +1,123 @@
+#!/bin/bash
+# Hook to install AlppinOS branding
+
+set -e
+
+echo "Installing AlppinOS branding..."
+
+# Create wallpapers directory
+mkdir -p /usr/share/alppinos/wallpapers
+mkdir -p /usr/share/alppinos/logo
+mkdir -p /usr/share/alppinos/themes
+
+# Generate wallpapers using ImageMagick if available
+if command -v convert &> /dev/null; then
+    # Generate modern macOS-style wallpapers (Ventura/Sonoma aesthetic)
+    # Default wallpaper - subtle mesh gradient
+    convert -size 1920x1080 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        -fill "rgba(26, 26, 46, 0.4)" -draw "rectangle 0,0 1920,1080" \
+        /usr/share/alppinos/wallpapers/default.jpg
+
+    # Generate login wallpaper - clean dark with subtle texture
+    convert -size 1920x1080 xc:"#1A1A2E" \
+        -fill "rgba(0, 0, 0, 0.1)" -draw "rectangle 0,0 1920,1080" \
+        /usr/share/alppinos/wallpapers/login.jpg
+
+    # Generate GRUB background - matching default
+    convert -size 1920x1080 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        /usr/share/alppinos/wallpapers/grub.jpg
+
+    # Generate lock screen wallpaper
+    convert -size 1920x1080 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        -fill "rgba(26, 26, 46, 0.5)" -draw "rectangle 0,0 1920,1080" \
+        /usr/share/alppinos/wallpapers/lockscreen.jpg
+
+    # Generate high-res wallpaper
+    convert -size 3840x2160 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        /usr/share/alppinos/wallpapers/3840x2160.jpg
+
+    # Generate 2560x1440 wallpaper
+    convert -size 2560x1440 \
+        \( gradient:#1A1A2E-#16213E -rotate 45 \) \
+        \( gradient:#0F3460-#533483 -rotate -45 \) \
+        -compose overlay -composite \
+        /usr/share/alppinos/wallpapers/2560x1440.jpg
+else
+    # Create placeholder files - they will be overwritten in chroot
+    echo "ImageMagick not available at build time, will use placeholders"
+fi
+
+# Create a simple logo placeholder (SVG) - white version
+cat > /usr/share/alppinos/logo/alppinos-logo-white.svg << 'SVG_EOF'
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <text x="50%" y="50%" font-family="Inter, SF Pro Display, sans-serif"
+        font-size="48" font-weight="600" fill="white"
+        text-anchor="middle" dominant-baseline="middle">
+    ALP
+  </text>
+</svg>
+SVG_EOF
+
+# Copy logo to common locations
+cp /usr/share/alppinos/logo/alppinos-logo.svg /usr/share/alppinos/logo/alppinos-logo.png 2>/dev/null || true
+
+# Update icon cache
+if command -v gtk-update-icon-cache &> /dev/null; then
+    gtk-update-icon-cache /usr/share/icons/Adwaita 2>/dev/null || true
+fi
+
+# Create about.txt for the desktop entry
+cat > /usr/share/alppinos/branding/about.txt << 'ABOUT_EOF'
+AlppinOS
+A macOS-style Linux distribution
+
+Version: rolling
+Base: Debian Trixie/testing
+Desktop: Hyprland (Wayland)
+Shell: AGS (Aylur's GTK Shell)
+
+Copyright © 2024 AlppinOS Project
+Website: https://github.com/alberpineda/AlppinOS
+ABOUT_EOF
+
+# Create .desktop files for branding
+mkdir -p /usr/share/applications
+
+# Create AlppinOS Settings desktop entry
+cat > /usr/share/applications/alppinos-settings.desktop << 'DESKTOP_EOF'
+[Desktop Entry]
+Name=AlppinOS Settings
+Comment=Settings for AlppinOS
+Exec=alppin-installer --settings
+Icon=preferences-system
+Terminal=false
+Type=Application
+Categories=Settings;DesktopSettings;
+Keywords=settings;preferences;
+DESKTOP_EOF
+
+# Create About AlppinOS desktop entry
+cat > /usr/share/applications/alppinos-about.desktop << 'ABOUT_EOF'
+[Desktop Entry]
+Name=About AlppinOS
+Comment=Information about AlppinOS
+Exec=cat /usr/share/alppinos/branding/about.txt 2>/dev/null | zenity --info --title="About AlppinOS" 2>/dev/null || true
+Icon=help
+Terminal=false
+Type=Application
+Categories=About;
+ABOUT_EOF
+
+echo "AlppinOS branding installed"

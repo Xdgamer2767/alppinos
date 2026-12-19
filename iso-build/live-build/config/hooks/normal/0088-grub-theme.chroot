@@ -1,0 +1,103 @@
+#!/bin/bash
+# Hook to install GRUB theme for AlppinOS (macOS style)
+
+set -e
+
+echo "Installing GRUB theme..."
+
+# Create GRUB theme directory
+mkdir -p /boot/grub/themes/alppinos
+
+# Create GRUB theme.txt (text-based theme for maximum compatibility)
+cat > /boot/grub/themes/alppinos/theme.txt << 'GRUB_THEME_EOF'
+# AlppinOS GRUB Theme - macOS Style
+
+desktop-image: "/usr/share/alppinos/wallpapers/grub.jpg";
+
+greeters: "*";
+box: 0,0,0,20;
+box-color: rgba(29,29,31,0.9);
+box-border-color: rgba(56,56,58,0.5);
+box-border-size: 1;
+box-border-radius: 12;
+
++ "AlppinOS" {
+    font: "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf";
+    size: 48;
+    color: "#FFFFFF";
+    x: 50%;
+    y: 20%;
+    horizontal: center;
+    vertical: center;
+}
+
++ menu {
+    font: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
+    size: 24;
+    color: "#FFFFFF";
+    selected_color: "#007AFF";
+    x: 50%;
+    y: 50%;
+    horizontal: center;
+    vertical: center;
+    width: 400;
+    height: 200;
+    item_color: "#FFFFFF";
+    item_selected_color: "#007AFF";
+    item_highlight_color: "rgba(56,56,58,0.5)";
+    item_pad: 10;
+}
+
++ "Booting..." {
+    font: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf";
+    size: 18;
+    color: "rgba(235,235,245,0.6)";
+    x: 50%;
+    y: 90%;
+    horizontal: center;
+    vertical: center;
+}
+GRUB_THEME_EOF
+
+# Ensure wallpaper directory exists
+mkdir -p /usr/share/alppinos/wallpapers
+
+# Generate GRUB background if ImageMagick is available, otherwise use fallback
+if command -v convert &> /dev/null; then
+    # Generate GRUB background with gradient
+    convert -size 1920x1080 gradient:#1D1D1F-#2C2C2E \
+        /usr/share/alppinos/wallpapers/grub.jpg 2>/dev/null || touch /usr/share/alppinos/wallpapers/grub.jpg
+elif [ -f /usr/share/alppinos/wallpapers/default.jpg ]; then
+    # Copy default wallpaper as GRUB background
+    cp /usr/share/alppinos/wallpapers/default.jpg /usr/share/alppinos/wallpapers/grub.jpg
+else
+    # Create placeholder if nothing else available
+    touch /usr/share/alppinos/wallpapers/grub.jpg
+fi
+
+# Also ensure grub.jpg exists for the theme
+if [ ! -f /usr/share/alppinos/wallpapers/grub.jpg ] && [ -f /usr/share/alppinos/wallpapers/default.jpg ]; then
+    cp /usr/share/alppinos/wallpapers/default.jpg /usr/share/alppinos/wallpapers/grub.jpg
+fi
+
+# Configure GRUB to use the theme
+mkdir -p /etc/default
+cat > /etc/default/grub << 'GRUB_CONFIG_EOF'
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_TIMEOUT_STYLE=menu
+GRUB_DISTRIBUTOR="AlppinOS"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+GRUB_GFXMODE=auto
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_THEME="/boot/grub/themes/alppinos/theme.txt"
+GRUB_CONFIG_EOF
+
+# Update GRUB configuration if grub-mkconfig is available
+if command -v grub-mkconfig &> /dev/null; then
+    grub-mkconfig -o /boot/grub/grub.cfg 2>/dev/null || true
+fi
+
+echo "GRUB theme installed"
+GRUB_THEME_EOF

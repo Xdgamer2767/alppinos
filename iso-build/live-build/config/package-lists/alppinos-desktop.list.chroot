@@ -40,15 +40,7 @@ gir1.2-upowerglib-1.0
 gtklock
 gtklock-playerctl-module
 gtklock-userinfo-module
-gtklock-screensaver-extension
-gtklock-networkmanager-plugin
-gtklock-bluetooth-plugin
-gtklock-battery-plugin
-gtklock-settings-plugin
-gtklock-clock-plugin
-gtklock-date-plugin
-gtklock-input-indicator-plugin
-gtklock-media-controls-plugin
+# gtklock plugins removed (packages do not exist in Debian Trixie)
 swaylock
 sddm
 kitty

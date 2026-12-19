@@ -6,10 +6,10 @@
   <strong>A minimal, customizable Linux distribution with macOS-inspired aesthetics</strong>
   <br/>
   <br/>
-  <a href="https://github.com/alppinos/AlppinOS/releases"><img src="https://img.shields.io/github/v/release/alppinos/AlppinOS?style=flat-square" alt="Latest Release"/></a>
-  <a href="https://github.com/alppinos/AlppinOS/actions"><img src="https://img.shields.io/github/actions/workflow/status/alppinos/AlppinOS/build-iso.yml?style=flat-square" alt="Build Status"/></a>
-  <a href="https://github.com/alppinos/AlppinOS/blob/main/LICENSE"><img src="https://img.shields.io/github/license/alppinos/AlppinOS?style=flat-square" alt="License"/></a>
-  <a href="https://discord.gg/alppinos"><img src="https://img.shields.io/discord/123456789?style=flat-square&logo=discord&label=Discord" alt="Discord"/></a>
+  <a href="https://github.com/alberpineda/AlppinOS/releases"><img src="https://img.shields.io/github/v/release/alberpineda/AlppinOS?style=flat-square" alt="Latest Release"/></a>
+  <a href="https://github.com/alberpineda/AlppinOS/actions"><img src="https://img.shields.io/github/actions/workflow/status/alberpineda/AlppinOS/build-iso.yml?style=flat-square" alt="Build Status"/></a>
+  <a href="https://github.com/alberpineda/AlppinOS/blob/main/LICENSE"><img src="https://img.shields.io/github/license/alberpineda/AlppinOS?style=flat-square" alt="License"/></a>
+  <a href="https://discord.gg/X8v5rY4v"><img src="https://img.shields.io/discord/X8v5rY4v?style=flat-square&logo=discord&label=Discord" alt="Discord"/></a>
 </div>
 
 ---

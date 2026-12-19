@@ -54,11 +54,6 @@ jobs:
             fonts-inter \
             fonts-jetbrains-mono
 
-      - name: Configure live-build
-        run: |
-          cd /src/iso-build/live-build
-          lb config
-
       - name: Build AlppinOS installer
         run: |
           apt-get install -y --no-install-recommends \

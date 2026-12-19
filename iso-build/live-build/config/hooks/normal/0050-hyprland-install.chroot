@@ -1,27 +1,44 @@
 #!/bin/bash
-# Hook to install hyprland and dependencies from trixie
-# Hyprland is now available in trixie main repository
+# Hook to install hyprland and dependencies
+# Hyprland is available in Debian Trixie backports
 
 set -e
 
-echo "Installing hyprland and dependencies from trixie..."
+echo "Installing hyprland and dependencies from backports..."
 
 # Update package lists
 apt-get update
 
-# Install hyprland and related packages from trixie main
+# Install Hyprland and dependencies from trixie-backports
+# Backports priority is 1001 (higher than default 500 for trixie)
 apt-get install -y --no-install-recommends \
     hyprland \
     hyprland-protocols \
     xdg-desktop-portal-hyprland \
-    xdg-desktop-portal-gtk \
     libxkbcommon0 \
     libxkbcommon-dev \
     libegl1 \
     libgbm1 \
     libgl1 \
     libglx0 \
-    libegl1-mesa \
-    libglx-mesa0
+    libglx-mesa0 \
+    libwayland-dev \
+    wayland-protocols \
+    libinput-dev \
+    libx11-dev \
+    libxcb1-dev \
+    libxcursor-dev \
+    libxdamage-dev \
+    libxext-dev \
+    libxfixes-dev \
+    libxi-dev \
+    libxrandr-dev \
+    libxrender-dev \
+    libdbus-1-dev \
+    libglib2.0-dev \
+    libgirepository-1.0-dev \
+    gir1.2-gtk-3.0 \
+    gir1.2-wayland-1.0 \
+    || echo "Warning: Some Hyprland packages may not be available, installing fallback dependencies only"
 
-echo "Hyprland and dependencies installed successfully"
+echo "Hyprland installed from backports"

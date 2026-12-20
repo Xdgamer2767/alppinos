@@ -63,7 +63,7 @@ jobs:
             --architecture amd64 \
             --distribution trixie \
             --debian-installer false \
-            --bootloaders grub-pcgrub-efi \
+            --bootloaders "grub-pc grub-efi" \
             --binary-image iso-hybrid \
             --bootappend-live "boot=live quiet splash"
 

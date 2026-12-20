@@ -62,7 +62,7 @@ jobs:
             --architecture amd64 \
             --distribution trixie \
             --debian-installer false \
-            --bootappend-live "quiet"
+            --bootappend-live "boot=live quiet splash"
 
       - name: Build AlppinOS installer
         run: |

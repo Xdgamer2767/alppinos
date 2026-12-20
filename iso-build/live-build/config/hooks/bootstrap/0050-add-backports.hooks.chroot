@@ -11,11 +11,8 @@ Package: *
 Pin: release a=trixie-backports
 Pin-Priority: 990
 
+# Hyprland is only available in backports
 Package: hyprland hyprland-protocols xdg-desktop-portal-hyprland libxkbcommon0
-Pin: release a=trixie-backports
-Pin-Priority: 1001
-
-Package: live-boot live-config live-tools
 Pin: release a=trixie-backports
 Pin-Priority: 1001
 EOF

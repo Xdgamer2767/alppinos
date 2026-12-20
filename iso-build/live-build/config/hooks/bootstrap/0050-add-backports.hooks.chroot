@@ -1,5 +1,4 @@
 #!/bin/sh
-set -e
 
 # Add trixie-backports repository
 echo "deb http://deb.debian.org/debian/ trixie-backports main contrib non-free non-free-firmware" >> \

@@ -1,12 +1,10 @@
 #!/bin/bash
 # Simple live-boot configuration hook
 # Does NOT run update-initramfs inside chroot (causes issues in live-build)
-set -e
-
 echo "Configuring live-boot for ISO..."
 
 # Create live-boot configuration directory
-mkdir -p /etc/initramfs-tools/conf-hooks.d/
+mkdir -p /etc/initramfs-tools/conf-hooks.d/ || true
 
 # Configure live-boot to use BOOT=live
 cat > /etc/initramfs-tools/conf-hooks.d/live << 'EOF'

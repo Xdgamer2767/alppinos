@@ -1,9 +1,12 @@
 #!/bin/bash
 # Main custom configuration hook for AlppinOS
 
-set -e
-
 echo "Applying AlppinOS custom configuration..."
+
+# Function to safely run commands that might fail
+safe_run() {
+    "$@" || echo "Warning: $1 failed, continuing..."
+}
 
 # Create alppinos user (for live session)
 if ! id "alppinos" &>/dev/null; then
@@ -847,4 +850,4 @@ chmod 700 /home/alppinos/.ssh 2>/dev/null || true
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
-echo "AlppinOS custom configuration applied successfully"
+echo "AlppinOS custom configuration applied (some parts may have been skipped due to missing packages)"

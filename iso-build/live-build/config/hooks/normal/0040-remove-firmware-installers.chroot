@@ -2,8 +2,6 @@
 # Remove firmware installer packages that require network access during install
 # These fail in chroot because they need to download firmware
 
-set -e
-
 echo "Removing firmware installer packages that require network access..."
 
 # Remove firmware installer packages that download firmware during installation

@@ -1,0 +1,15 @@
+#!/bin/sh
+
+# Configure live-boot for ISO boot in bootstrap phase
+# The packages live-boot, live-config, live-tools are already in package lists
+
+echo "Configuring live-boot for ISO..."
+
+# Configure live-boot in the bootstrap chroot
+mkdir -p ${LB_ROOT}/etc/initramfs-tools/conf-hooks.d/
+cat > ${LB_ROOT}/etc/initramfs-tools/conf-hooks.d/live << 'EOF'
+BOOT=live
+LIVE_HOST=alppinos
+EOF
+
+echo "live-boot configured in bootstrap"

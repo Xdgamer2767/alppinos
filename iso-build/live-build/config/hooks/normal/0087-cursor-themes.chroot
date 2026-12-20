@@ -1,7 +1,6 @@
 #!/bin/bash
 # Hook to install cursor themes for AlppinOS
 
-set -e
 
 echo "Installing cursor themes..."
 

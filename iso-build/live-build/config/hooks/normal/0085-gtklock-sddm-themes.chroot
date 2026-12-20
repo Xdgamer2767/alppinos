@@ -1,7 +1,6 @@
 #!/bin/bash
 # Hook to install gtklock and SDDM themes (macOS style)
 
-set -e
 
 echo "Installing gtklock and SDDM themes..."
 

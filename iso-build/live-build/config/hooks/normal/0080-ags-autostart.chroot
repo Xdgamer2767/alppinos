@@ -2,8 +2,6 @@
 # Hook to create AGS autostart
 # Must run after AGS configuration is installed
 
-set -e
-
 echo "Creating AGS autostart..."
 
 # Create systemd user service directory

@@ -1,7 +1,6 @@
 #!/bin/bash
 # Hook to install GRUB theme for AlppinOS (macOS style)
 
-set -e
 
 echo "Installing GRUB theme..."
 

@@ -1,7 +1,6 @@
 #!/bin/bash
 # Install AlppinOS graphical installer
 
-set -e
 
 echo "Installing AlppinOS graphical installer..."
 

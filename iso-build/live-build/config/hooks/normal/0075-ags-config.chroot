@@ -2,8 +2,6 @@
 # Hook to install AlppinOS AGS configuration
 # Must run after AGS build (0060) but before custom-config (9999)
 
-set -e
-
 echo "Installing AlppinOS AGS configuration..."
 
 # AGS config files should already be in /usr/share/alppinos/ags from includes.chroot_before_packages

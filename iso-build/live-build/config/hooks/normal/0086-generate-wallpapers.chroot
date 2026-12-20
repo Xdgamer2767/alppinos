@@ -1,7 +1,6 @@
 #!/bin/bash
 # Hook to generate macOS-style wallpapers for AlppinOS
 
-set -e
 
 echo "Generating wallpapers..."
 

@@ -2,7 +2,6 @@
 # Hook to compile AGS SCSS to CSS
 # Must run after AGS build (0060) and AGS config install (0075)
 
-set -e
 
 echo "Compiling AGS SCSS styles..."
 

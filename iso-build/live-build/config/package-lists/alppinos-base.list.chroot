@@ -1,6 +1,5 @@
 # alppinos-base - Base system packages
 linux-image-amd64
-linux-image-amd64-unsigned
 linux-headers-amd64
 systemd
 systemd-sysv
@@ -43,7 +42,6 @@ initramfs-tools
 live-boot
 live-config
 live-tools
-squashfs-tools
 grub-efi-amd64
 grub-efi-amd64-bin
 grub-efi-amd64-signed

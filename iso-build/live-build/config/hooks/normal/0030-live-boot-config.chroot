@@ -1,6 +1,7 @@
 #!/bin/bash
-# Simple live-boot configuration hook
-# Does NOT run update-initramfs inside chroot (causes issues in live-build)
+# Live-boot configuration hook for AlppinOS
+# Configures live-boot and live-config for proper ISO boot
+
 echo "Configuring live-boot for ISO..."
 
 # Create live-boot configuration directory
@@ -11,5 +12,32 @@ cat > /etc/initramfs-tools/conf-hooks.d/live << 'EOF'
 BOOT=live
 LIVE_HOST=alppinos
 EOF
+
+# Create live-config configuration
+mkdir -p /etc/live || true
+cat > /etc/live/config << 'EOF'
+LIVEBOOT=1
+LIVE_CONFIG=1
+LIVE_BUILD=1
+LIVE_HOSTNAME=alppinos
+LIVE_USER=alppinos
+LIVE_ROOT_PASSWORD=alppinos
+LIVE_USER_PASSWORD=alppinos
+LIVE_FRONTEND=dialog
+LIVE_DESKTOP=hyprland
+EOF
+
+# Create live-tools configuration for persistence support
+cat > /etc/live/persistence.conf << 'EOF'
+home,rw
+root,rw
+etc,rw
+var/log,rw
+/var/cache/apt/archives,rw
+tmp,rw
+EOF
+
+# Configure kernel parameters for live system
+mkdir -p /proc/sys/kernel || true
 
 echo "live-boot configured"

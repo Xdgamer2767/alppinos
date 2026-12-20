@@ -1,53 +1,17 @@
 #!/bin/bash
-# Hook to configure live-boot for ISO boot
+# Simple live-boot configuration hook
+# Does NOT run update-initramfs inside chroot (causes issues in live-build)
 set -e
 
 echo "Configuring live-boot for ISO..."
 
 # Create live-boot configuration directory
 mkdir -p /etc/initramfs-tools/conf-hooks.d/
-mkdir -p /etc/initramfs-tools/scripts/local-top/
 
 # Configure live-boot to use BOOT=live
 cat > /etc/initramfs-tools/conf-hooks.d/live << 'EOF'
 BOOT=live
 LIVE_HOST=alppinos
 EOF
-
-# Create the live-boot script that will handle root device detection
-cat > /etc/initramfs-tools/scripts/local-top/live-boot << 'EOF'
-#!/bin/sh
-PREREQ=""
-prereqs() { echo "$PREREQ"; }
-case $1 in
-    prereqs) prereqs; exit 0 ;;
-esac
-
-# Live-boot local-top script
-echo "Live-boot local-top starting..."
-
-# Mount the live filesystem - try to find ISO or DVD
-echo "Looking for live media..."
-
-# For ISO boot via loop or direct
-if [ -f "/run/live/media/${LIVE_HOST}/live/filesystem.squashfs" ]; then
-    live-media="/run/live/media/${LIVE_HOST}"
-elif [ -d "/run/live/media" ]; then
-    for dir in /run/live/media/*; do
-        if [ -d "$dir" ] && [ -f "$dir/live/filesystem.squashfs" ]; then
-            live-media="$dir"
-            break
-        fi
-    done
-fi
-
-echo "Live-boot local-top completed"
-exit 0
-EOF
-chmod +x /etc/initramfs-tools/scripts/local-top/live-boot 2>/dev/null || true
-
-# Update initramfs with live-boot support
-echo "Updating initramfs..."
-update-initramfs -u -k all 2>/dev/null || update-initramfs -c -k all 2>/dev/null || echo "Initramfs update had warnings"
 
 echo "live-boot configured"

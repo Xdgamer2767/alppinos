@@ -1,69 +1,34 @@
 # alppinos-desktop - Desktop environment packages
 # NOTE: hyprland/xdg-desktop-portal-hyprland are installed by hook
-# 0060-hyprland-install.chroot from trixie-backports (hooks run after
-# package installation, so backports must be added there)
 xdg-desktop-portal-gtk
 xdg-desktop-portal-wlr
 wayland-protocols
 wayland-utils
-gjs
 libgjs0g
 libgtk-4-1
-libgtk-4-dev
 libadwaita-1-0
-libadwaita-1-dev
 libsass1
-libsass-dev
 libpulse-dev
-libpulse-mainloop-glib0
 libnm-dev
-libnm0
 libbluetooth-dev
-libbluetooth3
 upower
-libupower-glib3
-libupower-glib-dev
 libsoup-3.0-0
-libsoup-3.0-dev
 libjson-glib-1.0-0
-libjson-glib-dev
-libgirepository-1.0-1
 libgirepository-1.0-dev
 gir1.2-gtk-4.0
 gir1.2-adw-1
 gir1.2-gdkpixbuf-2.0
-gir1.2-glib-2.0
 gir1.2-freedesktop
 gir1.2-pango-1.0
-# gir1.2-cairo (incluido en gir1.2-freedesktop)
 gir1.2-secret-1
 gir1.2-soup-3.0
 gir1.2-nm-1.0
-gir1.2-upowerglib-1.0
-gtklock
-gtklock-playerctl-module
-gtklock-userinfo-module
-# gtklock plugins removed (packages do not exist in Debian Trixie)
 swaylock
 sddm
-kitty
-kitty-terminfo
 thunar
 thunar-archive-plugin
 thunar-volman
-thunar-media-tags-plugin
 tumbler
-tumbler-plugins-extra
-ffmpegthumbnailer
-poppler-utils
-polkit-kde-agent-1
-kanshi
-grim
-slurp
-wl-clipboard
-wofi
-rofi
-bemenu
 mako-notifier
 libnotify-bin
 xdg-user-dirs
@@ -76,7 +41,6 @@ baobab
 file-roller
 evince
 eog
-loupe
 gnome-text-editor
 gnome-calculator
 gnome-calendar
@@ -85,19 +49,11 @@ gnome-weather
 gnome-system-monitor
 btop
 htop
-fastfetch
 pavucontrol
-pavucontrol-qt
-blueman
 network-manager-gnome
 nm-connection-editor
 fwupd
-fwupd-amd64-signed
-gnome-firmware
 gnome-software
 gnome-software-plugin-flatpak
 flatpak-builder
-ostree
-libostree-1-1
 appstream
-libappstream5

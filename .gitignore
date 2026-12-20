@@ -43,6 +43,7 @@ iso-build/live-build/config/package-lists/apps.list.chroot
 # Hooks symlink generados por `lb config` -> /usr/share/live/build/... (no existen en Windows/CI sin lb config)
 iso-build/live-build/config/hooks/
 !iso-build/live-build/config/hooks/normal/
+!iso-build/live-build/config/hooks/normal/0030-*.chroot
 !iso-build/live-build/config/hooks/normal/0040-*.chroot
 !iso-build/live-build/config/hooks/normal/0050-*.chroot
 !iso-build/live-build/config/hooks/normal/0060-*.chroot
@@ -60,6 +61,7 @@ iso-build/live-build/config/hooks/
 
 # Bootstrap hooks
 !iso-build/live-build/config/hooks/bootstrap/
+!iso-build/live-build/config/hooks/bootstrap/*.chroot
 
 # Rust
 installer/target/

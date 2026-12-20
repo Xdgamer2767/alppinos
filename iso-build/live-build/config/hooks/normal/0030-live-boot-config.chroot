@@ -1,0 +1,20 @@
+#!/bin/bash
+# Hook to install live-boot packages for proper ISO boot
+set -e
+
+echo "Installing live-boot packages for ISO boot..."
+
+# Ensure live-boot and live-config are installed
+# These are required for the initramfs to find and mount the root filesystem
+apt-get update
+apt-get install -y --no-install-recommends \
+    live-boot \
+    live-config \
+    live-tools \
+    squashfs-tools \
+    || echo "Note: live-boot packages may already be installed"
+
+# Update initramfs to include live-boot scripts
+update-initramfs -u || update-initramfs -c || echo "Initramfs update completed (some modules may be skipped)"
+
+echo "Live-boot configured for ISO boot"

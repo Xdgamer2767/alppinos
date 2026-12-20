@@ -57,11 +57,14 @@ jobs:
       - name: Configure live-build
         run: |
           cd /src/iso-build/live-build
-          # Configure live-build (some options may be overwritten by lb config, but hooks preserve our settings)
+          # Configure live-build for hybrid ISO (BIOS + UEFI boot)
+          # Use grub-pc for BIOS and grub-efi for UEFI in the same ISO
           lb config \
             --architecture amd64 \
             --distribution trixie \
             --debian-installer false \
+            --bootloaders grub-pcgrub-efi \
+            --binary-image iso-hybrid \
             --bootappend-live "boot=live quiet splash"
 
       - name: Build AlppinOS installer

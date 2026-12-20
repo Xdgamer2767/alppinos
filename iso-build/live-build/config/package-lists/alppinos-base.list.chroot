@@ -44,7 +44,7 @@ live-config
 live-tools
 squashfs-tools
 grub-pc-bin
-shim-signed
+grub-efi-amd64-bin
 efibootmgr
 cryptsetup
 cryptsetup-initramfs

@@ -97,8 +97,16 @@ GRUB_THEME="/boot/grub/themes/alppinos/theme.txt"
 GRUB_CONFIG_EOF
 
 # Update GRUB configuration if grub-mkconfig is available
-if command -v grub-mkconfig &> /dev/null; then
-    grub-mkconfig -o /boot/grub/grub.cfg 2>/dev/null || true
+# Note: In live-build environment, modules path may not exist yet, so we skip grub-mkconfig
+# GRUB will regenerate its config during the build process
+
+# Ensure GRUB directory structure exists
+mkdir -p /boot/grub
+if [ -f /boot/grub/grub.cfg ]; then
+    # Update existing config with theme
+    if ! grep -q "GRUB_THEME" /boot/grub/grub.cfg 2>/dev/null; then
+        sed -i 's/GRUB_THEME=.*/GRUB_THEME="\/boot\/grub\/themes\/alppinos\/theme.txt"/' /boot/grub/grub.cfg 2>/dev/null || true
+    fi
 fi
 
 echo "GRUB theme installed"

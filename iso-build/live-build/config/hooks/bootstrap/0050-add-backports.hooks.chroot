@@ -10,11 +10,6 @@ cat > ${LB_ROOT}/etc/apt/preferences.d/backports << 'EOF'
 Package: *
 Pin: release a=trixie-backports
 Pin-Priority: 990
-
-# Hyprland is only available in backports
-Package: hyprland hyprland-protocols xdg-desktop-portal-hyprland libxkbcommon0
-Pin: release a=trixie-backports
-Pin-Priority: 1001
 EOF
 
 echo "Backports repository configured"

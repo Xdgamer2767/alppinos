@@ -42,6 +42,7 @@ initramfs-tools
 live-boot
 live-config
 live-tools
+squashfs-tools
 grub-efi-amd64
 grub-efi-amd64-bin
 grub-efi-amd64-signed

@@ -125,7 +125,7 @@ jobs:
               echo "nodejs" >> config/package-lists/apps.list.chroot
               echo "npm" >> config/package-lists/apps.list.chroot
               echo "golang-go" >> config/package-lists/apps.list.chroot
-              ;;;
+              ;;
           esac
 
       - name: Build ISO

@@ -89,7 +89,14 @@ jobs:
       - name: Set up package lists
         run: |
           cd /src/iso-build/live-build
-          cp config/package-lists/alppinos-base.list.chroot config/package-lists/base.list.chroot
+          # Clean any stale generated files first
+          rm -f config/package-lists/base.list.chroot
+          rm -f config/package-lists/desktop.list.chroot
+          rm -f config/package-lists/ags.list.chroot
+          rm -f config/package-lists/apps.list.chroot
+
+          cp config/package-lists/alppinos-base.list.chroot config/package-lists/base.list.chroot || exit 1
+
           case "${{ env.PROFILE }}" in
             minimal)
               rm -f config/package-lists/desktop.list.chroot
@@ -97,14 +104,14 @@ jobs:
               rm -f config/package-lists/apps.list.chroot
               ;;
             standard)
-              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
-              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
-              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot || exit 1
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot || exit 1
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot || exit 1
               ;;
             full)
-              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot
-              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot
-              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot
+              cp config/package-lists/alppinos-desktop.list.chroot config/package-lists/desktop.list.chroot || exit 1
+              cp config/package-lists/alppinos-ags.list.chroot config/package-lists/ags.list.chroot || exit 1
+              cp config/package-lists/alppinos-apps.list.chroot config/package-lists/apps.list.chroot || exit 1
               echo "# Development tools" >> config/package-lists/apps.list.chroot
               echo "git" >> config/package-lists/apps.list.chroot
               echo "build-essential" >> config/package-lists/apps.list.chroot

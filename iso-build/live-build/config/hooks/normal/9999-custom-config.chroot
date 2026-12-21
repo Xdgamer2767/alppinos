@@ -850,4 +850,61 @@ chmod 700 /home/alppinos/.ssh 2>/dev/null || true
 apt-get clean
 rm -rf /var/lib/apt/lists/*
 
+# Detect VirtualBox and configure for best compatibility
+if systemd-detect-virt --vm &>/dev/null; then
+    VIRT_TYPE=$(systemd-detect-virt --vm)
+    echo "Detected virtualization: $VIRT_TYPE"
+
+    if [ "$VIRT_TYPE" = "oracle" ]; then
+        echo "VirtualBox detected - applying compatibility settings"
+
+        # Create VirtualBox compatibility config for Hyprland
+        mkdir -p /etc/hypr/virtualbox.conf
+        cat > /usr/share/hyprland/virtualbox.conf << 'VB_EOF'
+# VirtualBox compatibility configuration
+monitor=,preferred,auto,auto
+
+input {
+    kb_layout = us
+    sensitivity = 0
+}
+
+general {
+    gaps_in = 5
+    gaps_out = 10
+    border_size = 2
+    layout = dwindle
+    allow_tearing = true
+}
+
+decoration {
+    rounding = 10
+    blur {
+        enabled = false
+        size = 2
+        passes = 1
+        new_optimizations = true
+        xray = false
+    }
+    drop_shadow = true
+    shadow_range = 10
+    col.shadow = rgba(00000099)
+    active_opacity = 1.0
+    inactive_opacity = 0.95
+}
+
+misc {
+    disable_hyprland_logo = true
+    vfr = true
+    enable_swallow = true
+    swallow_regex = ^(foot|kitty|alacritty|wezterm)$
+}
+
+exec-once = ags
+exec-once = dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+exec-once = systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP
+VB_EOF
+    fi
+fi
+
 echo "AlppinOS custom configuration applied (some parts may have been skipped due to missing packages)"

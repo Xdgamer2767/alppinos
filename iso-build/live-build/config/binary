@@ -11,9 +11,10 @@ LB_APT_INDICES="false"
 
 # Set boot parameters
 # root=live forces live-boot to look for live media, cdebconf for configuration
-# ALPPINOS is the custom label for our ISO
+# root=live:LABEL=AlppinOS specifies the ISO label to search for
 # nomodeset added for VM compatibility (VirtualBox, QEMU, etc.)
-LB_BOOTAPPEND_LIVE="boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 findiso=*.iso nosplash root=live:ALPPINOS rootfstype=squashfs nomodeset rd.live.autoinit=1 nomodeset=i801"
+# rd.live.autoinit=1 auto-initializes the live system
+LB_BOOTAPPEND_LIVE="boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 nosplash root=live:LABEL=AlppinOS rootfstype=squashfs nomodeset rd.live.autoinit=1"
 
 # Set boot parameters
 LB_BOOTAPPEND_INSTALL=""

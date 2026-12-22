@@ -59,14 +59,14 @@ jobs:
           cd /src/iso-build/live-build
           # Configure live-build for hybrid ISO (BIOS + UEFI boot)
           # Use grub-pc for BIOS and grub-efi for UEFI in the same ISO
-          # Added nomodeset for VirtualBox compatibility
+          # nomodeset for VirtualBox compatibility, root=live:LABEL for medium detection
           lb config \
             --architecture amd64 \
             --distribution trixie \
             --debian-installer false \
             --bootloaders "grub-pc grub-efi" \
             --binary-image iso-hybrid \
-            --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 findiso=*.iso nosplash root=live:ALPPINOS rootfstype=squashfs nomodeset rd.live.autoinit=1 nomodeset=i801"
+            --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 nosplash root=live:LABEL=AlppinOS rootfstype=squashfs nomodeset rd.live.autoinit=1"
 
       - name: Build AlppinOS installer
         id: build-installer

@@ -67,7 +67,7 @@ jobs:
             --debian-installer false \
             --bootloaders "grub-pc grub-efi" \
             --binary-image iso-hybrid \
-            --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 nosplash root=live:LABEL=AlppinOS rootfstype=squashfs nomodeset rd.live.autoinit=1"
+            --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 nosplash root=live:LABEL=AlppinOS rootfstype=squashfs nomodeset rd.live.autoinit=1 live-media-path=/live"
 
       - name: Build AlppinOS installer
         id: build-installer
@@ -140,6 +140,36 @@ jobs:
               echo "No ISO generated, continuing..."
             fi
           }
+
+      - name: Verify ISO structure
+        run: |
+          cd /src/iso-build/live-build
+          ISO_FILE=$(find . -name "*.iso" -type f 2>/dev/null | head -1)
+          if [ -z "$ISO_FILE" ] || [ ! -f "$ISO_FILE" ]; then
+            echo "ERROR: No ISO file found after build"
+            exit 1
+          fi
+          echo "Found ISO: $ISO_FILE"
+          echo "ISO size: $(stat -c%s "$ISO_FILE") bytes"
+
+          # Verify ISO contents
+          echo "=== Verifying ISO structure ==="
+          xorriso -indev "$ISO_FILE" -ls -l / | head -50
+
+          # Check for critical files
+          echo "=== Checking for live/filesystem.squashfs ==="
+          if xorriso -indev "$ISO_FILE" -ls -l /live/filesystem.squashfs 2>/dev/null; then
+            echo "✓ live/filesystem.squashfs found"
+          else
+            echo "ERROR: live/filesystem.squashfs NOT found in ISO"
+            exit 1
+          fi
+
+          # Check ISO label
+          echo "=== Checking ISO volume label ==="
+          xorriso -indev "$ISO_FILE" -volid
+
+          echo "=== All verification checks passed ==="
 
       - name: Copy ISO to output
         run: |

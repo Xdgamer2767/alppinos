@@ -15,12 +15,12 @@ lb config noauto \
     --apt-source-archives false \
     --binary-filesystem ext4 \
     --binary-images iso-hybrid \
-    --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3" \
+    --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 live-media-path=/live" \
     --bootloader grub-pc,grub-efi \
     --iso-application "AlppinOS" \
     --iso-preparer "AlppinOS Team" \
     --iso-publisher "AlppinOS <https://alppinos.org>" \
-    --iso-volume "AlppinOS $(date +%Y%m%d)" \
+    --iso-volume "AlppinOS" \
     --mode debian \
     --parent-archive-areas "main contrib non-free non-free-firmware" \
     --parent-distribution trixie \

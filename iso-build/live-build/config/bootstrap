@@ -69,7 +69,7 @@ LB_MIRROR_DEBIAN_INSTALLER="http://deb.debian.org/debian/"
 # Enable live-boot for proper root device detection in live ISO
 # root=live:LABEL=AlppinOS specifies the ISO label to search for (case-sensitive!)
 # rd.live.autoinit=1 auto-initializes the live system
-LB_BOOTAPPEND_LIVE="boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 nosplash root=live:LABEL=AlppinOS rootfstype=squashfs nomodeset rd.live.autoinit=1"
+LB_BOOTAPPEND_LIVE="boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 nosplash root=live:LABEL=AlppinOS rootfstype=squashfs nomodeset rd.live.autoinit=1 live-media-path=/live"
 
 # Set filesystem type for live system
 LB_ROOTFVTYPE="squashfs"

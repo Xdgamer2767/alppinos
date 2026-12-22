@@ -1,6 +1,9 @@
 // Enhanced interactivity for AlppinOS website
 document.addEventListener('DOMContentLoaded', function() {
-    // Header scroll effect
+
+    // ==========================================
+    // HEADER SCROLL EFFECT
+    // ==========================================
     let lastScroll = 0;
     const header = document.querySelector('header');
 
@@ -8,24 +11,24 @@ document.addEventListener('DOMContentLoaded', function() {
         const currentScroll = window.pageYOffset;
 
         if (currentScroll > lastScroll && currentScroll > 100) {
-            // Scrolling down
             header.classList.add('scrolled');
         } else {
-            // Scrolling up
             header.classList.remove('scrolled');
         }
 
         lastScroll = currentScroll <= 0 ? 0 : currentScroll;
     }, { passive: true });
 
-    // Smooth reveal on scroll - Intersection Observer
-    const revealElements = document.querySelectorAll('.reveal');
+    // ==========================================
+    // SCROLL REVEAL ANIMATION
+    // ==========================================
+    const revealElements = document.querySelectorAll('.reveal-element, .card, .info-card, .feature-card');
 
     const revealObserver = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.style.opacity = '1';
-                entry.target.style.transform = 'translateY(0)';
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
             }
         });
     }, {
@@ -33,59 +36,91 @@ document.addEventListener('DOMContentLoaded', function() {
         rootMargin: '0px 0px -50px 0px'
     });
 
-    // Initialize reveal elements
     revealElements.forEach(el => {
+        el.classList.add('reveal-element');
         el.style.opacity = '0';
-        el.style.transform = 'translateY(20px)';
-        el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        el.style.transform = 'translateY(30px)';
+        el.style.transition = 'opacity 0.8s cubic-bezier(0.23, 1, 0.32, 1), transform 0.8s cubic-bezier(0.23, 1, 0.32, 1)';
         revealObserver.observe(el);
     });
 
-    // Parallax effect for hero background shapes
-    const hero = document.querySelector('.hero');
-    if (hero) {
-        document.addEventListener('mousemove', (e) => {
-            if (!hero) return;
-            const rect = hero.getBoundingClientRect();
-            if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) return;
+    // ==========================================
+    // 3D TILT EFFECT FOR CARDS
+    // ==========================================
+    const tiltCards = document.querySelectorAll('[data-tilt]');
 
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            const centerX = rect.width / 2;
-            const centerY = rect.height / 2;
-
-            const rotateX = (y - centerY) / 50;
-            const rotateY = (centerX - x) / 50;
-
-            hero.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-        });
-    }
-
-    // Card hover ripple effect
-    const cards = document.querySelectorAll('.card:not(.info-card)');
-
-    cards.forEach(card => {
+    tiltCards.forEach(card => {
         card.addEventListener('mousemove', (e) => {
             const rect = card.getBoundingClientRect();
             const x = e.clientX - rect.left;
             const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            const rotateX = ((y - centerY) / centerY) * -5;
+            const rotateY = ((x - centerX) / centerX) * 5;
 
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) scale(1)';
         });
     });
 
-    // Focus visible improvements
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-            const focusable = document.querySelector(':focus');
-            if (focusable && focusable.blur) {
-                focusable.blur();
-            }
+    // ==========================================
+    // SCROLL TO TOP BUTTON
+    // ==========================================
+    const scrollToTopBtn = document.getElementById('scroll-to-top');
+
+    window.addEventListener('scroll', () => {
+        if (window.pageYOffset > 300) {
+            scrollToTopBtn.classList.add('visible');
+        } else {
+            scrollToTopBtn.classList.remove('visible');
         }
+    }, { passive: true });
+
+    scrollToTopBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
     });
 
-    // Download button ripple effect
+    // ==========================================
+    // SCROLL INDICATOR CLICK
+    // ==========================================
+    const scrollIndicator = document.querySelector('.scroll-indicator');
+    if (scrollIndicator) {
+        scrollIndicator.addEventListener('click', () => {
+            document.getElementById('features').scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+    // ==========================================
+    // MOBILE MENU TOGGLE
+    // ==========================================
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+
+    if (menuToggle && navLinks) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking a link
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.classList.remove('active');
+            });
+        });
+    }
+
+    // ==========================================
+    // DOWNLOAD BUTTON RIPPLE EFFECT
+    // ==========================================
     const downloadButtons = document.querySelectorAll('.btn-download');
 
     downloadButtons.forEach(btn => {
@@ -132,4 +167,16 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     `;
     document.head.appendChild(style);
+
+    // ==========================================
+    // FOCUS VISIBLE IMPROVEMENTS
+    // ==========================================
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const focusable = document.querySelector(':focus');
+            if (focusable && focusable.blur) {
+                focusable.blur();
+            }
+        }
+    });
 });

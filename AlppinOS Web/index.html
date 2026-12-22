@@ -52,11 +52,115 @@
                 <a href="#download" class="btn-hero-primary">Descargar ISO</a>
                 <a href="#sistema" class="btn-hero-secondary">Ver Detalles</a>
             </div>
+
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number">10K+</span>
+                    <span class="stat-label">Usuarios activos</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">99.9%</span>
+                    <span class="stat-label">Tiempo de actividad</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">50+</span>
+                    <span class="stat-label">Paquetes preinstalados</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Código abierto</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="scroll-indicator">
+            <div class="scroll-line"></div>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="18 6 12 12 6 6"></polyline>
+            </svg>
         </div>
     </section>
 
     <main>
-        <!-- Sección de Perfiles -->
+        <!-- Sección Features -->
+<section class="features-section" id="features">
+    <div class="section-header">
+        <h2>Características Principales</h2>
+        <p>Todo lo que necesitas para un sistema operativo moderno y eficiente</p>
+    </div>
+
+    <div class="features-grid">
+        <article class="feature-card premium" data-tilt>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-9-9 9 9 0 0 1 9-9 9 9 0 0 1 9 9z"/>
+                    <path d="M12 3v18M3 12h18"/>
+                </svg>
+            </div>
+            <h3>Rendimiento Óptimo</h3>
+            <p>Kernel 6.6 LTS optimizado para máximo rendimiento en cualquier hardware, desde servidores hasta estaciones de trabajo.</p>
+            <ul class="feature-list">
+                <li>Boot en menos de 10 segundos</li>
+                <li>Uso de RAM bajo en reposo</li>
+                <li>Compilación rápida de paquetes</li>
+            </ul>
+        </article>
+
+        <article class="feature-card premium" data-tilt>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                </svg>
+            </div>
+            <h3>Seguridad Avanzada</h3>
+            <p>Actualizaciones continuas, parches de seguridad inmediatos y un sistema de permisos robusto para proteger tus datos.</p>
+            <ul class="feature-list">
+                <li>Actualizaciones de seguridad automáticas</li>
+                <li>Firewall integrado y configurable</li>
+                <li>Cifrado de disco completo opcional</li>
+            </ul>
+        </article>
+
+        <article class="feature-card premium" data-tilt>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+            </div>
+            <h3>Escritorio Moderno</h3>
+            <p>Hyprland con AGS: administrador de ventanas tiling altamente configurable, moderno y eficiente en recursos.</p>
+            <ul class="feature-list">
+                <li>Efectos de ventana suaves y animados</li>
+                <li>Gestión de espacios de trabajo</li>
+                <li>Barra de estado personalizable</li>
+            </ul>
+        </article>
+
+        <article class="feature-card premium" data-tilt>
+            <div class="feature-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                    <path d="M2 17l10 5 10-5"/>
+                    <path d="M2 12l10 5 10-5"/>
+                </svg>
+            </div>
+            <h3>Gestor de Paquetes APT</h3>
+            <p>Basado en Debian con apt, apt-get y synaptic completamente configurados para instalar miles de paquetes fácilmente.</p>
+            <ul class="feature-list">
+                <li>Miles de paquetes disponibles</li>
+                <li>Instalación sencilla con apt</li>
+                <li>Repositorios oficiales de Debian</li>
+            </ul>
+        </article>
+    </div>
+</section>
+
+<!-- Sección de Perfiles -->
         <section class="profiles-section">
             <div class="section-header">
                 <h2>Perfiles de Instalación</h2>
@@ -459,7 +563,14 @@
         </section>
     </main>
 
-    <footer>
+    <!-- Scroll to Top Button -->
+<button class="scroll-to-top" id="scroll-to-top" aria-label="Volver arriba">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="18 6 12 12 6 6"></polyline>
+    </svg>
+</button>
+
+<footer>
         <div class="footer-content">
             <div class="footer-logo">
                 <img src="branding/logos/alppinos-logo.svg" alt="AlppinOS">

@@ -57,14 +57,13 @@ jobs:
       - name: Configure live-build
         run: |
           cd /src/iso-build/live-build
-          # Configure live-build for hybrid ISO (BIOS + UEFI boot)
-          # Use grub-pc for BIOS and grub-efi for UEFI in the same ISO
-          # nomodeset for VirtualBox compatibility, root=live:LABEL for medium detection
-          # LABEL must match LB_ISO_VOLUME exactly (case-sensitive: "AlppinOS")
-          lb config \
+          # Use auto/config script which properly sets up live system with:
+          # --system normal (live system), --mode debian, --iso-volume "AlppinOS"
+          # This ensures live/filesystem.squashfs is created in the ISO
+          ./auto/config \
             --architecture amd64 \
             --distribution trixie \
-            --debian-installer false \
+            --debian-installer live \
             --bootloaders "grub-pc grub-efi" \
             --binary-image iso-hybrid \
             --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 nosplash root=live:LABEL=AlppinOS rootfstype=squashfs nomodeset rd.live.autoinit=1 live-media-path=/live"
@@ -162,6 +161,15 @@ jobs:
             echo "✓ live/filesystem.squashfs found"
           else
             echo "ERROR: live/filesystem.squashfs NOT found in ISO"
+            exit 1
+          fi
+
+          # Check for live/ directory
+          echo "=== Checking for live/ directory ==="
+          if xorriso -indev "$ISO_FILE" -ls -l /live/ 2>/dev/null; then
+            echo "✓ live/ directory found"
+          else
+            echo "ERROR: live/ directory NOT found in ISO"
             exit 1
           fi
 

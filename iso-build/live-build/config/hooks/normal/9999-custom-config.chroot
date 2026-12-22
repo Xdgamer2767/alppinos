@@ -907,4 +907,25 @@ VB_EOF
     fi
 fi
 
+# Ensure VirtualBox and filesystem modules are in initramfs for proper boot
+# When running on VirtualBox, the vmwgfx framebuffer module can conflict
+# We disable it and ensure ext4/modules are included
+if [ -f /usr/share/hyprland/virtualbox.conf ]; then
+    echo "Applying VirtualBox initramfs module fixes..."
+
+    # Add ext4 and virtualbox modules to initramfs hooks
+    echo "vmwgfx" >> /etc/initramfs-tools/blacklist.conf 2>/dev/null || true
+    echo "virt_driv" >> /etc/initramfs-tools/blacklist.conf 2>/dev/null || true
+
+    # Ensure ext4, jbd2, and CRS modules are included
+    echo "ext4" >> /etc/initramfs-tools/modules || true
+    echo "jbd2" >> /etc/initramfs-tools/modules || true
+    echo "mbcache" >> /etc/initramfs-tools/modules || true
+    echo "cdrom" >> /etc/initramfs-tools/modules || true
+    echo "sr_mod" >> /etc/initramfs-tools/modules || true
+
+    # Update initramfs to include these modules
+    update-initramfs -u -k all 2>/dev/null || echo "Warning: initramfs update may have failed"
+fi
+
 echo "AlppinOS custom configuration applied (some parts may have been skipped due to missing packages)"

@@ -40,4 +40,30 @@ EOF
 # Configure kernel parameters for live system
 mkdir -p /proc/sys/kernel || true
 
+# CRITICAL: Generate initramfs with all necessary modules for live-boot
+# This must happen AFTER all hooks configure the system, or the ISO will
+# fail to boot and drop to BusyBox (as the root filesystem modules
+# won't be included in the initial ramdisk)
+# Ensure squashfs, loop, and virtio modules are included for VM compatibility
+update-initramfs -u -k all || echo "Warning: update-initramfs failed, boot may fail"
+
+# Ensure squashfs and loop modules are explicitly included for live ISO boot
+echo "squashfs" >> /etc/initramfs-tools/modules || true
+echo "loop" >> /etc/initramfs-tools/modules || true
+echo "mbcache" >> /etc/initramfs-tools/modules || true
+echo "cdrom" >> /etc/initramfs-tools/modules || true
+echo "sr_mod" >> /etc/initramfs-tools/modules || true
+
+# Update initramfs to include these modules
+update-initramfs -u -k all || echo "Warning: initramfs update may have failed"
+
+# SECURITY: Restrict initramfs access and verify integrity
+chmod 700 /etc/initramfs-tools 2>/dev/null || true
+chmod 600 /etc/initramfs-tools/decrypt* 2>/dev/null || true
+
+# SECURITY: Verify initramfs hasn't been tampered with
+if [ -x /usr/bin/initramfs-check ]; then
+    initramfs-check --verify 2>/dev/null || echo "Warning: initramfs integrity check failed"
+fi
+
 echo "live-boot configured"

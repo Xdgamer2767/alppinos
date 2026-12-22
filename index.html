@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AlppinOS - Descarga de ISO</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="branding/logos/alppinos-logo.png" alt="AlppinOS Logo" width="50" loading="lazy">
+            <h1>AlppinOS</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#download" class="nav-link">Descargar</a></li>
+                <li><a href="#sistema" class="nav-link">SO</a></li>
+                <li><a href="#about" class="nav-link">Acerca de</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="hero">
+        <div class="hero-content">
+            <h2>Sistema Operativo Ligero y Moderno</h2>
+            <p>AlppinOS: Rendimiento, seguridad y simplicidad en cada línea</p>
+            <a href="#download" class="btn-primary">Descargar ISO</a>
+        </div>
+    </section>
+
+    <main>
+        <section id="download" class="downloads">
+            <h2>Descargas de ISO</h2>
+            <p>Elige el perfil que mejor se adapte a tus necesidades:</p>
+
+            <div class="download-grid">
+                <div class="card glass-card minimal">
+                    <div class="card-icon minimal-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                            <path d="M20 21v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2" />
+                            <circle cx="4" cy="7" r="4" />
+                            <path d="M8 7h8" />
+                            <path d="M8 11h8" />
+                            <path d="M12 16l6-6" />
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <h3>Perfil Minimal</h3>
+                        <p>Sistema base solo, sin escritorio gráfico</p>
+                        <div class="size">~1.2 GB</div>
+                        <a href="#" class="btn-download">Descargar ISO</a>
+                    </div>
+                </div>
+
+                <div class="card glass-card standard">
+                    <div class="card-icon standard-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8" cy="8" r="2" />
+                            <circle cx="16" cy="8" r="2" />
+                            <circle cx="8" cy="16" r="2" />
+                            <circle cx="16" cy="16" r="2" />
+                            <line x1="9" y1="9" x2="9.01" y2="9" />
+                            <line x1="15" y1="9" x2="15.01" y2="9" />
+                            <line x1="9" y1="15" x2="9.01" y2="15" />
+                            <line x1="15" y1="15" x2="15.01" y2="15" />
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <h3>Perfil Standard</h3>
+                        <p>Escritorio completo con Hyprland, AGS y aplicaciones esenciales</p>
+                        <div class="size">~2.5 GB</div>
+                        <a href="#" class="btn-download">Descargar ISO</a>
+                    </div>
+                </div>
+
+                <div class="card glass-card full">
+                    <div class="card-icon full-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48">
+                            <path d="M20 21v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2" />
+                            <circle cx="4" cy="7" r="4" />
+                            <path d="M8 7h8" />
+                            <path d="M8 11h8" />
+                            <circle cx="9" cy="4" r="1" />
+                            <!-- Tools -->
+                            <path d="M14 2v4h6" />
+                            <path d="M14 6v4h6" />
+                            <path d="M14 10v4h6" />
+                            <path d="M14 14v4h6" />
+                            <path d="M2 16h4v4" />
+                            <path d="M6 16h4v4" />
+                            <path d="M10 16h4v4" />
+                            <path d="M14 16h4v4" />
+                            <path d="M2 20h4v4" />
+                            <path d="M6 20h4v4" />
+                            <path d="M10 20h4v4" />
+                            <path d="M14 20h4v4" />
+                            <path d="M2 22h4" />
+                            <path d="M6 22h4" />
+                            <path d="M10 22h4" />
+                            <path d="M14 22h4" />
+                        </svg>
+                    </div>
+                    <div class="card-body">
+                        <h3>Perfil Full</h3>
+                        <p>Estándar + herramientas de desarrollo</p>
+                        <div class="size">~4 GB</div>
+                        <a href="#" class="btn-download">Descargar ISO</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weight-info">
+                <h3>Límites de peso para desarrollo</h3>
+                <p>Los perfiles más ligeros permiten una compilación y prueba más rápida:</p>
+                <ul>
+                    <li>Minimal: Ideal para pruebas rápidas y entornos con espacio limitado</li>
+                    <li>Standard: Balance entre características y tamaño</li>
+                    <li>Full: Completo para desarrollo diario</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="sistema" class="system-details">
+            <h2>Detalles del SO</h2>
+            <div class="system-info">
+                <div class="info-card glass-card minimal-icon">
+                    <div class="info-symbol">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8" cy="8" r="2" />
+                            <circle cx="16" cy="8" r="2" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h3>Arquitectura</h3>
+                        <p>x86_64 (64-bit)</p>
+                    </div>
+                </div>
+                <div class="info-card glass-card standard-icon">
+                    <div class="info-symbol">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8" cy="8" r="2" />
+                            <circle cx="16" cy="8" r="2" />
+                            <circle cx="8" cy="16" r="2" />
+                            <circle cx="16" cy="16" r="2" />
+                            <line x1="9" y1="9" x2="9.01" y2="9" />
+                            <line x1="15" y1="9" x2="15.01" y2="9" />
+                            <line x1="9" y1="15" x2="9.01" y2="15" />
+                            <line x1="15" y1="15" x2="15.01" y2="15" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h3>Entorno de Escritorio</h3>
+                        <p>Hyprland con AGS</p>
+                    </div>
+                </div>
+                <div class="info-card glass-card full-icon">
+                    <div class="info-symbol">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                            <path d="M20 21v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2" />
+                            <circle cx="4" cy="7" r="4" />
+                            <path d="M8 7h8" />
+                            <path d="M8 11h8" />
+                            <circle cx="9" cy="4" r="1" />
+                            <path d="M14 2v4h6" />
+                            <path d="M14 6v4h6" />
+                            <path d="M14 10v4h6" />
+                            <path d="M14 14v4h6" />
+                            <path d="M2 16h4v4" />
+                            <path d="M6 16h4v4" />
+                            <path d="M10 16h4v4" />
+                            <path d="M14 16h4v4" />
+                            <path d="M2 20h4v4" />
+                            <path d="M6 20h4v4" />
+                            <path d="M10 20h4v4" />
+                            <path d="M14 20h4v4" />
+                            <path d="M2 22h4" />
+                            <path d="M6 22h4" />
+                            <path d="M10 22h4" />
+                            <path d="M14 22h4" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h3>Gestor de Paquetes</h3>
+                        <p>Apt-based</p>
+                    </div>
+                </div>
+                <div class="info-card glass-card">
+                    <div class="info-symbol">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40">
+                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                            <circle cx="8" cy="8" r="2" />
+                            <circle cx="16" cy="8" r="2" />
+                            <path d="M2 16h4v4" />
+                            <path d="M6 16h4v4" />
+                            <path d="M10 16h4v4" />
+                            <path d="M14 16h4v4" />
+                            <path d="M2 20h4v4" />
+                            <path d="M6 20h4v4" />
+                            <path d="M10 20h4v4" />
+                            <path d="M14 20h4v4" />
+                            <path d="M2 22h4" />
+                            <path d="M6 22h4" />
+                            <path d="M10 22h4" />
+                            <path d="M14 22h4" />
+                        </svg>
+                    </div>
+                    <div class="info-content">
+                        <h3>Sistema de Archivos</h3>
+                        <p>ext4, Btrfs, F2FS</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2>Acerca de AlppinOS</h2>
+            <p>AlppinOS es una distribución Linux diseñada para ofrecer un equilibrio entre rendimiento, seguridad y facilidad de uso. Basada en Debian Testing (trixie), incluye:</p>
+            <ul>
+                <li>Entorno de escritorio Hyprland con configuración personalizada</li>
+                <li>AGS (AlppinOS Gateway Services) para servicios del sistema</li>
+                <li>Tema SDDM personalizado</li>
+                <li>Lock screen gtklock configurado</li>
+                <li>Branding y temas visuales consistentes</li>
+            </ul>
+            <p>Para más información, visita nuestra documentación o únete a nuestra comunidad.</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 AlppinOS. Todos los derechos reservados.</p>
+        <p>Sitio web con dominio propio | Basado en la distribución AlppinOS</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

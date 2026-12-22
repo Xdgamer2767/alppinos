@@ -165,9 +165,16 @@ jobs:
             exit 1
           fi
 
-          # Check ISO label
+          # Check ISO label (read-only, don't use -volid which tries to write)
           echo "=== Checking ISO volume label ==="
-          xorriso -indev "$ISO_FILE" -volid
+          VOLUME_ID=$(xorriso -indev "$ISO_FILE" -volid 2>&1 | grep "Volume id" | sed "s/.*Volume id *: *'\([^']*\)'.*/\1/")
+          echo "Volume ID: $VOLUME_ID"
+          if [ "$VOLUME_ID" = "AlppinOS" ]; then
+            echo "✓ Volume label matches: AlppinOS"
+          else
+            echo "ERROR: Volume label mismatch. Expected 'AlppinOS', got '$VOLUME_ID'"
+            exit 1
+          fi
 
           echo "=== All verification checks passed ==="
 

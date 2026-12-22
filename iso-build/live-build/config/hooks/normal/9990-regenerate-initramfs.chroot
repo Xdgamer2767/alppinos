@@ -1,0 +1,10 @@
+#!/bin/bash
+# Regenerate initramfs with modules added by previous chroot hooks
+# This runs LAST (9990) to ensure all modules are included
+
+echo "Regenerating initramfs with all configured modules..."
+
+# Update initramfs to include modules added by 0030-live-boot-config.chroot
+update-initramfs -u -k all
+
+echo "Initramfs regenerated successfully"

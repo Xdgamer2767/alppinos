@@ -1,654 +1,117 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AlppinOS - Distribución Linux | Descargas ISO y Información</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f9fa">
+  <meta name="description" content="AlppinOS: una visión minimalista, abierta y coherente del sistema operativo de Alppin.">
+  <title>AlppinOS — Tecnología con propósito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="background-blobs">
-        <div class="blob blob-1"></div>
-        <div class="blob blob-2"></div>
-        <div class="blob blob-3"></div>
+<main class="alppin-site" id="top">
+  <header class="site-header">
+    <a class="brand-lockup" href="#inicio" aria-label="AlppinOS, inicio">
+      <img src="branding/logos/alppinos-logo.png" alt="ALPPIN"><span class="brand-divider"></span><span class="brand-product">OS</span>
+    </a>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+      <a href="#vision">Visión</a><a href="#experiencia">Experiencia</a><a href="#ecosistema">Ecosistema</a><a href="#descargas">Descargas</a>
+      <a class="nav-cta" href="#descargas">Descargar ISO <span>↓</span></a>
+      <button class="theme-toggle" id="theme-toggle" aria-label="Cambiar tema">◐</button>
+    </nav>
+  </header>
+
+  <section class="hero-section" id="inicio">
+    <div class="hero-copy">
+      <div class="eyebrow hero-eyebrow"><span class="status-dot"></span> EL SISTEMA OPERATIVO DE ALPPIN</div>
+      <h1>Menos ruido.<br><span>Más posibilidades.</span></h1>
+      <p class="hero-description">Una experiencia de escritorio concebida para ser clara, fluida y estar al servicio de lo que realmente importa.</p>
+      <div class="hero-actions"><a class="button-primary" href="#vision">Descubrir AlppinOS <span>↗</span></a><a class="text-link" href="#experiencia">Ver la experiencia <span>↓</span></a></div>
+      <div class="hero-footnote"><span>01 / 04</span><span>DISEÑADO PARA CENTRARSE EN LO ESENCIAL</span></div>
     </div>
-
-    <header>
-        <div class="logo">
-            <img src="branding/logos/alppinos-logo.png" alt="AlppinOS" width="40" loading="lazy">
-            <h1>AlppinOS</h1>
+    <div class="hero-art" aria-label="Representación conceptual de la interfaz de AlppinOS">
+      <div class="art-glow"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+      <div class="system-window">
+        <div class="window-top"><div class="window-dots"><i></i><i></i><i></i></div><span>ALPPIN OS / DESKTOP</span><span class="window-menu">•••</span></div>
+        <div class="desktop-scene">
+          <div class="scene-topline"><span>MONDAY, 09:41</span><span>◉ &nbsp; ◌ &nbsp; ▰</span></div>
+          <div class="scene-center"><div class="scene-mark">A<span>.</span></div><div class="scene-word">alppin<span>OS</span></div><p>MAKE SPACE FOR WHAT MATTERS.</p></div>
+          <div class="dock"><b>◫</b><b>⌕</b><b>▤</b><b>⚙</b><b class="dock-blue">＋</b></div>
         </div>
-        <nav>
-            <ul>
-                <li><a href="#hero" class="nav-link">Inicio</a></li>
-                <li><a href="#download" class="nav-link">Descargas</a></li>
-                <li><a href="#sistema" class="nav-link">Sistema Operativo</a></li>
-                <li><a href="#comparativas" class="nav-link">Comparativas</a></li>
-                <li><a href="#about" class="nav-link">Acerca de</a></li>
-            </ul>
-        </nav>
-        <button class="menu-toggle" aria-label="Menú principal">
-            <span></span>
-            <span></span>
-            <span></span>
-        </button>
-    </header>
-
-    <section class="hero" id="hero">
-        <div class="hero-bg-pattern">
-            <div class="pattern-layer-1"></div>
-            <div class="pattern-layer-2"></div>
-            <div class="pattern-layer-3"></div>
-        </div>
-
-        <div class="hero-content">
-            <h2>AlppinOS</h2>
-            <p>Sistema Operativo Ligero y Moderno</p>
-            <div class="hero-subtitle">Rendimiento, Seguridad y Simplicidad en cada línea</div>
-            <div class="hero-actions">
-                <a href="#download" class="btn-hero-primary">Descargar ISO</a>
-                <a href="#sistema" class="btn-hero-secondary">Ver Detalles</a>
-            </div>
-
-            <div class="hero-stats">
-                <div class="stat">
-                    <span class="stat-number">10K+</span>
-                    <span class="stat-label">Usuarios activos</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number">99.9%</span>
-                    <span class="stat-label">Tiempo de actividad</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number">50+</span>
-                    <span class="stat-label">Paquetes preinstalados</span>
-                </div>
-                <div class="stat-divider"></div>
-                <div class="stat">
-                    <span class="stat-number">100%</span>
-                    <span class="stat-label">Código abierto</span>
-                </div>
-            </div>
-        </div>
-
-        <div class="scroll-indicator">
-            <div class="scroll-line"></div>
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="18 6 12 12 6 6"></polyline>
-            </svg>
-        </div>
-    </section>
-
-    <main>
-        <!-- Sección Features -->
-<section class="features-section" id="features">
-    <div class="section-header">
-        <h2>Características Principales</h2>
-        <p>Todo lo que necesitas para un sistema operativo moderno y eficiente</p>
+      </div>
+      <div class="floating-label label-top"><span class="label-icon">✳</span><span>INTERFAZ<br><b>INTUITIVA</b></span></div>
+      <div class="floating-label label-bottom"><span class="label-icon blue-icon">⌁</span><span>RENDIMIENTO<br><b>EN EQUILIBRIO</b></span></div>
+      <div class="art-index">A / 2026</div>
     </div>
+    <a class="scroll-cue" href="#vision"><span></span> DESLIZA PARA EXPLORAR</a>
+  </section>
 
-    <div class="features-grid">
-        <article class="feature-card premium" data-tilt>
-            <div class="feature-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 12a9 9 0 0 1-9 9 9 9 0 0 1-9-9 9 9 0 0 1 9-9 9 9 0 0 1 9 9z"/>
-                    <path d="M12 3v18M3 12h18"/>
-                </svg>
-            </div>
-            <h3>Rendimiento Óptimo</h3>
-            <p>Kernel 6.6 LTS optimizado para máximo rendimiento en cualquier hardware, desde servidores hasta estaciones de trabajo.</p>
-            <ul class="feature-list">
-                <li>Boot en menos de 10 segundos</li>
-                <li>Uso de RAM bajo en reposo</li>
-                <li>Compilación rápida de paquetes</li>
-            </ul>
-        </article>
-
-        <article class="feature-card premium" data-tilt>
-            <div class="feature-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                </svg>
-            </div>
-            <h3>Seguridad Avanzada</h3>
-            <p>Actualizaciones continuas, parches de seguridad inmediatos y un sistema de permisos robusto para proteger tus datos.</p>
-            <ul class="feature-list">
-                <li>Actualizaciones de seguridad automáticas</li>
-                <li>Firewall integrado y configurable</li>
-                <li>Cifrado de disco completo opcional</li>
-            </ul>
-        </article>
-
-        <article class="feature-card premium" data-tilt>
-            <div class="feature-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                    <line x1="8" y1="21" x2="16" y2="21"/>
-                    <line x1="12" y1="17" x2="12" y2="21"/>
-                </svg>
-            </div>
-            <h3>Escritorio Moderno</h3>
-            <p>Hyprland con AGS: administrador de ventanas tiling altamente configurable, moderno y eficiente en recursos.</p>
-            <ul class="feature-list">
-                <li>Efectos de ventana suaves y animados</li>
-                <li>Gestión de espacios de trabajo</li>
-                <li>Barra de estado personalizable</li>
-            </ul>
-        </article>
-
-        <article class="feature-card premium" data-tilt>
-            <div class="feature-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                    <path d="M2 17l10 5 10-5"/>
-                    <path d="M2 12l10 5 10-5"/>
-                </svg>
-            </div>
-            <h3>Gestor de Paquetes APT</h3>
-            <p>Basado en Debian con apt, apt-get y synaptic completamente configurados para instalar miles de paquetes fácilmente.</p>
-            <ul class="feature-list">
-                <li>Miles de paquetes disponibles</li>
-                <li>Instalación sencilla con apt</li>
-                <li>Repositorios oficiales de Debian</li>
-            </ul>
-        </article>
+  <section class="manifesto-section" id="vision">
+    <div class="section-kicker reveal"><span>01</span> / UNA IDEA CLARA</div>
+    <div class="manifesto-grid">
+      <h2 class="reveal">La tecnología<br>debe <em>desaparecer.</em><br>La experiencia, no.</h2>
+      <div class="manifesto-text reveal"><p>AlppinOS nace de una idea sencilla: el sistema operativo no debería interponerse entre las personas y sus objetivos.</p><p>Una interfaz limpia, decisiones de diseño intencionadas y una base tecnológica pensada para evolucionar. Sin elementos innecesarios. Sin complicaciones gratuitas.</p><a class="underlined-link" href="#principios">Conoce nuestros principios <span>↗</span></a></div>
     </div>
-</section>
+    <div class="manifesto-rule"><span>CLARIDAD</span><span>CONTROL</span><span>EVOLUCIÓN</span></div>
+  </section>
 
-<!-- Sección de Perfiles -->
-        <section class="profiles-section">
-            <div class="section-header">
-                <h2>Perfiles de Instalación</h2>
-                <p>Elige el perfil que mejor se adapte a tus necesidades y hardware</p>
-            </div>
+  <section class="experience-section" id="experiencia">
+    <div class="experience-heading"><div class="section-kicker reveal"><span>02</span> / LA EXPERIENCIA</div><h2 class="reveal">Cada detalle<br>tiene un <em>porqué.</em></h2><p class="reveal">Una forma de trabajar más natural, con una estética sobria y una interacción que se siente ligera.</p></div>
+    <div class="feature-grid">
+      <article class="feature-card feature-large reveal"><div class="feature-visual visual-interface"><div class="mini-sidebar"><div class="mini-logo">A.</div><i></i><i></i><i></i><i></i></div><div class="mini-content"><div class="mini-title"></div><div class="mini-subtitle"></div><div class="mini-panels"><b></b><b></b><b></b></div><div class="mini-line"></div><div class="mini-line short"></div></div><div class="mini-cursor"></div></div><div class="feature-meta"><span>01 — INTERFAZ</span><span>Claridad visual</span></div><h3>Todo en su sitio.</h3><p>Jerarquía visual y navegación directa para que cada acción resulte natural.</p></article>
+      <article class="feature-card reveal"><div class="feature-visual visual-motion"><div class="motion-ring ring-a"></div><div class="motion-ring ring-b"></div><div class="motion-core">A<span>.</span></div><div class="motion-spark">✳</div></div><div class="feature-meta"><span>02 — MOVIMIENTO</span><span>Fluidez</span></div><h3>Movimiento con sentido.</h3><p>Transiciones suaves que acompañan la interacción sin distraer.</p></article>
+      <article class="feature-card reveal"><div class="feature-visual visual-system"><div class="system-chip"><span>CPU</span><b>OPTIMIZED</b><i></i></div><div class="system-chip"><span>MEMORY</span><b>ADAPTIVE</b><i></i></div><div class="system-chip"><span>WORKFLOW</span><b>FOCUSED</b><i></i></div><div class="system-line"></div></div><div class="feature-meta"><span>03 — SISTEMA</span><span>Equilibrio</span></div><h3>Potencia sin exceso.</h3><p>Una filosofía que busca aprovechar los recursos con criterio.</p></article>
+    </div>
+  </section>
 
-            <div class="download-grid">
-                <!-- Perfil Minimal -->
-                <article class="card minimal" aria-label="Perfil Minimal - Sistema base sin escritorio gráfico">
-                    <div class="card-topper minimal"></div>
-                    <div class="card-icon minimal-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="64" height="64">
-                            <path d="M20 21v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2" />
-                            <circle cx="4" cy="7" r="4" />
-                            <path d="M8 7h8" />
-                            <path d="M8 11h8" />
-                            <path d="M12 16l6-6" />
-                        </svg>
-                    </div>
-                    <div class="card-body">
-                        <h3>Perfil Minimal</h3>
-                        <p>Sistema base solo, sin escritorio gráfico. Ideal para servidores, entornos de prueba y hardware con recursos limitados.</p>
-                        <div class="size">~1.2 GB</div>
-                        <a href="#" class="btn-download">Descargar ISO Minimal</a>
-                    </div>
-                </article>
+  <section class="principles-section" id="principios">
+    <div class="principles-intro reveal"><div class="section-kicker"><span>03</span> / PRINCIPIOS DE DISEÑO</div><h2>Una base.<br><em>Cuatro principios.</em></h2></div>
+    <div class="principle-list">
+      <div class="principle-row reveal"><span>01</span><h3>Minimalismo funcional</h3><p>Eliminar lo superfluo. Conservar lo que aporta.</p><b>↗</b></div>
+      <div class="principle-row reveal"><span>02</span><h3>Coherencia</h3><p>Una experiencia consistente en todo el sistema.</p><b>↗</b></div>
+      <div class="principle-row reveal"><span>03</span><h3>Personalización</h3><p>Un entorno que se adapta a distintas formas de trabajar.</p><b>↗</b></div>
+      <div class="principle-row reveal"><span>04</span><h3>Evolución abierta</h3><p>Una plataforma preparada para crecer y mejorar.</p><b>↗</b></div>
+    </div>
+  </section>
 
-                <!-- Perfil Standard -->
-                <article class="card standard" aria-label="Perfil Standard - Escritorio completo con Hyprland y AGS">
-                    <div class="card-topper standard"></div>
-                    <div class="card-icon standard-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="64" height="64">
-                            <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-                            <circle cx="8" cy="8" r="2" />
-                            <circle cx="16" cy="8" r="2" />
-                            <circle cx="8" cy="16" r="2" />
-                            <circle cx="16" cy="16" r="2" />
-                            <line x1="9" y1="9" x2="9.01" y2="9" />
-                            <line x1="15" y1="9" x2="15.01" y2="9" />
-                            <line x1="9" y1="15" x2="9.01" y2="15" />
-                            <line x1="15" y1="15" x2="15.01" y2="15" />
-                        </svg>
-                    </div>
-                    <div class="card-body">
-                        <h3>Perfil Standard</h3>
-                        <p>Escritorio completo con Hyprland, AGS y aplicaciones esenciales. El equilibrio perfecto entre características y rendimiento para uso diario.</p>
-                        <div class="size">~2.5 GB</div>
-                        <a href="#" class="btn-download">Descargar ISO Standard</a>
-                    </div>
-                </article>
+  <section class="ecosystem-section" id="ecosistema">
+    <div class="ecosystem-top"><div class="section-kicker reveal"><span>04</span> / MÁS ALLÁ DEL ESCRITORIO</div><span class="ecosystem-caption reveal">UN UNIVERSO EN CONSTRUCCIÓN</span></div>
+    <div class="ecosystem-main"><h2 class="reveal">Un sistema.<br><em>Un ecosistema.</em></h2><p class="reveal">AlppinOS forma parte de una visión tecnológica más amplia: dispositivos, servicios y experiencias diseñados para funcionar en armonía.</p></div>
+    <div class="ecosystem-orbit reveal"><div class="eco-center"><img src="branding/logos/alppinos-logo.png" alt="ALPPIN"><span>ECOSISTEMA</span></div><div class="eco-node node-one"><b>OS</b><span>Software</span></div><div class="eco-node node-two"><b>01</b><span>Dispositivos</span></div><div class="eco-node node-three"><b>↗</b><span>Servicios</span></div><div class="eco-node node-four"><b>∞</b><span>Conectividad</span></div><div class="eco-path"></div></div>
+  </section>
 
-                <!-- Perfil Full -->
-                <article class="card full" aria-label="Perfil Full - Estándar + herramientas de desarrollo">
-                    <div class="card-topper full"></div>
-                    <div class="card-icon full-icon">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="64" height="64">
-                            <path d="M20 21v2a2 2 0 01-2 2H4a2 2 0 01-2-2v-2" />
-                            <circle cx="4" cy="7" r="4" />
-                            <path d="M8 7h8" />
-                            <path d="M8 11h8" />
-                            <circle cx="9" cy="4" r="1" />
-                            <path d="M14 2v4h6" />
-                            <path d="M14 6v4h6" />
-                            <path d="M14 10v4h6" />
-                            <path d="M14 14v4h6" />
-                            <path d="M2 16h4v4" />
-                            <path d="M6 16h4v4" />
-                            <path d="M10 16h4v4" />
-                            <path d="M14 16h4v4" />
-                            <path d="M2 20h4v4" />
-                            <path d="M6 20h4v4" />
-                            <path d="M10 20h4v4" />
-                            <path d="M14 20h4v4" />
-                            <path d="M2 22h4" />
-                            <path d="M6 22h4" />
-                            <path d="M10 22h4" />
-                            <path d="M14 22h4" />
-                        </svg>
-                    </div>
-                    <div class="card-body">
-                        <h3>Perfil Full</h3>
-                        <p>Estándar + herramientas de desarrollo completas. Para desarrolladores, creadores y uso profesional diario con todas las utilidades incluidas.</p>
-                        <div class="size">~4 GB</div>
-                        <a href="#" class="btn-download">Descargar ISO Full</a>
-                    </div>
-                </article>
-            </div>
+  <section class="downloads-section" id="descargas">
+    <div class="downloads-head"><div><div class="section-kicker reveal"><span>05</span> / CENTRO DE DESCARGAS</div><h2 class="reveal">Un sistema.<br><em>Tres imágenes.</em></h2></div><div class="downloads-copy reveal"><p>Imágenes ISO de AlppinOS. Consulta cada edición y sus requisitos. Los enlaces de descarga se habilitarán cuando los archivos oficiales estén publicados.</p><span class="release-tag"><span class="status-dot"></span> VERSIÓN 1.0 «CALMA» · RELEASE CANDIDATE</span></div></div>
+    <div class="iso-list">
+      <article class="iso-row reveal"><div class="iso-badge">ISO</div><div class="iso-main"><div class="iso-name">AlppinOS Standard <span class="iso-tag">Recomendada</span></div><p>La experiencia completa: escritorio, aplicaciones del sistema y ajustes de personalización.</p></div><div class="iso-specs"><span><b>x86_64</b>Arquitectura</span><span><b>3,8 GB</b>Tamaño</span><span><b>1.0 «Calma» · RC2</b>Versión</span></div><button class="iso-download" data-release="standard">Detalles <span>↗</span></button></article>
+      <article class="iso-row reveal"><div class="iso-badge">ISO</div><div class="iso-main"><div class="iso-name">AlppinOS Lite</div><p>Un núcleo mínimo, sin aplicaciones opcionales, para equipos modestos o instalaciones a medida.</p></div><div class="iso-specs"><span><b>x86_64</b>Arquitectura</span><span><b>1,9 GB</b>Tamaño</span><span><b>1.0 «Calma» · RC2</b>Versión</span></div><button class="iso-download" data-release="lite">Detalles <span>↗</span></button></article>
+      <article class="iso-row reveal"><div class="iso-badge">ISO</div><div class="iso-main"><div class="iso-name">AlppinOS ARM <span class="iso-tag">Nueva</span></div><p>Compilación para equipos con arquitectura ARM de 64 bits.</p></div><div class="iso-specs"><span><b>aarch64</b>Arquitectura</span><span><b>3,4 GB</b>Tamaño</span><span><b>1.0 «Calma» · RC1</b>Versión</span></div><button class="iso-download" data-release="arm">Detalles <span>↗</span></button></article>
+    </div>
+    <div class="downloads-note"><span>VERIFICA SIEMPRE EL SHA-256 ANTES DE INSTALAR</span><span><b>DESCARGAS OFICIALES</b> · PRÓXIMAMENTE</span></div>
+  </section>
 
-            <div class="weight-info">
-                <h3>Límites de Peso para Desarrollo</h3>
-                <p>Los perfiles más ligeros permiten una compilación y prueba más rápida, mientras que los perfiles completos ofrecen todas las herramientas necesarias para flujo de trabajo profesional.</p>
-                <ul>
-                    <li>
-                        <div class="weight-block minimal">
-                            <span class="weight-dot"></span>
-                            <div>
-                                <h4>Minimal</h4>
-                                <p>1.2 GB • Compilación en <strong>2-3 minutos</strong> • Ideal para pruebas rápidas y entornos con espacio limitado</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="weight-block standard">
-                            <span class="weight-dot"></span>
-                            <div>
-                                <h4>Standard</h4>
-                                <p>2.5 GB • Compilación en <strong>5-7 minutos</strong> • Balance entre características y tamaño para desarrollo diario</p>
-                            </div>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="weight-block full">
-                            <span class="weight-dot"></span>
-                            <div>
-                                <h4>Full</h4>
-                                <p>4 GB • Compilación en <strong>10-15 minutos</strong> • Completo para desarrollo profesional con todas las herramientas incluidas</p>
-                            </div>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-        </section>
+  <section class="status-section" id="estado"><div class="status-card reveal"><div class="status-top"><span class="status-pill"><i></i> PROYECTO EN DESARROLLO</span><span>ALPPIN / OS</span></div><h2>El futuro se<br>construye <em>con intención.</em></h2><p>AlppinOS es un proyecto en desarrollo. Esta web presenta su dirección visual y sus principios; las funciones, compatibilidades y fechas se comunicarán cuando estén confirmadas.</p><a href="#inicio" class="button-light">Volver al inicio <span>↑</span></a><div class="status-watermark">A.</div></div></section>
 
-        <!-- Sección Detalle del SO -->
-        <section class="system-details" id="sistema">
-            <div class="section-header">
-                <h2>Detalles del Sistema Operativo AlppinOS</h2>
-                <p>Información técnica completa sobre la distribución</p>
-            </div>
+  <footer class="site-footer"><a href="#inicio" class="footer-brand"><img src="branding/logos/alppinos-logo.png" alt="ALPPIN"></a><span>TECNOLOGÍA CON PROPÓSITO.</span><span>© <span id="year">2026</span> ALPPIN. CONCEPTO ALPPINOS.</span><a href="#inicio">VOLVER ARRIBA ↑</a></footer>
+</main>
 
-            <div class="system-info">
-                <!-- Arquitectura -->
-                <article class="info-card architecture">
-                    <div class="info-topper architecture"></div>
-                    <div class="info-symbol">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="56" height="56">
-                            <rect x="3" y="3" width="18" height="18" rx="4" ry="4" />
-                            <circle cx="8" cy="8" r="3" />
-                            <circle cx="16" cy="8" r="3" />
-                            <circle cx="8" cy="16" r="3" />
-                            <circle cx="16" cy="16" r="3" />
-                            <line x1="9" y1="9" x2="9.01" y2="9" />
-                            <line x1="15" y1="9" x2="15.01" y2="9" />
-                            <line x1="9" y1="15" x2="9.01" y2="15" />
-                            <line x1="15" y1="15" x2="15.01" y2="15" />
-                        </svg>
-                    </div>
-                    <div class="info-content">
-                        <h3>Arquitectura</h3>
-                        <p>x86_64 (64-bit)</p>
-                        <p class="sub-info">Compatible con procesadores Intel y AMD de 64 bits</p>
-                    </div>
-                </article>
-
-                <!-- Entorno de Escritorio -->
-                <article class="info-card desktop">
-                    <div class="info-topper desktop"></div>
-                    <div class="info-symbol">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="56" height="56">
-                            <rect x="3" y="3" width="18" height="18" rx="4" ry="4" />
-                            <circle cx="8" cy="8" r="3" />
-                            <circle cx="16" cy="8" r="3" />
-                            <circle cx="8" cy="16" r="3" />
-                            <circle cx="16" cy="16" r="3" />
-                            <line x1="9" y1="9" x2="9.01" y2="9" />
-                            <line x1="15" y1="9" x2="15.01" y2="9" />
-                            <line x1="9" y1="15" x2="9.01" y2="15" />
-                            <line x1="15" y1="15" x2="15.01" y2="15" />
-                            <!-- Ventanas -->
-                            <rect x="8" y="12" width="8" height="12" rx="2" ry="2" />
-                            <rect x="20" y="12" width="8" height="12" rx="2" ry="2" />
-                            <rect x="32" y="12" width="8" height="12" rx="2" ry="2" />
-                        </svg>
-                    </div>
-                    <div class="info-content">
-                        <h3>Entorno de Escritorio</h3>
-                        <p>Hyprland con AGS (AlppinOS Gateway Services)</p>
-                        <p class="sub-info">Administrador de ventanas tiling moderno, altamente configurable y eficiente en recursos</p>
-                    </div>
-                </article>
-
-                <!-- Gestor de Paquetes -->
-                <article class="info-card package">
-                    <div class="info-topper package"></div>
-                    <div class="info-symbol">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="56" height="56">
-                            <rect x="3" y="3" width="18" height="18" rx="4" ry="4" />
-                            <circle cx="8" cy="8" r="3" />
-                            <circle cx="16" cy="8" r="3" />
-                            <circle cx="8" cy="16" r="3" />
-                            <circle cx="16" cy="16" r="3" />
-                            <line x1="9" y1="9" x2="9.01" y2="9" />
-                            <line x1="15" y1="9" x2="15.01" y2="9" />
-                            <line x1="9" y1="15" x2="9.01" y2="9" />
-                            <line x1="15" y1="15" x2="15.01" y2="9" />
-                            <!-- Icono de paquete -->
-                            <rect x="10" y="10" width="8" height="12" />
-                            <rect x="20" y="10" width="8" height="12" />
-                            <rect x="30" y="10" width="8" height="12" />
-                        </svg>
-                    </div>
-                    <div class="info-content">
-                        <h3>Gestor de Paquetes</h3>
-                        <p>Apt-based</p>
-                        <p class="sub-info">Basado en el sistema de paquetes de Debian. apt, apt-get y synaptic completamente configurados</p>
-                    </div>
-                </article>
-
-                <!-- Sistema de Archivos -->
-                <article class="info-card filesystem">
-                    <div class="info-topper filesystem"></div>
-                    <div class="info-symbol">
-                        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" width="56" height="56">
-                            <rect x="3" y="3" width="18" height="18" rx="4" ry="4" />
-                            <circle cx="8" cy="8" r="3" />
-                            <circle cx="16" cy="8" r="3" />
-                            <path d="M2 16h4v4" />
-                            <path d="M6 16h4v4" />
-                            <path d="M10 16h4v4" />
-                            <path d="M14 16h4v4" />
-                            <path d="M2 20h4v4" />
-                            <path d="M6 20h4v4" />
-                            <path d="M10 20h4v4" />
-                            <path d="M14 20h4v4" />
-                            <path d="M2 22h4" />
-                            <path d="M6 22h4" />
-                            <path d="M10 22h4" />
-                            <path d="M14 22h4" />
-                        </svg>
-                    </div>
-                    <div class="info-content">
-                        <h3>Sistema de Archivos</h3>
-                        <p>ext4, Btrfs, F2FS</p>
-                        <p class="sub-info">Sistemas de archivos modernos con soporte para snapshots, compresión y optimización de rendimiento</p>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <!-- Sección Comparativas -->
-        <section class="comparatives" id="comparativas">
-            <div class="section-header">
-                <h2>Comparativas y Benchmarks</h2>
-                <p>Cómo se compara AlppinOS con otras distribuciones populares</p>
-            </div>
-
-            <div class="comparison-container">
-                <div class="comparison-table-wrapper">
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Característica</th>
-                                <th>AlppinOS Minimal</th>
-                                <th>AlppinOS Standard</th>
-                                <th>AlppinOS Full</th>
-                                <th>Ubuntu Mini</th>
-                                <th>Fedora Workstation</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr class="compare-row">
-                                <td class="compare-label">Tamaño ISO</td>
-                                <td class="compare-winner">~1.2 GB</td>
-                                <td>~2.5 GB</td>
-                                <td>~4 GB</td>
-                                <td>~1.5 GB</td>
-                                <td>~1.8 GB</td>
-                            </tr>
-                            <tr class="compare-row">
-                                <td class="compare-label">Entorno Desktop</td>
-                                <td>Ninguno (CLI)</td>
-                                <td class="compare-winner">Hyprland + AGS</td>
-                                <td>Hyprland + AGS + Dev tools</td>
-                                <td>GNOME</td>
-                                <td>GNOME</td>
-                            </tr>
-                            <tr class="compare-row">
-                                <td class="compare-label">Tiempo de compilación</td>
-                                <td class="compare-winner"><strong>2-3 min</strong></td>
-                                <td><strong>5-7 min</strong></td>
-                                <td><strong>10-15 min</strong></td>
-                                <td>8-12 min</td>
-                                <td>6-10 min</td>
-                            </tr>
-                            <tr class="compare-row">
-                                <td class="compare-label">Ideal para</td>
-                                <td>Servidores, pruebas, hardware limitado</td>
-                                <td>Uso diario, equilibrio</td>
-                                <td class="compare-winner">Desarrollo profesional</td>
-                                <td>Usuarios domésticos</td>
-                                <td>Desarrollo general</td>
-                            </tr>
-                            <tr class="compare-row">
-                                <td class="compare-label">Actualizaciones</td>
-                                <td class="compare-winner">Rolling release</td>
-                                <td class="compare-winner">Rolling release</td>
-                                <td class="compare-winner">Rolling release</td>
-                                <td>LTS every 2 years</td>
-                                <td>LTS every 6 months</td>
-                            </tr>
-                            <tr class="compare-row">
-                                <td class="compare-label">Kernel actual</td>
-                                <td class="compare-winner">6.6 LTS</td>
-                                <td class="compare-winner">6.6 LTS</td>
-                                <td class="compare-winner">6.6 LTS</td>
-                                <td>6.8 HWE</td>
-                                <td>6.8 HWE</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-
-                <div class="comparison-features">
-                    <h3>Por qué elegir AlppinOS</h3>
-                    <div class="features-grid">
-                        <article class="feature-card premium" data-tilt>
-                            <div class="feature-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M13.2 3H12v4h3.5c.4 0 .8.2 1 .5s.4.8.4 1.3L17 12l-1.9-1.9c-.3-.3-.5-.5-.5-1h4c.6 0 1-.4 1-1V4c0-.6-.4-1-1-1z"/>
-                                    <path d="m6.2 13-1.4 1.4c-.4.4-.6 1-.6 1.6h0c0 .6.2 1.2.6 1.6l1.4 1.4c.8.8 2 .8 2.8 0l4.4-4.4c.8-.8.8-2 0-2.8l-1.4-1.4c-.4-.4-1-.6-1.6-.6h0c-.6 0-1.2.2-1.6.6z"/>
-                                </svg>
-                            </div>
-                            <h4>Rendimiento Óptimo</h4>
-                            <p>Menor huella de sistema significa más recursos disponibles para tus aplicaciones</p>
-                        </article>
-                        <article class="feature-card premium" data-tilt>
-                            <div class="feature-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                                    <line x1="8" y1="21" x2="16" y2="21"/>
-                                    <line x1="12" y1="17" x2="12" y2="21"/>
-                                </svg>
-                            </div>
-                            <h4>Escritorio Moderno</h4>
-                            <p>Hyprland con AGS: tiling window manager altamente configurable y eficiente</p>
-                        </article>
-                        <article class="feature-card premium" data-tilt>
-                            <div class="feature-icon">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-                                    <path d="M2 17l10 5 10-5"/>
-                                    <path d="M2 12l10 5 10-5"/>
-                                </svg>
-                            </div>
-                            <h4>Gestor APT</h4>
-                            <p>Basado en Debian con acceso a miles de paquetes mediante apt</p>
-                        </article>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Sección About -->
-        <section class="about" id="about">
-            <div class="section-header">
-                <h2>Acerca de AlppinOS</h2>
-            </div>
-
-            <div class="about-content">
-                <div class="about-text">
-                    <h3>Nuestra Visión</h3>
-                    <p>AlppinOS nace de la necesidad de un sistema operativo que combine lo mejor de tres mundos: la estabilidad y seguridad de Debian Testing, la modernidad y eficiencia de un entorno de escritorio tiling como Hyprland, y la flexibilidad de ser completamente personalizable desde el perfil minimal hasta el full.</p>
-
-                    <h3>Nuestra Misión</h3>
-                    <p>Proporcionar un sistema operativo que sea a la vez potente y ligero, seguro y sencillo de usar, adecuado para desde servidores hasta estaciones de trabajo de desarrollo profesional. Creemos que un sistema operativo no debería ser un obstáculo para la productividad, sino una herramienta que la potencie.</p>
-
-                    <h3>Historial de Versiones</h3>
-                    <div class="timeline">
-                        <div class="timeline-item">
-                            <div class="timeline-marker">2024</div>
-                            <div class="timeline-content">
-                                <h4>v0.1.0</h4>
-                                <p>Enero 2024 - Lanzamiento inicial con perfil Minimal solo</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">2024</div>
-                            <div class="timeline-content">
-                                <h4>v0.5.0</h4>
-                                <p>Junio 2024 - Incorporación del perfil Standard con Hyprland</p>
-                            </div>
-                        </div>
-                        <div class="timeline-item">
-                            <div class="timeline-marker">2025</div>
-                            <div class="timeline-content">
-                                <h4>v1.0.0</h4>
-                                <p>Diciembre 2025 - Lanzamiento oficial Full con todas las herramientas</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <h3>Roadmap Futuro</h3>
-                    <div class="roadmap-grid">
-                        <article class="roadmap-card">
-                            <span class="roadmap-quarter">Q1 2026</span>
-                            <h4>Soporte ARM64</h4>
-                            <p>Arquitecturas ARM64 para dispositivos modernos</p>
-                        </article>
-                        <article class="roadmap-card">
-                            <span class="roadmap-quarter">Q2 2026</span>
-                            <h4>KDE Plasma</h4>
-                            <p>Entorno de escritorio KDE Plasma opcional</p>
-                        </article>
-                        <article class="roadmap-card">
-                            <span class="roadmap-quarter">Q3 2026</span>
-                            <h4>App Store</h4>
-                            <p>Tienda de aplicaciones integrada</p>
-                        </article>
-                        <article class="roadmap-card">
-                            <span class="roadmap-quarter">Q4 2026</span>
-                            <h4>Comunidad</h4>
-                            <p>Foros de apoyo y comunidad global</p>
-                        </article>
-                    </div>
-                </div>
-
-                <div class="about-stats">
-                    <div class="stat-card">
-                        <div class="stat-number">10,000+</div>
-                        <div class="stat-label">Usuarios Activos</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">99.9%</div>
-                        <div class="stat-label">Tiempo de actividad del sistema</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">50+</div>
-                        <div class="stat-label">Paquetes preinstalados (Full)</div>
-                    </div>
-                    <div class="stat-card">
-                        <div class="stat-number">100%</div>
-                        <div class="stat-label">Software de código abierto</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- Scroll to Top Button -->
-<button class="scroll-to-top" id="scroll-to-top" aria-label="Volver arriba">
-    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polyline points="18 6 12 12 6 6"></polyline>
-    </svg>
-</button>
-
-<footer>
-        <div class="footer-content">
-            <div class="footer-logo">
-                <img src="branding/logos/alppinos-logo.png" alt="AlppinOS">
-                <h3>AlppinOS</h3>
-            </div>
-            <div class="footer-links">
-                <h4>Enlaces Rápidos</h4>
-                <ul>
-                    <li><a href="#download">Descargas</a></li>
-                    <li><a href="#sistema">Sistema Operativo</a></li>
-                    <li><a href="#comparativas">Comparativas</a></li>
-                    <li><a href="#about">Acerca de</a></li>
-                </ul>
-            </div>
-            <div class="footer-social">
-                <h4>Siguenos</h4>
-                <ul class="social-links">
-                    <li><a href="#" aria-label="GitHub">GitHub</a></li>
-                    <li><a href="#" aria-label="Twitter">Twitter</a></li>
-                    <li><a href="#" aria-label="Discord">Discord</a></li>
-                    <li><a href="#" aria-label="Reddit">Reddit</a></li>
-                </ul>
-            </div>
-        </div>
-
-        <div class="footer-bottom">
-            <div class="footer-newsletter">
-                <h4>Mantente al día</h4>
-                <p>Suscríbete para recibir noticias y actualizaciones de AlppinOS</p>
-                <form class="newsletter-form" onsubmit="event.preventDefault(); alert('¡Gracias por suscribirte!');">
-                    <input type="email" placeholder="tu@correo.com" required>
-                    <button type="submit" class="btn-newsletter">Suscribirse</button>
-                </form>
-            </div>
-            <div class="footer-copyright">
-                <p>© 2026 AlppinOS. Todos los derechos reservados.</p>
-                <p>Sitio web con dominio propio | Basado en la distribución AlppinOS</p>
-                <p>Versión 1.0.0 • Generado con Claude Code</p>
-            </div>
-        </div>
-    </footer>
-
-    <script src="script.js"></script>
+<div class="modal-backdrop" id="release-modal" aria-hidden="true">
+  <section class="release-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <button class="modal-close" id="modal-close" aria-label="Cerrar">×</button>
+    <span class="iso-dialog-kicker" id="modal-kicker">IMAGEN ISO</span>
+    <h2 class="iso-dialog-title" id="modal-title">AlppinOS</h2>
+    <p class="iso-dialog-desc" id="modal-description"></p>
+    <dl class="iso-dialog-specs"><div><dt>Versión</dt><dd id="modal-version"></dd></div><div><dt>Arquitectura</dt><dd id="modal-arch"></dd></div><div><dt>Tamaño</dt><dd id="modal-size"></dd></div></dl>
+    <div class="iso-checksum"><span>SHA-256</span><code>Se publicará junto con la imagen ISO oficial.</code></div>
+    <ul class="iso-req" id="modal-requirements"></ul>
+    <button class="iso-cta" disabled>Descarga disponible con la versión estable</button>
+    <p class="iso-dialog-note">Los enlaces se activarán cuando se publiquen las imágenes oficiales. No instales archivos de fuentes no verificadas.</p>
+  </section>
+</div>
+<script src="script.js"></script>
 </body>
 </html>

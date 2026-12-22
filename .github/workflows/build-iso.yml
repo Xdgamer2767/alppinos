@@ -60,6 +60,7 @@ jobs:
           # Configure live-build for hybrid ISO (BIOS + UEFI boot)
           # Use grub-pc for BIOS and grub-efi for UEFI in the same ISO
           # nomodeset for VirtualBox compatibility, root=live:LABEL for medium detection
+          # LABEL must match LB_ISO_VOLUME exactly (case-sensitive: "AlppinOS")
           lb config \
             --architecture amd64 \
             --distribution trixie \

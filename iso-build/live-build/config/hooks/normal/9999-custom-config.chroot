@@ -11,9 +11,12 @@ safe_run() {
 # Create alppinos user (for live session)
 if ! id "alppinos" &>/dev/null; then
     # Only use groups that exist in Debian trixie
-    useradd -m -s /bin/bash -G sudo,video,audio,render,plugdev,bluetooth alppinos
+    useradd -m -s /bin/bash -G video,audio,render,plugdev,bluetooth alppinos
     echo "alppinos:alppinos" | chpasswd
-    echo "alppinos ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/alppinos
+    # Secure sudoers: nopasswd limited to specific commands
+    echo "alppinos ALL=(ALL) NOPASSWD: /usr/bin/apt, /usr/bin/pkexec, /usr/bin/shutdown, /usr/bin/reboot, /usr/bin/halt" > /etc/sudoers.d/alppinos
+    chmod 440 /etc/sudoers.d/alppinos
+    chown root:root /etc/sudoers.d/alppinos
 fi
 
 # Root password for live session
@@ -846,9 +849,13 @@ GTKLOCK_CSS_EOF
 chown -R alppinos:alppinos /home/alppinos 2>/dev/null || true
 chmod 700 /home/alppinos/.ssh 2>/dev/null || true
 
-# Clean up apt cache
+# Clean up apt cache securely
 apt-get clean
 rm -rf /var/lib/apt/lists/*
+
+# Secure: securely wipe free space metadata
+shred -u /var/lib/apt/lists/*-tgz 2>/dev/null || true
+shred -u /var/lib/apt/lists/*-binary 2>/dev/null || true
 
 # Detect VirtualBox and configure for best compatibility
 if systemd-detect-virt --vm &>/dev/null; then

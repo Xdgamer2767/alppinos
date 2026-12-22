@@ -66,7 +66,7 @@ jobs:
             --debian-installer false \
             --bootloaders "grub-pc grub-efi" \
             --binary-image iso-hybrid \
-            --bootappend-live "boot=live quiet splash nomodeset"
+            --bootappend-live "boot=live components quiet splash systemd.show_status=0 rd.udev.log_level=3 findiso=*.iso nosplash root=live:ALPPINOS rootfstype=squashfs nomodeset rd.live.autoinit=1 nomodeset=i801"
 
       - name: Build AlppinOS installer
         id: build-installer
@@ -132,8 +132,6 @@ jobs:
       - name: Build ISO
         run: |
           cd /src/iso-build/live-build
-          # Generate build config with error handling
-          lb config --short || true
           # Build with retry capability
           lb build 2>&1 | tee /tmp/build.log || {
             echo "Build had issues, checking for ISO..."

@@ -1,6 +1,7 @@
 #!/bin/bash
 # Live-boot configuration hook for AlppinOS
 # Configures live-boot and live-config for proper ISO boot
+# This hook runs FIRST (0030) to ensure initramfs modules are set BEFORE other hooks run update-initramfs
 
 echo "Configuring live-boot for ISO..."
 
@@ -40,30 +41,19 @@ EOF
 # Configure kernel parameters for live system
 mkdir -p /proc/sys/kernel || true
 
-# CRITICAL: Generate initramfs with all necessary modules for live-boot
-# This must happen AFTER all hooks configure the system, or the ISO will
-# fail to boot and drop to BusyBox (as the root filesystem modules
-# won't be included in the initial ramdisk)
-# Ensure squashfs, loop, and virtio modules are included for VM compatibility
-update-initramfs -u -k all || echo "Warning: update-initramfs failed, boot may fail"
-
-# Ensure squashfs and loop modules are explicitly included for live ISO boot
+# CRITICAL: Add necessary modules for live ISO boot to initramfs
+# This MUST be done BEFORE any other hook calls update-initramfs
+# Ensure squashfs, loop, and cdrom modules are included for VM compatibility
 echo "squashfs" >> /etc/initramfs-tools/modules || true
 echo "loop" >> /etc/initramfs-tools/modules || true
 echo "mbcache" >> /etc/initramfs-tools/modules || true
 echo "cdrom" >> /etc/initramfs-tools/modules || true
 echo "sr_mod" >> /etc/initramfs-tools/modules || true
+echo "ext4" >> /etc/initramfs-tools/modules || true
+echo "jbd2" >> /etc/initramfs-tools/modules || true
 
-# Update initramfs to include these modules
-update-initramfs -u -k all || echo "Warning: initramfs update may have failed"
+# Also blacklist problematic modules for VirtualBox
+echo "vmwgfx" >> /etc/initramfs-tools/blacklist.conf 2>/dev/null || true
+echo "virt_driv" >> /etc/initramfs-tools/blacklist.conf 2>/dev/null || true
 
-# SECURITY: Restrict initramfs access and verify integrity
-chmod 700 /etc/initramfs-tools 2>/dev/null || true
-chmod 600 /etc/initramfs-tools/decrypt* 2>/dev/null || true
-
-# SECURITY: Verify initramfs hasn't been tampered with
-if [ -x /usr/bin/initramfs-check ]; then
-    initramfs-check --verify 2>/dev/null || echo "Warning: initramfs integrity check failed"
-fi
-
-echo "live-boot configured"
+echo "live-boot configured - modules added to initramfs"
